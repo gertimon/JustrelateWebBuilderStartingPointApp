@@ -1,0 +1,8 @@
+$grid-columns: 12;
+$grid-gutter: 1.5rem;
+$border-radius: 0.375rem;
+
+:root {
+  --grid-gutter: #{$grid-gutter};
+  --border-radius: #{$border-radius};
+}
