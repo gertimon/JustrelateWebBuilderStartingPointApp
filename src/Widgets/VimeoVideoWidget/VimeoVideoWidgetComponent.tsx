@@ -1,4 +1,4 @@
-import { provideComponent } from 'scrivito'
+import { provideComponent, WidgetTag } from 'scrivito'
 import { InPlaceEditingPlaceholder } from '../../Components/InPlaceEditingPlaceholder'
 import './VimeoVideoWidget.scss'
 import { VimeoVideoWidget } from './VimeoVideoWidgetClass'
@@ -16,7 +16,9 @@ provideComponent(VimeoVideoWidget, ({ widget }) => {
   }
 
   return (
-    <div className={`vimeo-video-widget aspect-ratio-${aspectRatioValue}`}>
+    <WidgetTag
+      className={`widget vimeo-video-widget aspect-ratio-${aspectRatioValue}`}
+    >
       <iframe
         title="Vimeo Video Widget"
         src={`https://player.vimeo.com/video/${vimeoVideoId}?dnt=1`}
@@ -26,6 +28,6 @@ provideComponent(VimeoVideoWidget, ({ widget }) => {
         allowFullScreen
         loading="lazy"
       />
-    </div>
+    </WidgetTag>
   )
 })

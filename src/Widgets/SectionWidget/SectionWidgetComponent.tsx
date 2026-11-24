@@ -4,28 +4,24 @@ import { ImageOrVideo, TogglePlayPauseRef } from '../../Components/ImageOrVideo'
 import { useRef } from 'react'
 
 provideComponent(SectionWidget, ({ widget }) => {
-  const sectionClassNames: string[] = []
   const togglePlayPauseRef = useRef<TogglePlayPauseRef>(null)
+  const classNames = ['widget', 'section-widget']
 
   const backgroundColor = widget.get('backgroundColor')
   if (backgroundColor && backgroundColor !== 'transparent') {
-    sectionClassNames.push(`bg-${backgroundColor}`)
+    classNames.push(`section-widget--background-${backgroundColor}`)
   }
 
-  if (widget.get('showPadding')) sectionClassNames.push('py-5')
+  if (widget.get('showPadding')) classNames.push('section-widget--padded')
 
-  let contentClassName = 'container'
-  if (widget.get('containerWidth') === '95-percent') {
-    contentClassName = 'container-fluid'
-  }
-  if (widget.get('containerWidth') === '100-percent') {
-    contentClassName = ''
-  }
+  classNames.push(
+    `section-widget--container-${widget.get('containerWidth') || 'fixed'}`,
+  )
 
   return (
     <WidgetTag
       tag="section"
-      className={sectionClassNames.join(' ')}
+      className={classNames.join(' ')}
       onClick={(e) => togglePlayPauseRef.current?.togglePlayPause(e)}
     >
       <ImageOrVideo
@@ -39,7 +35,7 @@ provideComponent(SectionWidget, ({ widget }) => {
       <ContentTag
         tag="div"
         content={widget}
-        className={contentClassName}
+        className="section-widget__content"
         attribute="content"
       />
     </WidgetTag>

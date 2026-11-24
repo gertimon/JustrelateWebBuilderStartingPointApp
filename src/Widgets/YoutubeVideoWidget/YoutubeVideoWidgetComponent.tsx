@@ -1,4 +1,4 @@
-import { provideComponent } from 'scrivito'
+import { provideComponent, WidgetTag } from 'scrivito'
 import { InPlaceEditingPlaceholder } from '../../Components/InPlaceEditingPlaceholder'
 import './YoutubeVideoWidget.scss'
 import { YoutubeVideoWidget } from './YoutubeVideoWidgetClass'
@@ -16,7 +16,9 @@ provideComponent(YoutubeVideoWidget, ({ widget }) => {
   }
 
   return (
-    <div className={`youtube-video-widget aspect-ratio-${aspectRatioValue}`}>
+    <WidgetTag
+      className={`widget youtube-video-widget aspect-ratio-${aspectRatioValue}`}
+    >
       <iframe
         title="Youtube Video Widget"
         src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
@@ -26,6 +28,6 @@ provideComponent(YoutubeVideoWidget, ({ widget }) => {
         allowFullScreen
         loading="lazy"
       />
-    </div>
+    </WidgetTag>
   )
 })

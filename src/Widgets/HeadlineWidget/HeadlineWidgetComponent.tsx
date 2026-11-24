@@ -1,35 +1,29 @@
-import { provideComponent, ContentTag } from 'scrivito'
+import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
-import { alignmentClassName } from '../../utils/alignmentClassName'
 import { slugify } from '@justrelate/slugify'
 
 provideComponent(HeadlineWidget, ({ widget }) => {
-  const classNames: string[] = []
-
   const style = widget.get('style') || 'h2'
-  if (style === 'label-headline') {
-    classNames.push('text-bold', 'text-extra-small')
-  } else if (style === 'label-subtitle') {
-    classNames.push('text-small')
-  } else {
-    classNames.push(style)
-  }
+  const alignment = widget.get('alignment')
+  const margin = widget.get('margin') ?? 'mb-2'
 
-  const alignment = alignmentClassName(widget.get('alignment'))
-  if (alignment) classNames.push(alignment)
-
-  if (widget.get('uppercase')) classNames.push('text-uppercase')
-
-  classNames.push(widget.get('margin') ?? 'mb-2')
+  const classNames = [
+    `headline-widget--style-${style}`,
+    `headline-widget--margin-${margin}`,
+  ]
+  if (alignment) classNames.push(`headline-widget--align-${alignment}`)
+  if (widget.get('uppercase')) classNames.push('headline-widget--uppercase')
 
   return (
-    <ContentTag
-      content={widget}
-      attribute="headline"
-      className={classNames.join(' ')}
-      tag={tag(widget.get('level'), style)}
-      id={slugify(widget.get('headline'))}
-    />
+    <WidgetTag className="widget headline-widget">
+      <ContentTag
+        content={widget}
+        attribute="headline"
+        className={classNames.join(' ')}
+        tag={tag(widget.get('level'), style)}
+        id={slugify(widget.get('headline'))}
+      />
+    </WidgetTag>
   )
 })
 

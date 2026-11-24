@@ -4,6 +4,7 @@ import {
   isInPlaceEditingActive,
   Obj,
   provideComponent,
+  WidgetTag,
 } from 'scrivito'
 import { VideoWidget } from './VideoWidgetObjClass'
 import { videoPlaceholder } from './videoPlaceholder'
@@ -20,17 +21,19 @@ provideComponent(VideoWidget, ({ widget }) => {
   if (!sourceUrl && !posterUrl && !isPlaceholderActive) return null
 
   return (
-    <ContentTag
-      tag="video"
-      key={`${src}${posterUrl}`}
-      className={`video-widget aspect-ratio-${aspectRatio}`}
-      src={src}
-      content={widget}
-      attribute="source"
-      poster={posterUrl}
-      controls={!isPlaceholderActive}
-      style={isPlaceholderActive ? videoPlaceholder : undefined}
-    />
+    <WidgetTag className="widget video-widget">
+      <ContentTag
+        tag="video"
+        key={`${src}${posterUrl}`}
+        className={`video-widget aspect-ratio-${aspectRatio}`}
+        src={src}
+        content={widget}
+        attribute="source"
+        poster={posterUrl}
+        controls={!isPlaceholderActive}
+        style={isPlaceholderActive ? videoPlaceholder : undefined}
+      />
+    </WidgetTag>
   )
 })
 

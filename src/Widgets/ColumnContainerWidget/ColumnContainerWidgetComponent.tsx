@@ -1,4 +1,4 @@
-import { provideComponent, ContentTag, connect } from 'scrivito'
+import { provideComponent, ContentTag, WidgetTag, connect } from 'scrivito'
 import { ColumnContainerWidget } from './ColumnContainerWidgetClass'
 import { ColumnWidgetInstance } from '../ColumnWidget/ColumnWidgetClass'
 import { normalizeColSizes } from './normalizeColSizes'
@@ -9,26 +9,35 @@ provideComponent(ColumnContainerWidget, ({ widget }) => {
   if (!columns.length) return null
 
   const alignment = widget.get('alignment') || 'start'
+  const layoutMode = widget.get('layoutMode') || 'grid'
+  const isFlex = layoutMode === 'flex'
   const isResponsive = !widget.get('disableResponsiveAdaption')
-  const isFlex = widget.get('layoutMode') === 'flex'
 
   const normalizedColSizes = isFlex
     ? columns.map(() => 1)
     : normalizeColSizes(columns as ColumnWidgetInstance[])
-  const classNames = [`align-items-${alignment}`]
+
+  const classNames = [
+    'widget',
+    'column-container-widget',
+    `column-container-widget--align-${alignment}`,
+    `column-container-widget--layout-${layoutMode}`,
+  ]
+  if (!isResponsive) {
+    classNames.push('column-container-widget--responsive-disabled')
+  }
 
   if (isFlex) {
-    classNames.push(
-      'column-container-widget--flex-wrapper',
-      isResponsive ? 'd-md-flex' : 'd-flex',
-    )
+    classNames.push('column-container-widget--flex-wrapper')
   } else {
     classNames.push('row')
-    if (widget.get('disableGutters')) classNames.push('g-0')
+    if (widget.get('disableGutters')) {
+      classNames.push('column-container-widget--gutters-disabled')
+    }
   }
 
   return (
-    <div className={classNames.join(' ')}>
+    <WidgetTag className={classNames.join(' ')}>
       {columns.map((columnWidget: ColumnWidgetInstance, index: number) => {
         return (
           <Column
@@ -36,12 +45,11 @@ provideComponent(ColumnContainerWidget, ({ widget }) => {
             columnWidget={columnWidget}
             normalizedColSize={normalizedColSizes[index]!} // normalizedColSizes is guaranteed to have the same length as columns
             isFlex={isFlex}
-            isResponsive={isResponsive}
             isStretch={alignment === 'stretch'}
           />
         )
       })}
-    </div>
+    </WidgetTag>
   )
 })
 
@@ -49,29 +57,23 @@ const Column = connect(function Column({
   columnWidget,
   normalizedColSize,
   isFlex,
-  isResponsive,
   isStretch,
 }: {
   columnWidget: ColumnWidgetInstance
   normalizedColSize: number
   isFlex: boolean
-  isResponsive: boolean
   isStretch: boolean
 }) {
-  const classNames = []
+  const classNames = ['widget', 'column-widget']
 
   if (isFlex) {
-    classNames.push(
-      ...(isResponsive ? ['my-md-0', 'my-2', 'mx-md-2'] : ['mx-2']),
-    )
-    if (columnWidget.get('flexGrow')) classNames.push('flex-grow-1')
+    if (columnWidget.get('flexGrow'))
+      classNames.push('column-widget--flex-grow')
     if (isStretch && columnWidget.get('content').length < 2) {
-      classNames.push(isResponsive ? 'd-md-flex' : 'd-flex')
+      classNames.push('column-widget--stretch')
     }
   } else {
-    classNames.push(
-      isResponsive ? `col-md-${normalizedColSize}` : `col-${normalizedColSize}`,
-    )
+    classNames.push(`col-${normalizedColSize}`)
   }
 
   return (
