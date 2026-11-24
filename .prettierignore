@@ -1,0 +1,5 @@
+dist/*
+public/scrivito/*
+src/assets/stylesheets/vendor/*
+vendor/*
+contentDump/*
