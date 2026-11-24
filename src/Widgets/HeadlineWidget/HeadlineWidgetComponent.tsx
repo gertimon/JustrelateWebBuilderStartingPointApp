@@ -1,21 +1,21 @@
 import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
 import { slugify } from '@justrelate/slugify'
+import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 
 provideComponent(HeadlineWidget, ({ widget }) => {
   const style = widget.get('style') || 'h2'
   const alignment = widget.get('alignment')
-  const margin = widget.get('margin') ?? 'mb-2'
 
-  const classNames = [
-    `headline-widget--style-${style}`,
-    `headline-widget--margin-${margin}`,
-  ]
-  if (alignment) classNames.push(`headline-widget--align-${alignment}`)
-  if (widget.get('uppercase')) classNames.push('headline-widget--uppercase')
+  const classNames = [`headline-widget--style-${style}`]
+  if (alignment) classNames.push(`align-${alignment}`)
+  if (widget.get('uppercase')) classNames.push('uppercase')
 
   return (
-    <WidgetTag className="widget headline-widget">
+    <WidgetTag
+      className="widget headline-widget"
+      style={widgetSpacingStyle(widget)}
+    >
       <ContentTag
         content={widget}
         attribute="headline"

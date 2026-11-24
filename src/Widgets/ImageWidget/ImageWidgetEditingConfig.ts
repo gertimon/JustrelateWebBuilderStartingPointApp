@@ -2,11 +2,17 @@ import { Obj, provideEditingConfig } from 'scrivito'
 import { ImageWidget } from './ImageWidgetClass'
 import Thumbnail from './thumbnail.svg'
 import { ObjectFitEditor } from '../../Components/ScrivitoExtensions/ObjectFitEditor'
+import {
+  defaultWidgetEditingConfigAttributes,
+  defaultWidgetInitialContent,
+  defaultWidgetPropertiesGroups,
+} from '../defaultWidgetEditingConfig'
 
 provideEditingConfig(ImageWidget, {
   title: 'Image',
   thumbnail: Thumbnail,
   attributes: {
+    ...defaultWidgetEditingConfigAttributes,
     alignment: {
       title: 'Alignment',
       description: 'Default: Left',
@@ -66,7 +72,9 @@ provideEditingConfig(ImageWidget, {
       },
     ],
   ],
+  propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
+    ...defaultWidgetInitialContent({}),
     alignment: 'left',
   },
 })

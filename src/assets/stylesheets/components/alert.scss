@@ -1,0 +1,12 @@
+.alert {
+  padding: 1rem;
+  border: 1px solid var(--alert-border-color);
+  background: var(--alert-background-color);
+  color: var(--alert-text-color);
+
+  &-info {
+    --alert-border-color: var(--color-primray);
+    --alert-background-color: var(--color-primary);
+    --alert-text-color: var(--color-text-light);
+  }
+}

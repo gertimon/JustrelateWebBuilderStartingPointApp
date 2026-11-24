@@ -1,0 +1,24 @@
+.navigation {
+  padding: 1rem var(--container-padding);
+  border-bottom: 1px solid var(--color-border);
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: var(--grid-gutter);
+  }
+
+  &__logo {
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: var(--grid-gutter);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}

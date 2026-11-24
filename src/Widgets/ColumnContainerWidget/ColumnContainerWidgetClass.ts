@@ -1,9 +1,11 @@
 import { provideWidgetClass } from 'scrivito'
+import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
 
 export const ColumnContainerWidget = provideWidgetClass(
   'ColumnContainerWidget',
   {
     attributes: {
+      ...defaultWidgetAttributes,
       alignment: ['enum', { values: ['start', 'center', 'end', 'stretch'] }],
       columns: ['widgetlist', { only: 'ColumnWidget' }],
       disableGutters: 'boolean',

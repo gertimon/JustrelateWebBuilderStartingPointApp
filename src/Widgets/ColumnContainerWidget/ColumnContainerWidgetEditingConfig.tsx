@@ -17,12 +17,18 @@ import endSvg from './alignment-end.svg'
 import stretchSvg from './alignment-stretch.svg'
 import Thumbnail from './thumbnail.svg'
 import { InvertedBooleanEditor } from '../../Components/ScrivitoExtensions/InvertedBooleanEditor'
+import {
+  defaultWidgetEditingConfigAttributes,
+  defaultWidgetInitialContent,
+  defaultWidgetPropertiesGroups,
+} from '../defaultWidgetEditingConfig'
 
 provideEditingConfig(ColumnContainerWidget, {
   title: 'Columns',
   description: 'Arranges content side by side in up to 6 columns.',
   thumbnail: Thumbnail,
   attributes: {
+    ...defaultWidgetEditingConfigAttributes,
     alignment: {
       title: 'Alignment',
       description: 'Default: Top',
@@ -123,7 +129,9 @@ provideEditingConfig(ColumnContainerWidget, {
       },
     ],
   ],
+  propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
+    ...defaultWidgetInitialContent({ marginBottom: '' }),
     columns: [
       new ColumnWidget({ colSize: 4, flexGrow: true }),
       new ColumnWidget({ colSize: 4, flexGrow: true }),

@@ -1,11 +1,17 @@
 import { provideEditingConfig } from 'scrivito'
 import { TextWidget } from './TextWidgetClass'
 import Thumbnail from './thumbnail.svg'
+import {
+  defaultWidgetEditingConfigAttributes,
+  defaultWidgetInitialContent,
+  defaultWidgetPropertiesGroups,
+} from '../defaultWidgetEditingConfig'
 
 provideEditingConfig(TextWidget, {
   title: 'Text',
   thumbnail: Thumbnail,
   attributes: {
+    ...defaultWidgetEditingConfigAttributes,
     alignment: {
       title: 'Alignment',
       description: 'Default: Left',
@@ -20,7 +26,9 @@ provideEditingConfig(TextWidget, {
     },
   },
   properties: ['alignment', 'text'],
+  propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
+    ...defaultWidgetInitialContent({}),
     alignment: 'left',
     text: 'Text',
   },

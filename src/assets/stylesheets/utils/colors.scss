@@ -1,0 +1,118 @@
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:math';
+
+$colors: (
+  'white': #ffffff,
+  'light-grey': #f2f3f7,
+  'middle-grey': #e8e8e8,
+  'dark-grey': #2f2f2f,
+
+  'text': #454545,
+  'text-light': #ffffff,
+  'text-heading': #3b3b3b,
+  'text-heading-light': #ffffff,
+  'link': #274486,
+  'link-light': #39a9eb,
+
+  'primary': #274486,
+  'secondary': #39a9eb,
+
+  'success': #2e7d46,
+  'info': #2f6fed,
+  'warning': #caa02b,
+  'danger': #c0392b,
+
+  'border': rgba(0, 0, 0, 0.1),
+);
+
+@function _linear-channel($channel) {
+  $ratio: math.div($channel, 255);
+
+  @if $ratio <= 0.03928 {
+    @return math.div($ratio, 12.92);
+  }
+
+  @return math.pow(math.div($ratio + 0.055, 1.055), 2.4);
+}
+
+@function _relative-luminance($color) {
+  $r: _linear-channel(color.channel($color, 'red', $space: rgb));
+  $g: _linear-channel(color.channel($color, 'green', $space: rgb));
+  $b: _linear-channel(color.channel($color, 'blue', $space: rgb));
+
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+@function _contrast-ratio($color1, $color2) {
+  $l1: _relative-luminance($color1);
+  $l2: _relative-luminance($color2);
+  $lighter: math.max($l1, $l2);
+  $darker: math.min($l1, $l2);
+
+  @return math.div($lighter + 0.05, $darker + 0.05);
+}
+
+// Picks whichever of $dark-name or 'text-light' has the higher WCAG
+// contrast ratio against $background, so .bg-{color} stays readable
+// automatically. $dark-name lets body text and headlines keep their own
+// shade (e.g. 'text' vs. 'text-heading') wherever the contrast allows it.
+@function _readable-color-name($background, $dark-name, $light-name) {
+  $dark: map.get($colors, $dark-name);
+  $light: map.get($colors, $light-name);
+
+  @if _contrast-ratio($background, $light) > _contrast-ratio($background, $dark)
+  {
+    @return $light-name;
+  }
+
+  @return $dark-name;
+}
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // These are the names that typography.scss etc. actually consume. They
+  // must stay distinct from any $colors key: .bg-{color} below reassigns
+  // them per background, and a custom property that references itself
+  // under its own name (e.g. --text-color: var(--color-text), if the
+  // "best" pick were also named --text-color) is a cycle and becomes
+  // invalid.
+  --text-color: var(--color-text);
+  --heading-color: var(--color-text-heading);
+  --link-color: var(--color-link);
+}
+
+@each $name, $value in $colors {
+  $best-text: var(
+    --color-#{_readable-color-name($value, 'text', 'text-light')}
+  );
+  $best-heading: var(
+    --color-#{_readable-color-name(
+        $value,
+        'text-heading',
+        'text-heading-light'
+      )}
+  );
+  $best-link: var(
+    --color-#{_readable-color-name($value, 'link', 'link-light')}
+  );
+
+  .bg-#{$name} {
+    background-color: var(--color-#{$name});
+    color: #{$best-text};
+    --text-color: #{$best-text};
+    --heading-color: #{$best-heading};
+    --link-color: #{$best-link};
+  }
+
+  .text-#{$name} {
+    color: var(--color-#{$name});
+  }
+}
+
+.bg-transparent {
+  background-color: transparent;
+}

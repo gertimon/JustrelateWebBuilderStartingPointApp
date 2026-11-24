@@ -8,10 +8,10 @@ import {
 } from 'scrivito'
 import { VideoWidget } from './VideoWidgetObjClass'
 import { videoPlaceholder } from './videoPlaceholder'
-import './VideoWidget.scss'
+import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 
 provideComponent(VideoWidget, ({ widget }) => {
-  const aspectRatio = widget.get('aspectRatio') || '16to9'
+  const aspectRatio = widget.get('aspectRatio') || '16-9'
   const sourceUrl = urlFromBinaryObj(widget.get('source'))
   const posterUrl = urlFromBinaryObj(widget.get('poster'))
 
@@ -21,11 +21,14 @@ provideComponent(VideoWidget, ({ widget }) => {
   if (!sourceUrl && !posterUrl && !isPlaceholderActive) return null
 
   return (
-    <WidgetTag className="widget video-widget">
+    <WidgetTag
+      className="widget video-widget"
+      style={widgetSpacingStyle(widget)}
+    >
       <ContentTag
         tag="video"
         key={`${src}${posterUrl}`}
-        className={`video-widget aspect-ratio-${aspectRatio}`}
+        className={`video-widget aspect-ratio--${aspectRatio}`}
         src={src}
         content={widget}
         attribute="source"

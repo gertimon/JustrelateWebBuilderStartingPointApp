@@ -9,6 +9,7 @@ import {
 } from 'scrivito'
 import { ImageWidget } from './ImageWidgetClass'
 import { alternativeTextForObj } from '../../utils/alternativeTextForObj'
+import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 import { CSSProperties } from 'react'
 
 provideComponent(ImageWidget, ({ widget }) => {
@@ -25,7 +26,10 @@ provideComponent(ImageWidget, ({ widget }) => {
   if (height && objectFit === 'cover') style = { ...style, objectFit }
 
   return (
-    <WidgetTag className={classNames.join(' ')}>
+    <WidgetTag
+      className={classNames.join(' ')}
+      style={widgetSpacingStyle(widget)}
+    >
       <LinkWrapper link={widget.get('link')}>
         <ImageTag
           alt={

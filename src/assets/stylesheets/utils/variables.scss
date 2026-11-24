@@ -1,0 +1,12 @@
+$grid-columns: 12;
+$grid-gutter: 1.5rem;
+$border-radius: 0.375rem;
+$container-max-width: 1140px;
+$container-padding: 1rem;
+
+:root {
+  --grid-gutter: #{$grid-gutter};
+  --border-radius: #{$border-radius};
+  --container-max-width: #{$container-max-width};
+  --container-padding: #{$container-padding};
+}

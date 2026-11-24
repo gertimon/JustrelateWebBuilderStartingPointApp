@@ -2,6 +2,7 @@ import { provideComponent, ContentTag, WidgetTag, connect } from 'scrivito'
 import { ColumnContainerWidget } from './ColumnContainerWidgetClass'
 import { ColumnWidgetInstance } from '../ColumnWidget/ColumnWidgetClass'
 import { normalizeColSizes } from './normalizeColSizes'
+import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 import './ColumnContainerWidget.scss'
 
 provideComponent(ColumnContainerWidget, ({ widget }) => {
@@ -17,38 +18,46 @@ provideComponent(ColumnContainerWidget, ({ widget }) => {
     ? columns.map(() => 1)
     : normalizeColSizes(columns as ColumnWidgetInstance[])
 
-  const classNames = [
-    'widget',
-    'column-container-widget',
+  const columnsClassNames = [
+    'column-container-widget__columns',
     `column-container-widget--align-${alignment}`,
     `column-container-widget--layout-${layoutMode}`,
   ]
   if (!isResponsive) {
-    classNames.push('column-container-widget--responsive-disabled')
+    columnsClassNames.push('column-container-widget--responsive-disabled')
   }
 
   if (isFlex) {
-    classNames.push('column-container-widget--flex-wrapper')
+    columnsClassNames.push('column-container-widget--flex-wrapper')
   } else {
-    classNames.push('row')
+    columnsClassNames.push('row')
     if (widget.get('disableGutters')) {
-      classNames.push('column-container-widget--gutters-disabled')
+      columnsClassNames.push('column-container-widget--gutters-disabled')
     }
   }
 
   return (
-    <WidgetTag className={classNames.join(' ')}>
-      {columns.map((columnWidget: ColumnWidgetInstance, index: number) => {
-        return (
-          <Column
-            key={columnWidget.id()}
-            columnWidget={columnWidget}
-            normalizedColSize={normalizedColSizes[index]!} // normalizedColSizes is guaranteed to have the same length as columns
-            isFlex={isFlex}
-            isStretch={alignment === 'stretch'}
-          />
-        )
-      })}
+    <WidgetTag
+      className="widget column-container-widget"
+      style={widgetSpacingStyle(widget)}
+    >
+      {/* Scrivito injects its edit-mode markers as direct children of the
+          WidgetTag element, so the grid/flex container has to be this
+          separate inner element - otherwise those markers become
+          grid/flex items too and break the column layout. */}
+      <div className={columnsClassNames.join(' ')}>
+        {columns.map((columnWidget: ColumnWidgetInstance, index: number) => {
+          return (
+            <Column
+              key={columnWidget.id()}
+              columnWidget={columnWidget}
+              normalizedColSize={normalizedColSizes[index]!} // normalizedColSizes is guaranteed to have the same length as columns
+              isFlex={isFlex}
+              isStretch={alignment === 'stretch'}
+            />
+          )
+        })}
+      </div>
     </WidgetTag>
   )
 })
@@ -67,8 +76,9 @@ const Column = connect(function Column({
   const classNames = ['widget', 'column-widget']
 
   if (isFlex) {
-    if (columnWidget.get('flexGrow'))
+    if (columnWidget.get('flexGrow')) {
       classNames.push('column-widget--flex-grow')
+    }
     if (isStretch && columnWidget.get('content').length < 2) {
       classNames.push('column-widget--stretch')
     }

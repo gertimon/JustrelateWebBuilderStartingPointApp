@@ -1,33 +1,41 @@
 import { provideComponent, WidgetTag } from 'scrivito'
-import { InPlaceEditingPlaceholder } from '../../Components/InPlaceEditingPlaceholder'
+import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 import './YoutubeVideoWidget.scss'
 import { YoutubeVideoWidget } from './YoutubeVideoWidgetClass'
 
 provideComponent(YoutubeVideoWidget, ({ widget }) => {
   const youtubeVideoId = widget.get('youtubeVideoId')
-  const aspectRatioValue = widget.get('aspectRatio') || '16to9'
+  const aspectRatioValue = widget.get('aspectRatio') || '16-9'
 
   if (!youtubeVideoId) {
     return (
-      <InPlaceEditingPlaceholder center>
+      <div className="alert alert-info">
         Provide a YouTube video ID in the widget properties.
-      </InPlaceEditingPlaceholder>
+      </div>
     )
   }
 
   return (
     <WidgetTag
-      className={`widget youtube-video-widget aspect-ratio-${aspectRatioValue}`}
+      className="widget youtube-video-widget"
+      style={widgetSpacingStyle(widget)}
     >
-      <iframe
-        title="Youtube Video Widget"
-        src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
-        className="youtube-video-widget--fullsize-iframe"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        loading="lazy"
-      />
+      {/* The iframe is absolutely positioned to fill the aspect-ratio box, so
+          that box has to be a separate element from the margin/padding set by
+          editors above. */}
+      <div
+        className={`youtube-video-widget__embed aspect-ratio--${aspectRatioValue}`}
+      >
+        <iframe
+          title="Youtube Video Widget"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
+          className="youtube-video-widget--fullsize-iframe"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          loading="lazy"
+        />
+      </div>
     </WidgetTag>
   )
 })

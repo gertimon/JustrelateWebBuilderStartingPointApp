@@ -1,11 +1,17 @@
 import { provideEditingConfig } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
 import Thumbnail from './thumbnail.svg'
+import {
+  defaultWidgetEditingConfigAttributes,
+  defaultWidgetInitialContent,
+  defaultWidgetPropertiesGroups,
+} from '../defaultWidgetEditingConfig'
 
 provideEditingConfig(HeadlineWidget, {
   title: 'Headline',
   thumbnail: Thumbnail,
   attributes: {
+    ...defaultWidgetEditingConfigAttributes,
     style: {
       title: 'Style',
       description: 'Default: Heading 2',
@@ -50,17 +56,14 @@ provideEditingConfig(HeadlineWidget, {
         { value: 'right', title: 'Right' },
       ],
     },
-    margin: {
-      title: 'Margin',
-      description: 'Space below the widget. Default: mb-2',
-    },
     uppercase: { title: 'Uppercase?', description: 'Default: No' },
   },
-  properties: ['style', 'level', 'alignment', 'margin', 'uppercase'],
+  properties: ['style', 'level', 'alignment', 'uppercase'],
+  propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
+    ...defaultWidgetInitialContent({}),
     alignment: 'left',
     headline: 'Headline',
-    margin: 'mb-2',
     style: 'h2',
   },
   validations: [

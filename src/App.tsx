@@ -3,7 +3,11 @@ import { connect, currentLanguage, CurrentPage } from 'scrivito'
 import { CurrentPageMetadata } from './Components/CurrentPageMetadata'
 import { ErrorBoundary } from './Components/ErrorBoundary'
 import { Favicon } from './Components/Favicon'
+import { Footer } from './Components/Footer'
+import { Navigation } from './Components/Navigation'
 import { NotFoundErrorPage } from './Components/NotFoundErrorPage'
+
+import { PageWrapper } from './Components/PageWrapper'
 
 export function App({
   appWrapperRef,
@@ -15,7 +19,11 @@ export function App({
       <div ref={appWrapperRef} id="app-wrapper">
         <Favicon />
         <SkipToContent />
-        <CurrentPage />
+        <PageWrapper>
+          <Navigation />
+          <CurrentPage />
+          <Footer />
+        </PageWrapper>
         <NotFoundErrorPage />
         <CurrentPageMetadata />
       </div>
@@ -25,13 +33,9 @@ export function App({
 
 const SkipToContent = connect(function SkipToContent() {
   return (
-    <div className="skippy visually-hidden-focusable overflow-hidden">
-      <div className="container my-4">
-        <a href="#main" className="btn btn-primary">
-          {localizeSkipToContent()}
-        </a>
-      </div>
-    </div>
+    <a href="#main" className="sr-only-focusable">
+      {localizeSkipToContent()}
+    </a>
   )
 })
 

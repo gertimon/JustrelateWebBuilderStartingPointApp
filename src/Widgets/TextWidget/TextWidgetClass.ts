@@ -1,7 +1,9 @@
 import { provideWidgetClass } from 'scrivito'
+import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
 
 export const TextWidget = provideWidgetClass('TextWidget', {
   attributes: {
+    ...defaultWidgetAttributes,
     alignment: ['enum', { values: ['left', 'center', 'right'] }],
     text: 'html',
   },
