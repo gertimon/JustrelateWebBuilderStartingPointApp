@@ -16,7 +16,6 @@ import centerSvg from './alignment-center.svg'
 import endSvg from './alignment-end.svg'
 import stretchSvg from './alignment-stretch.svg'
 import Thumbnail from './thumbnail.svg'
-import { InvertedBooleanEditor } from '../../Components/ScrivitoExtensions/InvertedBooleanEditor'
 import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
@@ -36,24 +35,8 @@ provideEditingConfig(ColumnContainerWidget, {
     columns: {
       title: 'Layout (desktop)',
     },
-    layoutMode: {
-      title: 'Display mode',
-      values: [
-        { value: 'grid', title: 'Grid' },
-        { value: 'flex', title: 'Flex' },
-      ],
-      description: 'Default: Grid',
-    },
-    disableGutters: {
-      title: 'Show gutters?',
-      description: 'Gutters are the spaces between columns in a layout.',
-    },
-    disableResponsiveAdaption: {
-      title: 'Responsive adaption?',
-    },
   },
   properties: [
-    'layoutMode',
     [
       'columns',
       {
@@ -100,44 +83,15 @@ provideEditingConfig(ColumnContainerWidget, {
         ),
       },
     ],
-    [
-      'disableResponsiveAdaption',
-      {
-        component: ({ widget }: { widget: Widget }) => (
-          <InvertedBooleanEditor
-            attributeValue={widget.get('disableResponsiveAdaption') === true}
-            readOnly={!canEdit(widget.obj()) || isComparisonActive()}
-            updateAttributeValue={(value) =>
-              widget.update({ disableResponsiveAdaption: value })
-            }
-          />
-        ),
-      },
-    ],
-    [
-      'disableGutters',
-      {
-        component: ({ widget }: { widget: Widget }) => (
-          <InvertedBooleanEditor
-            attributeValue={widget.get('disableGutters') === true}
-            readOnly={!canEdit(widget.obj()) || isComparisonActive()}
-            updateAttributeValue={(value) =>
-              widget.update({ disableGutters: value })
-            }
-          />
-        ),
-      },
-    ],
   ],
   propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
     ...defaultWidgetInitialContent({ marginBottom: '' }),
     columns: [
-      new ColumnWidget({ colSize: 4, flexGrow: true }),
-      new ColumnWidget({ colSize: 4, flexGrow: true }),
-      new ColumnWidget({ colSize: 4, flexGrow: true }),
+      new ColumnWidget({ colSize: 4 }),
+      new ColumnWidget({ colSize: 4 }),
+      new ColumnWidget({ colSize: 4 }),
     ],
     alignment: 'start',
-    layoutMode: 'grid',
   },
 })

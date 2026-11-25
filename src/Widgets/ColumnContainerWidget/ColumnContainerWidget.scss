@@ -1,11 +1,14 @@
-.column-container-widget--flex-wrapper {
-  margin: 0 calc(0px - 0.5rem);
+.column-widget--stretch {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    flex: 1 1 auto;
+  }
 }
 
 @media (max-width: 767px) {
-  .column-container-widget--flex-wrapper:not(
-    .column-container-widget--responsive-disabled
-  ) {
-    margin: 0;
+  .column-container-widget__columns {
+    grid-template-columns: 1fr;
   }
 }

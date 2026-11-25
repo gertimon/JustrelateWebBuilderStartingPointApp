@@ -11,3 +11,16 @@
     grid-column: span #{$i};
   }
 }
+
+.align-items-start {
+  align-items: start;
+}
+.align-items-center {
+  align-items: center;
+}
+.align-items-end {
+  align-items: end;
+}
+.align-items-stretch {
+  align-items: stretch;
+}
