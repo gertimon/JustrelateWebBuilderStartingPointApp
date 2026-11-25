@@ -6,12 +6,17 @@ export const Homepage = provideObjClass('Homepage', {
     ...defaultPageAttributes,
     baseUrl: 'stringlist',
     body: ['widgetlist', { only: 'SectionWidget' }],
-    contentDescription: 'string',
-    contentFormat: 'string',
-    contentThumbnail: ['reference', { only: 'Image' }],
     contentTitle: 'string',
     footer: ['widgetlist', { only: 'SectionWidget' }],
   },
   extractTextAttributes: ['body', 'footer'],
   onlyAsRoot: true,
 })
+
+export type HomepageInstance = InstanceType<typeof Homepage> & {
+  objClass(): 'Homepage'
+}
+
+export function isHomepage(input: unknown): input is HomepageInstance {
+  return input instanceof Homepage
+}

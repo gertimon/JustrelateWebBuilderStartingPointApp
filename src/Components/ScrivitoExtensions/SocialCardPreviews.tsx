@@ -2,36 +2,13 @@ import { Obj, connect, uiContext } from 'scrivito'
 import { getMetadata } from '../../utils/getMetadata'
 import './SocialCardPreviews.css'
 
-export const TwitterPreview = connect(({ obj }: { obj: Obj }) => {
+export const OpenGraphPreview = connect(({ obj }: { obj: Obj }) => {
   const { theme } = uiContext() || { theme: null }
   if (!theme) return null
 
   return (
     <div className={`social-card-preview scrivito_${theme}`}>
-      <div className="creator">
-        Tweet creator: {lookupMetadata(obj, 'twitter:creator')}
-      </div>
-
-      <div className="card twitter-card">
-        <div className="social-card-img">
-          <OptionalImage src={lookupMetadata(obj, 'twitter:image')} />
-        </div>
-        <div className="card-text">
-          <h5>{lookupMetadata(obj, 'twitter:title')}</h5>
-          <p>{lookupMetadata(obj, 'twitter:description')}</p>
-        </div>
-      </div>
-    </div>
-  )
-})
-
-export const FacebookPreview = connect(({ obj }: { obj: Obj }) => {
-  const { theme } = uiContext() || { theme: null }
-  if (!theme) return null
-
-  return (
-    <div className={`social-card-preview scrivito_${theme}`}>
-      <div className="card fb-card">
+      <div className="card og-card">
         <div className="social-card-img">
           <OptionalImage src={lookupMetadata(obj, 'og:image')} />
         </div>
@@ -53,15 +30,8 @@ function OptionalImage({ src }: { src: string }) {
 function lookupMetadata(obj: Obj, value: string) {
   const metadata = getMetadata(obj)
 
-  if (value.includes('og:')) {
-    const ogData = metadata.find((x) => x.property === value)
-    if (ogData) return ogData.content
-  }
-
-  if (value.includes('twitter:')) {
-    const twitterData = metadata.find((x) => x.name === value)
-    if (twitterData) return twitterData.content
-  }
+  const ogData = metadata.find((x) => x.property === value)
+  if (ogData) return ogData.content
 
   return ''
 }

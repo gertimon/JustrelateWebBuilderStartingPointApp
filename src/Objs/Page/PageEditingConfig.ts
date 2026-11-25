@@ -14,7 +14,7 @@ function propertiesGroups(page: Obj) {
   if (page.path()?.split('/').length === 2) {
     // Only show layoutIgnoreTopLevelLayout for top-level pages
     return defaultPagePropertiesGroups.map((group) =>
-      group.key === 'layout-group'
+      group.key === 'metadata-group'
         ? {
             key: group.key,
             title: group.title,

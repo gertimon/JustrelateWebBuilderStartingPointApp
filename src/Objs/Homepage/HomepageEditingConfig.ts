@@ -15,16 +15,6 @@ provideEditingConfig(Homepage, {
   title: 'Homepage',
   attributes: {
     ...defaultPageEditingConfigAttributes,
-    contentDescription: {
-      options: { multiLine: true },
-      title: 'Description',
-    },
-    contentThumbnail: {
-      title: 'Thumbnail',
-    },
-    contentTitle: {
-      title: 'Site name',
-    },
     baseUrl: {
       title: 'Base URL',
       description:
@@ -38,11 +28,6 @@ provideEditingConfig(Homepage, {
       properties: ['contentTitle'],
       key: 'site-settings-group',
     },
-    {
-      title: 'Template',
-      properties: ['contentDescription', 'contentThumbnail'],
-      key: 'template-group',
-    },
   ],
   properties: [...defaultPageProperties],
   initialContent: {
@@ -53,7 +38,6 @@ provideEditingConfig(Homepage, {
         content: [new HeadlineWidget(), new TextWidget()],
       }),
     ],
-    contentFormat: 'portal-app:6',
     layoutShowHeader: true,
   },
   validations: [

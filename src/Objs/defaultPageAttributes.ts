@@ -1,41 +1,10 @@
 export const defaultPageAttributes = {
   title: 'string',
   // Layout widgets
-  layoutHeader: 'widgetlist',
-  layoutShowHeader: 'boolean',
-  layoutFooter: ['widgetlist', { only: ['SectionWidget'] }],
-  layoutShowFooter: 'boolean',
-  layoutLeftSidebar: 'widgetlist',
-  layoutShowLeftSidebar: 'boolean',
-  layoutRightSidebar: 'widgetlist',
-  layoutShowRightSidebar: 'boolean',
-  layoutMainBackgroundColor: [
-    'enum',
-    {
-      values: [
-        'white',
-        'primary',
-        'secondary',
-        'light-grey',
-        'middle-grey',
-        'dark-grey',
-        'transparent',
-        'success',
-        'info',
-        'warning',
-        'danger',
-      ],
-    },
-  ],
   // Meta tags
   description: 'string',
   robotsIndex: 'boolean',
-  // Twitter attributes
-  tcCreator: 'string',
-  tcDescription: 'string',
-  tcImage: ['reference', { only: ['Image'] }],
-  tcTitle: 'string',
-  // Open Graph attributes (used by Facebook)
+  // Open Graph attributes (used by Facebook and Twitter/X)
   ogDescription: 'string',
   ogImage: ['reference', { only: ['Image'] }],
   ogTitle: 'string',
