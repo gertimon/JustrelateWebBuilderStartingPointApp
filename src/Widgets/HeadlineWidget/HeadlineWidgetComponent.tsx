@@ -1,14 +1,14 @@
-import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
+import { provideComponent, ContentTag, WidgetTag, Widget } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
 import { slugify } from '@justrelate/slugify'
 import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 
-provideComponent(HeadlineWidget, ({ widget }) => {
+export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
   const style = widget.get('style') || 'h2'
   const alignment = widget.get('alignment')
 
-  const classNames = [`headline-widget--style-${style}`]
-  if (alignment) classNames.push(`align-${alignment}`)
+  const classNames = [`headline-widget--style-${style as string}`]
+  if (alignment) classNames.push(`align-${alignment as string}`)
   if (widget.get('uppercase')) classNames.push('uppercase')
 
   return (
@@ -20,12 +20,12 @@ provideComponent(HeadlineWidget, ({ widget }) => {
         content={widget}
         attribute="headline"
         className={classNames.join(' ')}
-        tag={tag(widget.get('level'), style)}
-        id={slugify(widget.get('headline'))}
+        tag={tag(widget.get('level') as string, style as string)}
+        id={slugify(widget.get('headline') as string)}
       />
     </WidgetTag>
   )
-})
+}
 
 function tag(level: string | null, style: string): string {
   if (level) return level
@@ -41,3 +41,5 @@ function tag(level: string | null, style: string): string {
 
   return style
 }
+
+provideComponent(HeadlineWidget, HeadlineWidgetComponent)

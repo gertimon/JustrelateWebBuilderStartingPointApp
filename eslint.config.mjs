@@ -21,7 +21,14 @@ export default defineConfig([
     },
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: [
+            'src/Objs/Page/PageComponent.test.js',
+            'src/Widgets/HeadlineWidget/HeadlineWidgetComponent.test.js',
+            'src/test/setup.js',
+          ],
+        },
+        tsconfigRootDir: import.meta.dirname,
       },
     },
 
@@ -93,6 +100,22 @@ export default defineConfig([
 
     rules: {
       '@typescript-eslint/ban-ts-comment': 0,
+    },
+  },
+  {
+    files: ['src/**/*.test.js', 'src/test/*.js'],
+
+    languageOptions: {
+      globals: {
+        describe: 'readonly',
+        it: 'readonly',
+        expect: 'readonly',
+        vi: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
+      },
     },
   },
 ])
