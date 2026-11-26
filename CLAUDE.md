@@ -24,7 +24,9 @@ vi.spyOn(Scrivito, 'currentPage').mockReturnValue(page)
 For code that depends on the Search API (e.g. `hreflangAlternates`, parts of `getMetadata`), don't try to make the in-memory tenant simulate it — mock the module instead:
 
 ```ts
-vi.mock('src/utils/hreflangAlternates', () => ({ hreflangAlternates: () => [] }))
+vi.mock('src/utils/hreflangAlternates', () => ({
+  hreflangAlternates: () => [],
+}))
 ```
 
 ### Create Objs/Widgets via the typed class, not `getClass()`
@@ -56,9 +58,10 @@ expect(document.querySelector('title')).toHaveTextContent('My Page')
 Stubbing a Scrivito function to return a partial fake object (e.g. only `language()`/`siteId()`) fails type-checking against the full interface. Cast explicitly:
 
 ```ts
-vi.spyOn(Scrivito, 'currentPage').mockReturnValue(
-  { language: () => 'de', siteId: () => 'de' } as unknown as Scrivito.Obj,
-)
+vi.spyOn(Scrivito, 'currentPage').mockReturnValue({
+  language: () => 'de',
+  siteId: () => 'de',
+} as unknown as Scrivito.Obj)
 ```
 
 ### Type-checking for tests is already configured

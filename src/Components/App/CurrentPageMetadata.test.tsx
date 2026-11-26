@@ -5,7 +5,9 @@ import { CurrentPageMetadata } from './CurrentPageMetadata'
 
 // hreflangAlternates/getMetadata rely on Scrivito's Search API, which is
 // unsupported in-memory — they have their own tests, so stub them here.
-vi.mock('src/utils/hreflangAlternates', () => ({ hreflangAlternates: () => [] }))
+vi.mock('src/utils/hreflangAlternates', () => ({
+  hreflangAlternates: () => [],
+}))
 vi.mock('src/utils/getMetadata', () => ({ getMetadata: () => [] }))
 
 // currentPage() and urlFor() are unsupported in-memory — stub both

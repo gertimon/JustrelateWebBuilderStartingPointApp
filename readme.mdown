@@ -24,18 +24,18 @@ Binary content types wrap an uploaded file:
 
 ### Widgets
 
-| Widget | Purpose |
-| --- | --- |
-| Section | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer. |
-| Columns / Column | Arranges content side by side in up to 6 columns. |
-| Box | A content box with background, shadow, and rounded corners. |
-| Headline | A heading with configurable style and level (h1–h6). |
-| Text | Simple rich text. |
-| Image | Displays an `Image` object, with alignment and object-fit options. |
-| Slider | A slideshow that cycles through a list of images. |
-| Call to Action | A prominent button linking to a page, file, or URL. |
-| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio. |
-| Space | A vertical spacer with a configurable height. |
+| Widget                              | Purpose                                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer. |
+| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                  |
+| Box                                 | A content box with background, shadow, and rounded corners.                                                        |
+| Headline                            | A heading with configurable style and level (h1–h6).                                                               |
+| Text                                | Simple rich text.                                                                                                  |
+| Image                               | Displays an `Image` object, with alignment and object-fit options.                                                 |
+| Slider                              | A slideshow that cycles through a list of images.                                                                  |
+| Call to Action                      | A prominent button linking to a page, file, or URL.                                                                |
+| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                      |
+| Space                               | A vertical spacer with a configurable height.                                                                      |
 
 ### Other features
 
