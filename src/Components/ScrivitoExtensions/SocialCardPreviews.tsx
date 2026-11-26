@@ -1,5 +1,5 @@
 import { Obj, connect, uiContext } from 'scrivito'
-import { getMetadata } from '../../utils/getMetadata'
+import { getMetadata } from 'src/utils/getMetadata'
 import './SocialCardPreviews.css'
 
 export const OpenGraphPreview = connect(({ obj }: { obj: Obj }) => {

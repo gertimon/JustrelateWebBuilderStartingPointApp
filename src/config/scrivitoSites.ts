@@ -1,6 +1,6 @@
 import { Obj, getInstanceId } from 'scrivito'
-import { instanceBaseUrl } from '../multiSite/instanceBaseUrl'
-import { extractFromUrl } from '../multiSite/extractFromUrl'
+import { instanceBaseUrl } from 'src/multiSite/instanceBaseUrl'
+import { extractFromUrl } from 'src/multiSite/extractFromUrl'
 
 const NEOLETTER_MAILINGS_SITE_ID = 'mailing-app'
 

@@ -1,8 +1,8 @@
 import { Obj, urlFor, extractText } from 'scrivito'
 import { truncate } from 'lodash-es'
 import { ensureString } from './ensureString'
-import { isImage } from '../Objs/Image/ImageObjClass'
-import { isHomepage } from '../Objs/Homepage/HomepageObjClass'
+import { isImage } from 'src/Objs/Image/ImageObjClass'
+import { isHomepage } from 'src/Objs/Homepage/HomepageObjClass'
 
 export function getMetadata(page: Obj) {
   const meta = [

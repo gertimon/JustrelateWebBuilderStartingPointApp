@@ -1,7 +1,7 @@
 import { provideComponent, ContentTag, WidgetTag, Widget } from 'scrivito'
 import { HeadlineWidget } from './HeadlineWidgetClass'
 import { slugify } from '@justrelate/slugify'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
   const style = widget.get('style') || 'h2'

@@ -8,7 +8,7 @@ import {
 } from 'scrivito'
 import { VideoWidget } from './VideoWidgetObjClass'
 import { videoPlaceholder } from './videoPlaceholder'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(VideoWidget, ({ widget }) => {
   const aspectRatio = widget.get('aspectRatio') || '16-9'

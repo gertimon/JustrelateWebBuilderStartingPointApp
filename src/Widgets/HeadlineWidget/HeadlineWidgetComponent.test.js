@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import * as Scrivito from 'scrivito'
 
 // Classes must be registered before getClass() is called
-import '../../Objs/Page/PageObjClass'
+import 'src/Objs/Page/PageObjClass'
 import './HeadlineWidgetClass'
 import { HeadlineWidgetComponent } from './HeadlineWidgetComponent'
 

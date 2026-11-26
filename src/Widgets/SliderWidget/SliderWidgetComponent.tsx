@@ -1,10 +1,10 @@
 import { provideComponent, WidgetTag } from 'scrivito'
 import { SliderWidget } from './SliderWidgetClass'
-import { Slider } from '../../Components/Elements/Slider'
-import { ImageTag } from '../../Components/Elements/ImageTag'
-import { alternativeTextForObj } from '../../utils/alternativeTextForObj'
-import { usesAiForObj } from '../../utils/usesAiForObj'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { Slider } from 'src/Components/Elements/Slider'
+import { ImageTag } from 'src/Components/Elements/ImageTag'
+import { alternativeTextForObj } from 'src/utils/alternativeTextForObj'
+import { usesAiForObj } from 'src/utils/usesAiForObj'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(SliderWidget, ({ widget }) => {
   const images = widget.get('images')

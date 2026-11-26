@@ -1,6 +1,6 @@
 import { provideWidgetClass } from 'scrivito'
-import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
-import { highlightColors } from '../../constants'
+import { defaultWidgetAttributes } from 'src/Widgets/defaultWidgetAttributes'
+import { highlightColors } from 'src/constants'
 
 export const CallToActionWidget = provideWidgetClass('CallToActionWidget', {
   attributes: {

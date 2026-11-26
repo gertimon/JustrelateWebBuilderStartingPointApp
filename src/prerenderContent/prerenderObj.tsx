@@ -1,5 +1,5 @@
 import * as ReactDOMServer from 'react-dom/server'
-import { App } from '../App'
+import { App } from 'src/App'
 import { filenameFromUrl } from './filenameFromUrl'
 import { generateHtml } from './generateHtml'
 import { generatePreloadDumpScript } from './generatePreloadDumpScript'

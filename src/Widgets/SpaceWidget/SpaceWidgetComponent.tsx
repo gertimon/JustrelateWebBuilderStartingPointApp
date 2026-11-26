@@ -1,6 +1,6 @@
 import { provideComponent, WidgetTag } from 'scrivito'
 import { SpaceWidget } from './SpaceWidgetClass'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(SpaceWidget, ({ widget }) => {
   const size = widget.get('size') || 5

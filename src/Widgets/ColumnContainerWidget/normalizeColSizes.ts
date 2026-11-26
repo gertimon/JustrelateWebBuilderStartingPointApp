@@ -1,5 +1,5 @@
 import { sum } from 'lodash-es'
-import { ColumnWidgetInstance } from '../ColumnWidget/ColumnWidgetClass'
+import { ColumnWidgetInstance } from 'src/Widgets/ColumnWidget/ColumnWidgetClass'
 
 export function normalizeColSizes(columns: ColumnWidgetInstance[]): number[] {
   if (columns.length === 0) return []

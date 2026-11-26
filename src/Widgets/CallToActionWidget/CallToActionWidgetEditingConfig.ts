@@ -4,7 +4,7 @@ import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
-} from '../defaultWidgetEditingConfig'
+} from 'src/Widgets/defaultWidgetEditingConfig'
 
 provideEditingConfig(CallToActionWidget, {
   title: 'Call to Action',

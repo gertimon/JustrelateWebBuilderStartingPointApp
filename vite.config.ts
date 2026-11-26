@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
     css: {
       preprocessorOptions: {
         scss: {
-          loadPaths: ['src/assets/stylesheets/vendor'],
+          loadPaths: ['src/assets/stylesheets', 'src/assets/stylesheets/vendor'],
           quietDeps: true,
         },
       },

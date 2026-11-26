@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { connect, currentPage, urlFor } from 'scrivito'
-import { ensureString } from '../../utils/ensureString'
-import { getMetadata } from '../../utils/getMetadata'
-import { hreflangAlternates } from '../../utils/hreflangAlternates'
+import { ensureString } from 'src/utils/ensureString'
+import { getMetadata } from 'src/utils/getMetadata'
+import { hreflangAlternates } from 'src/utils/hreflangAlternates'
 
 export const CurrentPageMetadata = connect(() => {
   const page = currentPage()

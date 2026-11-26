@@ -1,8 +1,8 @@
 import { provideComponent, ContentTag, WidgetTag, connect } from 'scrivito'
 import { ColumnContainerWidget } from './ColumnContainerWidgetClass'
-import { ColumnWidgetInstance } from '../ColumnWidget/ColumnWidgetClass'
+import { ColumnWidgetInstance } from 'src/Widgets/ColumnWidget/ColumnWidgetClass'
 import { normalizeColSizes } from './normalizeColSizes'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 import './ColumnContainerWidget.scss'
 
 provideComponent(ColumnContainerWidget, ({ widget }) => {

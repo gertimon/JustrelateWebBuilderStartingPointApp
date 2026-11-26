@@ -1,5 +1,5 @@
 import { provideWidgetClass } from 'scrivito'
-import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
+import { defaultWidgetAttributes } from 'src/Widgets/defaultWidgetAttributes'
 
 export const VideoWidget = provideWidgetClass('VideoWidget', {
   attributes: {
@@ -9,16 +9,7 @@ export const VideoWidget = provideWidgetClass('VideoWidget', {
     aspectRatio: [
       'enum',
       {
-        values: [
-          '21-9',
-          '16-9',
-          '16-10',
-          '4-3',
-          '1-1',
-          '3-4',
-          '10-16',
-          '9-16',
-        ],
+        values: ['21-9', '16-9', '16-10', '4-3', '1-1', '3-4', '10-16', '9-16'],
       },
     ],
   },

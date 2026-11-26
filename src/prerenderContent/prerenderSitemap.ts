@@ -2,7 +2,7 @@ import * as Scrivito from 'scrivito'
 import jsontoxml from 'jsontoxml'
 import { storeResult } from './storeResult'
 import { getSiteIds } from './getSiteIds'
-import { hreflangAlternates } from '../utils/hreflangAlternates'
+import { hreflangAlternates } from 'src/utils/hreflangAlternates'
 
 export async function prerenderSitemap(
   targetDir: string,

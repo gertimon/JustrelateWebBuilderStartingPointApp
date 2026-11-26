@@ -1,5 +1,5 @@
 import { provideObjClass } from 'scrivito'
-import { defaultPageAttributes } from '../defaultPageAttributes'
+import { defaultPageAttributes } from 'src/Objs/defaultPageAttributes'
 
 export const Homepage = provideObjClass('Homepage', {
   attributes: {

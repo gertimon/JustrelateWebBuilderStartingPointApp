@@ -1,6 +1,6 @@
 import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { TextWidget } from './TextWidgetClass'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(TextWidget, ({ widget }) => {
   const alignment = widget.get('alignment')

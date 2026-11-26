@@ -1,6 +1,6 @@
 import { provideComponent, LinkTag, WidgetTag } from 'scrivito'
 import { CallToActionWidget } from './CallToActionWidgetClass'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(CallToActionWidget, ({ widget }) => {
   const destination = widget.get('destination')

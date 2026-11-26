@@ -6,10 +6,10 @@ import {
   defaultPageProperties,
   defaultPagePropertiesGroups,
   defaultPageValidations,
-} from '../defaultPageEditingConfig'
-import { SectionWidget } from '../../Widgets/SectionWidget/SectionWidgetClass'
-import { HeadlineWidget } from '../../Widgets/HeadlineWidget/HeadlineWidgetClass'
-import { TextWidget } from '../../Widgets/TextWidget/TextWidgetClass'
+} from 'src/Objs/defaultPageEditingConfig'
+import { SectionWidget } from 'src/Widgets/SectionWidget/SectionWidgetClass'
+import { HeadlineWidget } from 'src/Widgets/HeadlineWidget/HeadlineWidgetClass'
+import { TextWidget } from 'src/Widgets/TextWidget/TextWidgetClass'
 
 provideEditingConfig(Homepage, {
   title: 'Homepage',

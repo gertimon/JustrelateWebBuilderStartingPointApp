@@ -10,7 +10,7 @@ import { isEqual, times } from 'lodash-es'
 import {
   ColumnWidget,
   ColumnWidgetInstance,
-} from '../ColumnWidget/ColumnWidgetClass'
+} from 'src/Widgets/ColumnWidget/ColumnWidgetClass'
 import { ColumnContainerWidgetInstance } from './ColumnContainerWidgetClass'
 import './ColumnsEditor.scss'
 import { useRef } from 'react'

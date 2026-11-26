@@ -1,5 +1,5 @@
 import { Obj, urlFor } from 'scrivito'
-import { ensureString } from '../utils/ensureString'
+import { ensureString } from 'src/utils/ensureString'
 
 export function getSiteIds(): string[] {
   const origin = ensureString(import.meta.env.SCRIVITO_ORIGIN)

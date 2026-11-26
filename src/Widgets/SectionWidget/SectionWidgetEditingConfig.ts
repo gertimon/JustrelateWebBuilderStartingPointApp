@@ -5,7 +5,7 @@ import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
-} from '../defaultWidgetEditingConfig'
+} from 'src/Widgets/defaultWidgetEditingConfig'
 
 provideEditingConfig(SectionWidget, {
   title: 'Section',

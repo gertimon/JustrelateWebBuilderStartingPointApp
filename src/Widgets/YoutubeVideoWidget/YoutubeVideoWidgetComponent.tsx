@@ -1,5 +1,5 @@
 import { provideComponent, WidgetTag } from 'scrivito'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 import './YoutubeVideoWidget.scss'
 import { YoutubeVideoWidget } from './YoutubeVideoWidgetClass'
 

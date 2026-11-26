@@ -1,7 +1,7 @@
 import { ImageTag as ScrivitoImageTag } from 'scrivito'
-import { UsesAi } from '../../Objs/Image/ImageObjClass'
-import AiGeneratedBadge from '../../assets/images/AI_Badges/LABEL_AI GENERATED_black.svg'
-import AiModifiedBadge from '../../assets/images/AI_Badges/LABEL_AI MODIFIED_black.svg'
+import { UsesAi } from 'src/Objs/Image/ImageObjClass'
+import AiGeneratedBadge from 'src/assets/images/AI_Badges/LABEL_AI GENERATED_black.svg'
+import AiModifiedBadge from 'src/assets/images/AI_Badges/LABEL_AI MODIFIED_black.svg'
 
 const aiBadges: Partial<Record<UsesAi, { src: string; alt: string }>> = {
   modified: { src: AiModifiedBadge, alt: 'Modified using AI' },

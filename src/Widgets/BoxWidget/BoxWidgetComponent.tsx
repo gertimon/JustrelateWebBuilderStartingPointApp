@@ -1,6 +1,6 @@
 import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { BoxWidget } from './BoxWidgetClass'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 import './BoxWidget.scss'
 
 provideComponent(BoxWidget, ({ widget }) => {

@@ -1,6 +1,6 @@
 import { provideWidgetClass } from 'scrivito'
-import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
-import { backgroundColors } from '../../constants'
+import { defaultWidgetAttributes } from 'src/Widgets/defaultWidgetAttributes'
+import { backgroundColors } from 'src/constants'
 
 export const SectionWidget = provideWidgetClass('SectionWidget', {
   attributes: {

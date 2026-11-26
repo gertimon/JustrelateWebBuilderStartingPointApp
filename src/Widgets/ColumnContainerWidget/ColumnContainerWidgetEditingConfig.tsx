@@ -9,8 +9,8 @@ import {
   ColumnContainerWidgetInstance,
 } from './ColumnContainerWidgetClass'
 import { ColumnsEditor } from './ColumnsEditor'
-import { ColumnWidget } from '../ColumnWidget/ColumnWidgetClass'
-import { AdvancedEnumEditor } from '../../Components/ScrivitoExtensions/AdvancedEnumEditor'
+import { ColumnWidget } from 'src/Widgets/ColumnWidget/ColumnWidgetClass'
+import { AdvancedEnumEditor } from 'src/Components/ScrivitoExtensions/AdvancedEnumEditor'
 import startSvg from './alignment-start.svg'
 import centerSvg from './alignment-center.svg'
 import endSvg from './alignment-end.svg'
@@ -20,7 +20,7 @@ import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
-} from '../defaultWidgetEditingConfig'
+} from 'src/Widgets/defaultWidgetEditingConfig'
 
 provideEditingConfig(ColumnContainerWidget, {
   title: 'Columns',

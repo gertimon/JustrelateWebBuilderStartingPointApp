@@ -6,9 +6,9 @@ import {
   defaultPageProperties,
   defaultPagePropertiesGroups,
   defaultPageValidations,
-} from '../defaultPageEditingConfig'
+} from 'src/Objs/defaultPageEditingConfig'
 import Thumbnail from './thumbnail.svg'
-import { SectionWidget } from '../../Widgets/SectionWidget/SectionWidgetClass'
+import { SectionWidget } from 'src/Widgets/SectionWidget/SectionWidgetClass'
 
 function propertiesGroups(page: Obj) {
   if (page.path()?.split('/').length === 2) {

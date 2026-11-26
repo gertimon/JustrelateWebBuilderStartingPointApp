@@ -1,5 +1,5 @@
 import { connect, uiContext } from 'scrivito'
-import { ensureString } from '../../utils/ensureString'
+import { ensureString } from 'src/utils/ensureString'
 import './AdvancedEnumEditor/AdvancedEnumEditor.scss'
 
 type EnumOption = {

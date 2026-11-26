@@ -1,5 +1,5 @@
 import { provideWidgetClass } from 'scrivito'
-import { defaultWidgetAttributes } from '../defaultWidgetAttributes'
+import { defaultWidgetAttributes } from 'src/Widgets/defaultWidgetAttributes'
 
 export const YoutubeVideoWidget = provideWidgetClass('YoutubeVideoWidget', {
   attributes: {

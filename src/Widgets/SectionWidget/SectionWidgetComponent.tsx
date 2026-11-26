@@ -1,6 +1,6 @@
 import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { SectionWidget } from './SectionWidgetClass'
-import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
+import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(SectionWidget, ({ widget }) => {
   const backgroundColor = widget.get('backgroundColor') || 'transparent'

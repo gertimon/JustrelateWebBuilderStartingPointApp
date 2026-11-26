@@ -1,4 +1,4 @@
-import { defaultPageAttributes } from '../defaultPageAttributes'
+import { defaultPageAttributes } from 'src/Objs/defaultPageAttributes'
 import { provideObjClass } from 'scrivito'
 
 export const Page = provideObjClass('Page', {

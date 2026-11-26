@@ -1,4 +1,4 @@
-import { ensureString } from '../utils/ensureString'
+import { ensureString } from 'src/utils/ensureString'
 
 const origin =
   typeof window !== 'undefined'

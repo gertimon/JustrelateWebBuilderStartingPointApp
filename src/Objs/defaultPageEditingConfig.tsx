@@ -1,5 +1,5 @@
-import { ensureString } from '../utils/ensureString'
-import { OpenGraphPreview } from '../Components/ScrivitoExtensions/SocialCardPreviews'
+import { ensureString } from 'src/utils/ensureString'
+import { OpenGraphPreview } from 'src/Components/ScrivitoExtensions/SocialCardPreviews'
 
 export const defaultPageEditingConfigAttributes = {
   title: {

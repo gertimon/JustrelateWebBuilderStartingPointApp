@@ -1,12 +1,12 @@
 import { Obj, provideEditingConfig } from 'scrivito'
 import { ImageWidget } from './ImageWidgetClass'
 import Thumbnail from './thumbnail.svg'
-import { ObjectFitEditor } from '../../Components/ScrivitoExtensions/ObjectFitEditor'
+import { ObjectFitEditor } from 'src/Components/ScrivitoExtensions/ObjectFitEditor'
 import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
-} from '../defaultWidgetEditingConfig'
+} from 'src/Widgets/defaultWidgetEditingConfig'
 
 provideEditingConfig(ImageWidget, {
   title: 'Image',
