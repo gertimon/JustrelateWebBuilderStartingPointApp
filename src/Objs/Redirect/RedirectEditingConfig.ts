@@ -11,7 +11,7 @@ provideEditingConfig(Redirect, {
       title: 'Title',
       description: 'Limit to 55 characters.',
     },
-    link: {
+    destination: {
       title: 'Link',
     },
     requireLogin: {
@@ -20,12 +20,12 @@ provideEditingConfig(Redirect, {
         'If checked, the user must be logged in to see the target page.',
     },
   },
-  properties: ['title', 'link', 'requireLogin'],
+  properties: ['title', 'destination', 'requireLogin'],
   validations: [
     [
-      'link',
-      (link) => {
-        if (!link) {
+      'destination',
+      (destination) => {
+        if (!destination) {
           return {
             message: 'The target must be set.',
             severity: 'error',

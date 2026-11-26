@@ -11,7 +11,7 @@ import { Redirect } from './RedirectObjClass'
 
 provideComponent(Redirect, ({ page }) => {
   const requireLogin = page.get('requireLogin')
-  const link = page.get('link')
+  const destination = page.get('destination')
 
   useEffect(() => {
     if (requireLogin && !isUserLoggedIn()) {
@@ -19,20 +19,20 @@ provideComponent(Redirect, ({ page }) => {
       return
     }
 
-    if (!link) return
+    if (!destination) return
 
-    load(() => urlFor(link)).then((url) => {
+    load(() => urlFor(destination)).then((url) => {
       if (!url) return
 
-      if (link.isExternal() && window.top) {
+      if (destination.isExternal() && window.top) {
         window.top.location.replace(url)
       } else {
         window.location.replace(url)
       }
     })
-  }, [requireLogin, link])
+  }, [requireLogin, destination])
 
-  if (!link && isEditorLoggedIn()) {
+  if (!destination && isEditorLoggedIn()) {
     return (
       <main id="main">
         <div className="container d-flex h-100">
