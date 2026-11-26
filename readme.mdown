@@ -1,128 +1,92 @@
-# Justrelate WebBuilder SartingpointApp
+# JustRelate WebBuilder StartingPointApp
 
 ## Description
 
-This App Is used to start new projects using Justrelate WebBuilder. It is meant to use in simple Websites without any login functionality. It is based on the Justrelate PortalApp.
+This app is a starting point for new projects built on JustRelate WebBuilder. It targets simple websites without any login or personalization functionality, and is based on the JustRelate Portal App.
+
+[Scrivito](https://www.scrivito.com/?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app) is the serverless, React-based CMS that powers WebBuilder. It combines WYSIWYG editing for content editors with full flexibility for developers, and since it's 100% serverless there is no CMS backend to patch or maintain.
 
 ## Features
 
-### Pagetypes
+### Page types
 
-It contains a Homepage and a Page. Als a Redirect exists
+- **Homepage** — the single root page of a site. Holds the page body as well as a site-wide header and footer (both built from `SectionWidget`s).
+- **Page** — a regular content page, nested anywhere below the homepage.
+- **Redirect** — forwards visitors to another page, file, or external URL instead of rendering content itself.
 
-### Binarytyoe
+### Binary types
 
-Image, Video, Donwload.
+Binary content types wrap an uploaded file:
+
+- **Image** — can be flagged as AI-generated or AI-modified (see [AI image badges](#other-features) below).
+- **Video** — a self-hosted video file.
+- **Download** — any file meant to be linked for download.
 
 ### Widgets
 
-#### Text
+| Widget | Purpose |
+| --- | --- |
+| Section | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer. |
+| Columns / Column | Arranges content side by side in up to 6 columns. |
+| Box | A content box with background, shadow, and rounded corners. |
+| Headline | A heading with configurable style and level (h1–h6). |
+| Text | Simple rich text. |
+| Image | Displays an `Image` object, with alignment and object-fit options. |
+| Slider | A slideshow that cycles through a list of images. |
+| Call to Action | A prominent button linking to a page, file, or URL. |
+| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio. |
+| Space | A vertical spacer with a configurable height. |
 
-As simple Text Widget.
+### Other features
 
-#### Image
+- **SEO & social metadata** — every page automatically renders a canonical URL, `hreflang` alternates for its other-language versions, and Open Graph/Twitter card metadata. Editors get a live preview of how a page will look when shared on social media.
+- **Consistent spacing** — every widget has margin/padding attributes, so editors can fine-tune spacing without custom CSS per widget.
+- **AI image badges** — images flagged as AI-generated or AI-modified automatically show a badge wherever they're rendered via `ImageTag`.
+- **Multi-site support** — helpers to resolve the current site from the request URL and to make sure a site is selected before a page renders, so one instance can serve several sites/domains.
+- **Custom editing UI** — additional editors (e.g. for enums and image object-fit) and an Open Graph/social card preview inside the Scrivito editor.
+- **Resilience** — an app-wide error boundary, a localized loading placeholder, and a custom 404 page.
 
-A Widget to intefrate an Image.
+## Project structure
 
-#### ...
+- `src/Objs` — page and binary content types (attributes, components, editing configs).
+- `src/Widgets` — widgets, structured the same way as `Objs`.
+- `src/Components` — shared React components, grouped by purpose:
+  - `Elements` — small reusable building blocks (e.g. `Favicon`, `ImageTag`, `Slider`).
+  - `Layout` — site-wide layout (`Navigation`, `Footer`, `PageWrapper`).
+  - `App` — app-wide infrastructure rendered once (metadata, error boundary, loading state, 404 page).
+  - `ScrivitoExtensions` — custom editing UI registered with the Scrivito editor.
+- `src/utils` — small, framework-agnostic helper functions.
+- `src/multiSite` — helpers for running one instance across multiple sites/domains.
 
-### otherFeatures
+Within `src`, prefer the `src/...` import alias over relative `../../` paths, e.g. `import { ensureString } from 'src/utils/ensureString'`. The alias is configured for Vite, Vitest, TypeScript, and ESLint, so it works consistently across building, testing, type-checking, and linting.
 
-#### Pages
+## Development
 
-Integration for OpenGraph and ....
+### Setup
 
-#### Widgets
+1. Clone the repository and run `npm install`.
+2. Copy `.env.example` to `.env` and set `SCRIVITO_INSTANCE_ID` to your CMS instance ID (and any other variables you need — see `.env.example`).
+3. Make sure you have Node.js ≥ 22 installed (`node -v`).
 
-All Widgets have Attributes for margins and paddings.
+### Running locally
 
-#### Images
+`npm start` starts a dev server on [localhost:8080](http://localhost:8080/) and reloads automatically as you edit code.
 
-Images can be marked as Ai generated or modified. It shows then a badge if Scrivito.ImageTag ist used.
+### Testing, linting, and type-checking
 
-#### ...
+- `npm test` runs the Vitest suite once; `npm run test:watch` runs it in watch mode; `npm run test:coverage` adds coverage reporting.
+- Test files live next to the code they test (e.g. `Loading.tsx` / `Loading.test.tsx`), written in TypeScript like the rest of the codebase.
+- `npm run lint` runs ESLint and knip (unused files/dependencies); `npm run types` runs the TypeScript compiler; `npm run prettier` checks formatting.
+- `npm run check` runs types, lint, prettier, and a production build concurrently — useful before opening a pull request.
 
-## Devlopment
+### Build
 
-### Start the App
+`npm run build` compiles JS, HTML, and CSS into `dist/`.
 
-Clone the Repo, npm install, create .env and fill it, npm start.
+### Prerendering
 
-### Base Devenloment
-
-npm run test runs the vitest suit. npm eslint, ...
-
-### Delpoyment
-
-This App comes with a script to prerender your app.
-
-### Other Stuff
-
-# Old Readme
-
-# Scrivito Portal App
-
-[![CMS: Scrivito](https://img.shields.io/badge/CMS-Scrivito-brightgreen.svg)](https://scrivito.com) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![CircleCI](https://dl.circleci.com/status-badge/img/gh/Scrivito/scrivito-portal-app/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/Scrivito/scrivito-portal-app/tree/main) [![GitHub last commit](https://img.shields.io/github/last-commit/Scrivito/scrivito-portal-app.svg)](https://github.com/Scrivito/scrivito-portal-app) [![GitHub top language](https://img.shields.io/github/languages/top/Scrivito/scrivito-portal-app.svg)](https://github.com/Scrivito/scrivito-portal-app)
-
-[Scrivito](https://www.scrivito.com/?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app) is the world's most secure, serverless JavaScript CMS. Based on ReactJS, it is completely maintenance-free, cost-effective, and has unprecedented security. Learn more about Scrivito at [scrivito.com](https://www.scrivito.com/?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app).
-
-The Scrivito Portal App shows Scrivito’s features and is a great basis for your own Scrivito website projects.
-
-## Features
-
-Scrivito is a SaaS Content Management Service, built for digital agencies and medium to large sized businesses.
-
-It is the only CMS that combines unmatched WYSIWYG usability for editors with maximum flexibility for developers.
-
-And because Scrivito is 100% serverless, you'll never have to patch your CMS, so it's the most secure and cost-effective solution on the market.
-
-## Getting Started
-
-### Clone repository
-
-```
-git clone https://github.com/Scrivito/scrivito-portal-app.git
-
-cd scrivito-portal-app/
-```
-
-### Install/check prerequisites
-
-Make sure that you have [![node ≥ 22.0](https://img.shields.io/badge/node-≥%2022.0-blue.svg)](https://nodejs.org) installed.
-
-```
-node -v
-# should output something like v22.20.0
-```
-
-### Install dependencies
-
-Now call `npm install` in the command line to install all JS dependencies (which are placed in the folder `node_modules/`).
-
-### Configure environment variables
-
-The Scrivito Portal App uses environment variables for configuration. You can set these variables in your environment, or use the [dotenv](https://github.com/motdotla/dotenv) library to load them from a `.env` file in the project root.
-
-See [.env.example](.env.example) for an example configuration file.
-
-#### Specify the Scrivito CMS to use
-
-The Scrivito Portal App requires the instance ID of your CMS. Set the `SCRIVITO_INSTANCE_ID` environment variable to your CMS instance ID.
-
-## How to develop
-
-Calling `npm start` will start a webserver, which listens to [localhost:8080](http://localhost:8080/). Open this URL in your browser. It should also automatically reload the page after changes to the code have been made.
-
-## How to build/compile
-
-Calling `npm run build` will compile all JS, HTML and CSS and place it in the `dist/` folder.
-
-## How to prerender
-
-Calling `SCRIVITO_ORIGIN=http://localhost:8080 npm run prerender` will compile all JS, HTML and CSS, prerender most pages and place it in the `dist-ssr/` folder.
+`SCRIVITO_ORIGIN=http://localhost:8080 npm run prerender` builds the app and additionally prerenders pages into static HTML in `dist-ssr/`, improving SEO and initial load performance. `npm run lighthouse` builds, prerenders, and runs Lighthouse CI against the result.
 
 ## Documentation
 
-Comprehensive documentation is available at [scrivito.com/documentation](https://www.scrivito.com/documentation?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app). Feel free to [reach out to us](https://www.scrivito.com/support?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app) if you have any questions.
-
-Have fun!
+Comprehensive documentation is available at [scrivito.com/documentation](https://www.scrivito.com/documentation?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app). Feel free to [reach out](https://www.scrivito.com/support?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app) if you have any questions.
