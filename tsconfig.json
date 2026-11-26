@@ -17,6 +17,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ESNext",
+    "types": ["vitest/globals", "@testing-library/jest-dom/vitest"],
     "useDefineForClassFields": true
   },
   "include": ["src"],

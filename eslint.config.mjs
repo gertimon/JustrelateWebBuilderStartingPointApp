@@ -22,13 +22,7 @@ export default defineConfig([
     },
     languageOptions: {
       parserOptions: {
-        projectService: {
-          allowDefaultProject: [
-            'src/Objs/Page/PageComponent.test.js',
-            'src/Widgets/HeadlineWidget/HeadlineWidgetComponent.test.js',
-            'src/test/setup.js',
-          ],
-        },
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -117,6 +111,8 @@ export default defineConfig([
         afterEach: 'readonly',
         beforeAll: 'readonly',
         afterAll: 'readonly',
+        console: 'readonly',
+        document: 'readonly',
       },
     },
   },

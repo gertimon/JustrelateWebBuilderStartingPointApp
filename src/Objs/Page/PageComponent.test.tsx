@@ -1,11 +1,9 @@
 import { render } from '@testing-library/react'
-import * as Scrivito from 'scrivito'
-
-// Classes must be registered before getClass() is called
-import './PageObjClass'
+import { Page } from './PageObjClass'
 import { PageComponent } from './PageComponent'
 
-const makePage = (attrs) => Scrivito.getClass('Page').create(attrs)
+const makePage = (attrs: Parameters<typeof Page.create>[0]) =>
+  Page.create(attrs)
 
 describe('PageComponent', () => {
   it('renders the body widgetlist inside a main element', () => {

@@ -1,21 +1,19 @@
 import { render, screen } from '@testing-library/react'
 import * as Scrivito from 'scrivito'
-
-// Classes must be registered before getClass() is called
-import 'src/Objs/Page/PageObjClass'
-import './HeadlineWidgetClass'
+import { Page } from 'src/Objs/Page/PageObjClass'
+import { HeadlineWidget } from './HeadlineWidgetClass'
 import { HeadlineWidgetComponent } from './HeadlineWidgetComponent'
 
 // currentPage() is unsupported in inMemory — stub only the language lookup
 vi.spyOn(Scrivito, 'currentPage').mockReturnValue({
   language: () => 'de',
   siteId: () => 'de',
-})
+} as unknown as Scrivito.Obj)
 
 // Widgets must be saved inside an Obj before widget.get() works
-const makeWidget = (attrs) => {
-  const widget = new (Scrivito.getClass('HeadlineWidget'))(attrs)
-  Scrivito.getClass('Page').create({ body: [widget] })
+const makeWidget = (attrs: ConstructorParameters<typeof HeadlineWidget>[0]) => {
+  const widget = new HeadlineWidget(attrs)
+  Page.create({ body: [widget] })
   return widget
 }
 

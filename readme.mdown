@@ -1,3 +1,65 @@
+# Justrelate WebBuilder SartingpointApp
+
+## Description
+
+This App Is used to start new projects using Justrelate WebBuilder. It is meant to use in simple Websites without any login functionality. It is based on the Justrelate PortalApp.
+
+## Features
+
+### Pagetypes
+
+It contains a Homepage and a Page. Als a Redirect exists
+
+### Binarytyoe
+
+Image, Video, Donwload.
+
+### Widgets
+
+#### Text
+
+As simple Text Widget.
+
+#### Image
+
+A Widget to intefrate an Image.
+
+#### ...
+
+### otherFeatures
+
+#### Pages
+
+Integration for OpenGraph and ....
+
+#### Widgets
+
+All Widgets have Attributes for margins and paddings.
+
+#### Images
+
+Images can be marked as Ai generated or modified. It shows then a badge if Scrivito.ImageTag ist used.
+
+#### ...
+
+## Devlopment
+
+### Start the App
+
+Clone the Repo, npm install, create .env and fill it, npm start.
+
+### Base Devenloment
+
+npm run test runs the vitest suit. npm eslint, ...
+
+### Delpoyment
+
+This App comes with a script to prerender your app.
+
+### Other Stuff
+
+# Old Readme
+
 # Scrivito Portal App
 
 [![CMS: Scrivito](https://img.shields.io/badge/CMS-Scrivito-brightgreen.svg)](https://scrivito.com) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![CircleCI](https://dl.circleci.com/status-badge/img/gh/Scrivito/scrivito-portal-app/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/Scrivito/scrivito-portal-app/tree/main) [![GitHub last commit](https://img.shields.io/github/last-commit/Scrivito/scrivito-portal-app.svg)](https://github.com/Scrivito/scrivito-portal-app) [![GitHub top language](https://img.shields.io/github/languages/top/Scrivito/scrivito-portal-app.svg)](https://github.com/Scrivito/scrivito-portal-app)
