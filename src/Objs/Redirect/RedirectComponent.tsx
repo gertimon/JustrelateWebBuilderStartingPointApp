@@ -3,15 +3,17 @@ import {
   ensureUserIsLoggedIn,
   isEditorLoggedIn,
   isUserLoggedIn,
+  Link,
   load,
+  Obj,
   provideComponent,
   urlFor,
 } from 'scrivito'
 import { Redirect } from './RedirectObjClass'
 
-provideComponent(Redirect, ({ page }) => {
-  const requireLogin = page.get('requireLogin')
-  const destination = page.get('destination')
+export const RedirectComponent = ({ page }: { page: Obj }) => {
+  const requireLogin = page.get('requireLogin') as boolean
+  const destination = page.get('destination') as Link | null
 
   useEffect(() => {
     if (requireLogin && !isUserLoggedIn()) {
@@ -53,4 +55,5 @@ provideComponent(Redirect, ({ page }) => {
   }
 
   return null
-})
+}
+provideComponent(Redirect, RedirectComponent)

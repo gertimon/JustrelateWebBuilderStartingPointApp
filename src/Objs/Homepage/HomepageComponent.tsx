@@ -1,6 +1,7 @@
-import { ContentTag, provideComponent } from 'scrivito'
+import { ContentTag, Obj, provideComponent } from 'scrivito'
 import { Homepage } from './HomepageObjClass'
 
-provideComponent(Homepage, ({ page }) => (
+export const HomepageComponent = ({ page }: { page: Obj }) => (
   <ContentTag tag="main" id="main" content={page} attribute="body" />
-))
+)
+provideComponent(Homepage, HomepageComponent)
