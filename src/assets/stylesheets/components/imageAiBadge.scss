@@ -1,0 +1,12 @@
+.image-ai-badge {
+  position: relative;
+  display: inline-block;
+
+  &__badge {
+    position: absolute;
+    top: 0rem;
+    right: 0rem;
+    width: auto;
+    height: 2.25rem;
+  }
+}

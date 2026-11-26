@@ -15,6 +15,18 @@ provideEditingConfig(Image, {
       title: 'Tags',
       description: 'Make it easier to find this image by adding some tags.',
     },
+    usesAi: {
+      title: 'Uses AI',
+      description:
+        'Indicates whether this image was generated or modified using AI,' +
+        ' so the required EU AI label is shown automatically wherever the' +
+        ' image is used.',
+      values: [
+        { value: 'no', title: 'No' },
+        { value: 'modified', title: 'Modified using AI' },
+        { value: 'generated', title: 'Generated using AI' },
+      ],
+    },
   },
-  properties: ['alternativeText', 'tags'],
+  properties: ['alternativeText', 'tags', 'usesAi'],
 })

@@ -1,6 +1,5 @@
 import {
   provideComponent,
-  ImageTag,
   isInPlaceEditingActive,
   LinkTag,
   connect,
@@ -8,7 +7,9 @@ import {
   WidgetTag,
 } from 'scrivito'
 import { ImageWidget } from './ImageWidgetClass'
+import { ImageTag } from '../../Components/Elements/ImageTag'
 import { alternativeTextForObj } from '../../utils/alternativeTextForObj'
+import { usesAiForObj } from '../../utils/usesAiForObj'
 import { widgetSpacingStyle } from '../../utils/widgetSpacingStyle'
 import { CSSProperties } from 'react'
 
@@ -42,6 +43,7 @@ provideComponent(ImageWidget, ({ widget }) => {
           attribute="image"
           content={widget}
           style={style}
+          usesAi={usesAiForObj(widget.get('image'))}
         />
       </LinkWrapper>
     </WidgetTag>
