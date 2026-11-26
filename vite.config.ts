@@ -111,6 +111,7 @@ export default defineConfig(({ mode }) => {
         '@honeybadger-io/js': HONEYBADGER_API_KEY
           ? '@honeybadger-io/js'
           : resolve(import.meta.dirname, 'src/honeybadgerStub.ts'),
+        src: resolve(import.meta.dirname, 'src'),
       },
     },
     server: {

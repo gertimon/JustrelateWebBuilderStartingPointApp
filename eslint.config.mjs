@@ -4,6 +4,7 @@ import tsEslint from 'typescript-eslint'
 import arabastaReact from '@arabasta/eslint-plugin-react'
 import jsxA11Y from 'eslint-plugin-jsx-a11y-x'
 import importX from 'eslint-plugin-import-x'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import eslintReact from '@eslint-react/eslint-plugin'
 import stylistic from '@stylistic/eslint-plugin'
 
@@ -34,6 +35,7 @@ export default defineConfig([
 
     settings: {
       'import-x/resolver-next': [
+        createTypeScriptImportResolver(),
         importX.createNodeResolver({ extensions: ['.ts', '.tsx', '.js'] }),
       ],
 

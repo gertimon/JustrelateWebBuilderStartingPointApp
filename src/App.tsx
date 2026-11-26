@@ -1,13 +1,13 @@
 import { connect, currentLanguage, CurrentPage } from 'scrivito'
 
-import { CurrentPageMetadata } from './Components/CurrentPageMetadata'
-import { ErrorBoundary } from './Components/ErrorBoundary'
-import { Favicon } from './Components/Favicon'
-import { Footer } from './Components/Footer'
-import { Navigation } from './Components/Navigation'
-import { NotFoundErrorPage } from './Components/NotFoundErrorPage'
+import { CurrentPageMetadata } from 'src/Components/App/CurrentPageMetadata'
+import { ErrorBoundary } from 'src/Components/App/ErrorBoundary'
+import { Favicon } from 'src/Components/Elements/Favicon'
+import { Footer } from 'src/Components/Layout/Footer'
+import { Navigation } from 'src/Components/Layout/Navigation'
+import { NotFoundErrorPage } from 'src/Components/App/NotFoundErrorPage'
 
-import { PageWrapper } from './Components/PageWrapper'
+import { PageWrapper } from 'src/Components/Layout/PageWrapper'
 
 export function App({
   appWrapperRef,

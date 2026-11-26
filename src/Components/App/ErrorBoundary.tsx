@@ -1,6 +1,6 @@
 import { Component } from 'react'
-import errorBackground from '../assets/images/error-background.jpg'
-import spaceman from '../assets/images/spaceman.svg'
+import errorBackground from '../../assets/images/error-background.jpg'
+import spaceman from '../../assets/images/spaceman.svg'
 
 interface ErrorBoundaryProps {
   children: React.ReactNode

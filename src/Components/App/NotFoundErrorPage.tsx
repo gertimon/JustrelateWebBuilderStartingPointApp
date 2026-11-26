@@ -11,7 +11,7 @@ import {
   NotFoundErrorPage as ScrivitoNotFoundErrorPage,
 } from 'scrivito'
 import { Loading } from './Loading'
-import { defaultSiteVersions } from '../multiSite/defaultSiteVersions'
+import { defaultSiteVersions } from '../../multiSite/defaultSiteVersions'
 
 // Make sure, that you have a proxy running for these URLs, otherwise you'll see an endless loop.
 const RELOAD_SUBPATHS = ['/auth']

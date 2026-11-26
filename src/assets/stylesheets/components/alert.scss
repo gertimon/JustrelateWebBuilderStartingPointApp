@@ -9,4 +9,10 @@
     --alert-background-color: var(--color-primary);
     --alert-text-color: var(--color-text-light);
   }
+
+  &-warning {
+    --alert-border-color: var(--color-warning);
+    --alert-background-color: var(--color-warning);
+    --alert-text-color: var(--color-text);
+  }
 }
