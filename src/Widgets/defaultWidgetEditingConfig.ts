@@ -27,9 +27,15 @@ export const defaultWidgetEditingConfigAttributes = {
   },
 }
 
-export const defaultWidgetInitialContent = ({ marginBottom = '1rem' }) =>
+export const defaultWidgetInitialContent = ({
+  marginBottom = '1rem',
+  paddingTop = '',
+  paddingBottom = '',
+}) =>
   ({
     marginBottom,
+    paddingTop,
+    paddingBottom,
   }) as const
 
 export const defaultWidgetPropertiesGroups = [

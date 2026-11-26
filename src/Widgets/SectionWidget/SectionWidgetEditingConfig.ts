@@ -33,7 +33,11 @@ provideEditingConfig(SectionWidget, {
   properties: () => ['backgroundColor'],
   propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
-    ...defaultWidgetInitialContent({ marginBottom: '' }),
+    ...defaultWidgetInitialContent({
+      marginBottom: '',
+      paddingTop: '2rem',
+      paddingBottom: '2rem',
+    }),
     backgroundColor: 'transparent',
   },
 })
