@@ -1,0 +1,80 @@
+.slider {
+  position: relative;
+
+  &__viewport {
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-light-grey);
+    }
+
+    &--prev {
+      left: var(--grid-gutter);
+
+      svg {
+        transform: scaleX(-1);
+      }
+    }
+
+    &--next {
+      right: var(--grid-gutter);
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: var(--grid-gutter);
+    left: 50%;
+    display: flex;
+    gap: 0.5rem;
+    transform: translateX(-50%);
+  }
+
+  &__dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+
+    &--active {
+      background: var(--color-white);
+    }
+  }
+}
