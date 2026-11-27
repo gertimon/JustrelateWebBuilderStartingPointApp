@@ -40,6 +40,7 @@ Binary content types wrap an uploaded file:
 | Call to Action                      | A prominent button linking to a page, file, or URL.                                                                    |
 | Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                          |
 | Space                               | A vertical spacer with a configurable height.                                                                          |
+| Table                               | A rich-text table with controls to add/remove rows and columns.                                                        |
 | A/B Test                            | Shows one of several nested variants to visitors, persisting the chosen variant per visitor so repeat visits match.    |
 | Campaign                            | Shows the nested content whose value matches a URL parameter, based on a referenced Campaign and its valid date range. |
 
