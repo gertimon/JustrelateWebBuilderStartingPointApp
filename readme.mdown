@@ -22,25 +22,32 @@ Binary content types wrap an uploaded file:
 - **Video** — a self-hosted video file.
 - **Download** — any file meant to be linked for download.
 
+### Management types
+
+- **Campaign** — defines a URL parameter name and its valid values, plus an optional valid-from/valid-until date range. Managed centrally in the content browser and referenced from pages via the Campaign widget, so the same campaign can drive personalized content across multiple pages.
+
 ### Widgets
 
-| Widget                              | Purpose                                                                                                            |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer. |
-| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                  |
-| Box                                 | A content box with background, shadow, and rounded corners.                                                        |
-| Headline                            | A heading with configurable style and level (h1–h6).                                                               |
-| Text                                | Simple rich text.                                                                                                  |
-| Image                               | Displays an `Image` object, with alignment and object-fit options.                                                 |
-| Slider                              | A slideshow that cycles through a list of images.                                                                  |
-| Call to Action                      | A prominent button linking to a page, file, or URL.                                                                |
-| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                      |
-| Space                               | A vertical spacer with a configurable height.                                                                      |
+| Widget                              | Purpose                                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer.     |
+| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                      |
+| Box                                 | A content box with background, shadow, and rounded corners.                                                            |
+| Headline                            | A heading with configurable style and level (h1–h6).                                                                   |
+| Text                                | Simple rich text.                                                                                                      |
+| Image                               | Displays an `Image` object, with alignment and object-fit options.                                                     |
+| Slider                              | A slideshow that cycles through a list of images.                                                                      |
+| Call to Action                      | A prominent button linking to a page, file, or URL.                                                                    |
+| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                          |
+| Space                               | A vertical spacer with a configurable height.                                                                          |
+| A/B Test                            | Shows one of several nested variants to visitors, persisting the chosen variant per visitor so repeat visits match.    |
+| Campaign                            | Shows the nested content whose value matches a URL parameter, based on a referenced Campaign and its valid date range. |
 
 ### Other features
 
 - **SEO & social metadata** — every page automatically renders a canonical URL, `hreflang` alternates for its other-language versions, and Open Graph/Twitter card metadata. Editors get a live preview of how a page will look when shared on social media.
 - **Consistent spacing** — every widget has margin/padding attributes, so editors can fine-tune spacing without custom CSS per widget.
+- **Centralized color palette** — colors are defined once, in the `$colors` map in `src/assets/stylesheets/utils/colors.scss`, which generates a `--color-*` CSS variable plus `.bg-*`/`.text-*` utility classes for each, automatically picking a readable text color per background. The subset of colors offered in editing dialogs' color pickers (e.g. for Section/Box backgrounds or Call to Action buttons) is configured separately in `src/constants.ts` (`backgroundColors`/`highlightColors`).
 - **AI image badges** — images flagged as AI-generated or AI-modified automatically show a badge wherever they're rendered via `ImageTag`.
 - **Multi-site support** — helpers to resolve the current site from the request URL and to make sure a site is selected before a page renders, so one instance can serve several sites/domains.
 - **Custom editing UI** — additional editors (e.g. for enums and image object-fit) and an Open Graph/social card preview inside the Scrivito editor.

@@ -64,6 +64,7 @@ function defaultFilters() {
           selected: true,
         },
         Image: filterOptionForObjClass('Image'),
+        Campaign: filterOptionForObjClass('Campaign'),
         Pages: {
           title: 'Pages',
           icon: 'sheet',
@@ -120,6 +121,7 @@ function isFilterPresentationsKey(
 
 // Icons are listed at https://www.scrivito.com/js-sdk/configureContentBrowser#filter-definition
 const FILTER_PRESENTATIONS = {
+  Campaign: { title: 'Campaigns', icon: 'flag' },
   Download: { title: 'Downloads', icon: 'pdf' },
   Font: { title: 'Fonts', icon: 'pen' },
   Homepage: { title: 'Homepage', icon: 'inbox' },

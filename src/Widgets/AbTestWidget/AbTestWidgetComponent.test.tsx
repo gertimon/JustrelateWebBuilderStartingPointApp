@@ -35,9 +35,7 @@ function makeWidget() {
 
 describe('AbTestWidgetComponent', () => {
   it('renders every variant while editing', () => {
-    vi.spyOn(Scrivito, 'currentEditor').mockReturnValue(
-      {} as ReturnType<typeof Scrivito.currentEditor>,
-    )
+    vi.spyOn(Scrivito, 'isInPlaceEditingActive').mockReturnValue(true)
     const widget = makeWidget()
 
     render(<AbTestWidgetComponent widget={widget} />)
@@ -47,7 +45,7 @@ describe('AbTestWidgetComponent', () => {
   })
 
   it('renders only one variant live and keeps it sticky', () => {
-    vi.spyOn(Scrivito, 'currentEditor').mockReturnValue(null)
+    vi.spyOn(Scrivito, 'isInPlaceEditingActive').mockReturnValue(false)
     const widget = makeWidget()
 
     render(<AbTestWidgetComponent widget={widget} />)

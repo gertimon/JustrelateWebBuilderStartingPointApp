@@ -13,42 +13,45 @@ import { usesAiForObj } from 'src/utils/usesAiForObj'
 import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 import { CSSProperties } from 'react'
 
-provideComponent(ImageWidget, ({ widget }) => {
-  const classNames = ['widget', 'image-widget']
-  const alignment = widget.get('alignment')
-  if (alignment) classNames.push(`image-widget--align-${alignment}`)
+provideComponent(
+  ImageWidget,
+  connect(({ widget }) => {
+    const classNames = ['widget', 'image-widget']
+    const alignment = widget.get('alignment')
+    if (alignment) classNames.push(`image-widget--align-${alignment}`)
 
-  let style: CSSProperties | undefined
-  const height = widget.get('height')
-  if (height) style = { ...style, height }
-  const width = widget.get('width')
-  if (width) style = { ...style, width }
-  const objectFit = widget.get('objectFit')
-  if (height && objectFit === 'cover') style = { ...style, objectFit }
+    let style: CSSProperties | undefined
+    const height = widget.get('height')
+    if (height) style = { ...style, height }
+    const width = widget.get('width')
+    if (width) style = { ...style, width }
+    const objectFit = widget.get('objectFit')
+    if (height && objectFit === 'cover') style = { ...style, objectFit }
 
-  return (
-    <WidgetTag
-      className={classNames.join(' ')}
-      style={widgetSpacingStyle(widget)}
-    >
-      <LinkWrapper link={widget.get('link')}>
-        <ImageTag
-          alt={
-            widget.get('alternativeText') ||
-            alternativeTextForObj(widget.get('image'))
-          }
-          className={
-            widget.get('roundCorners') ? 'image-widget--rounded' : undefined
-          }
-          attribute="image"
-          content={widget}
-          style={style}
-          usesAi={usesAiForObj(widget.get('image'))}
-        />
-      </LinkWrapper>
-    </WidgetTag>
-  )
-})
+    return (
+      <WidgetTag
+        className={classNames.join(' ')}
+        style={widgetSpacingStyle(widget)}
+      >
+        <LinkWrapper link={widget.get('link')}>
+          <ImageTag
+            alt={
+              widget.get('alternativeText') ||
+              alternativeTextForObj(widget.get('image'))
+            }
+            className={
+              widget.get('roundCorners') ? 'image-widget--rounded' : undefined
+            }
+            attribute="image"
+            content={widget}
+            style={style}
+            usesAi={usesAiForObj(widget.get('image'))}
+          />
+        </LinkWrapper>
+      </WidgetTag>
+    )
+  }),
+)
 
 const LinkWrapper = connect(function LinkWrapper({
   link,

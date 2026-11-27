@@ -126,6 +126,36 @@ act(() => vi.advanceTimersByTime(3000))
 
 `tsconfig.json` includes `"types": ["vitest/globals", "@testing-library/jest-dom/vitest"]`, so Vitest globals and jest-dom matchers (`toHaveAttribute`, `toBeInTheDocument`, …) type-check without any per-file setup.
 
+## Scrivito components
+
+### Wrap in `connect()` when reading attributes off a referenced Obj
+
+A component registered via `provideComponent` only re-renders automatically for the Obj/Widget it was given directly. If it also calls `.get()` on something reached through a `reference`/`referencelist`/`link` attribute (e.g. `widget.get('image').get('alternativeText')`, or `link.title()`/`link.url()`), that referenced content may not be loaded yet — without `connect()`, the component doesn't subscribe to that load and silently renders stale/empty data until something unrelated happens to trigger a re-render. This "works" in a lot of manual testing by accident, because the data is often already cached.
+
+Wrap the component (or just the inner part that touches the referenced content) with `connect()`:
+
+```ts
+provideComponent(
+  ImageWidget,
+  connect(({ widget }) => {
+    const alt = alternativeTextForObj(widget.get('image')) // reads the referenced Image's own attribute
+    ...
+  }),
+)
+```
+
+No `connect()` is needed when the component only reads its own attributes, or passes a reference straight through to `ContentTag`/`LinkTag`/`ImageTag` — those already handle the loading internally.
+
+### `connect()` doesn't cover `useEffect` — use `load()` there
+
+`connect()` only catches the "not loaded yet" signal thrown during the component's _render_ phase. If the referenced-content access happens inside a `useEffect` instead (e.g. to read `window.location` first, so it has to run client-side after mount), `connect()` wrapping the component does nothing for it, and without `console` open the error partially fails silently instead of showing a clear stack trace. Wrap that access in `load()` and consume the result via `.then()`, the same way `RedirectComponent` already does for `urlFor(destination)`:
+
+```ts
+useEffect(() => {
+  load(() => widget.container().get('campaign')).then(setCampaign)
+}, [widgetId])
+```
+
 ## Imports
 
 Prefer the `src/...` alias over relative `../../` paths, e.g. `import { ensureString } from 'src/utils/ensureString'`. It's configured in `vite.config.ts` (`resolve.alias`), `vitest.config.ts` (same), `tsconfig.json` (`paths`), and `eslint.config.mjs` (via `eslint-import-resolver-typescript`).
