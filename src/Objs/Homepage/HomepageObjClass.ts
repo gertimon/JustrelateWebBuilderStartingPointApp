@@ -5,7 +5,6 @@ export const Homepage = provideObjClass('Homepage', {
   attributes: {
     ...defaultPageAttributes,
     baseUrl: 'stringlist',
-    body: ['widgetlist', { only: 'SectionWidget' }],
     contentTitle: 'string',
     footer: ['widgetlist', { only: 'SectionWidget' }],
   },

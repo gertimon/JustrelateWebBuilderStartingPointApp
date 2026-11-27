@@ -1,5 +1,6 @@
 export const defaultPageAttributes = {
   title: 'string',
+  body: ['widgetlist', { only: ['SectionWidget'] }],
   // Layout widgets
   // Meta tags
   description: 'string',
