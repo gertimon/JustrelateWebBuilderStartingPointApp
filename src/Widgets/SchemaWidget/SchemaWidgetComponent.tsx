@@ -19,57 +19,60 @@ import { SchemaWidget, SchemaWidgetInstance } from './SchemaWidgetClass'
 
 const VALIDATED_ATTRIBUTES = ['email', 'telephone']
 
-export function alertClassFor(schema: SchemaWidgetInstance): string {
+export function alertClassFor(schema: SchemaWidgetInstance): Array<string> {
   const results = VALIDATED_ATTRIBUTES.flatMap((attribute) =>
     validationResultsFor(schema, attribute),
   )
 
   if (results.some((result) => result.severity === 'error')) {
-    return 'alert-danger'
+    return ['alert-danger', 'bg-danger']
   }
   if (results.some((result) => result.severity === 'warning')) {
-    return 'alert-warning'
+    return ['alert-warning', 'bg-warning']
   }
-  return 'alert-info'
+  return ['alert-info', 'bg-primary']
 }
 
-const SchemaLd = connect(({ schema }: { schema: SchemaWidgetInstance }) => {
-  const type = schema.get('type')
-  const page = currentPage()
+const SchemaLd = connect(
+  ({ schema }: { schema: SchemaWidgetInstance; alertClass: string }) => {
+    const type = schema.get('type')
+    const page = currentPage()
+    const validationClasses = alertClassFor(schema)
 
-  if (!type) {
-    return isInPlaceEditingActive() ? (
-      <div className="alert alert-warning">No type selected</div>
-    ) : null
-  }
+    if (!type) {
+      return isInPlaceEditingActive() ? (
+        <div className="alert alert-warning">No type selected</div>
+      ) : null
+    }
 
-  const createJsonLd = jsonLd[type]
+    const createJsonLd = jsonLd[type]
 
-  if (!createJsonLd) {
-    return isInPlaceEditingActive() ? (
-      <div className="alert alert-warning">Unknown type: {type}</div>
-    ) : null
-  }
+    if (!createJsonLd) {
+      return isInPlaceEditingActive() ? (
+        <div className="alert alert-warning">Unknown type: {type}</div>
+      ) : null
+    }
 
-  const json = createJsonLd(schema, page)
+    const json = createJsonLd(schema, page)
 
-  return (
-    <SchemaWidgetComponent
-      type={type}
-      json={json}
-      alertClassName={alertClassFor(schema)}
-    />
-  )
-})
+    return (
+      <SchemaWidgetComponent
+        type={type}
+        json={json}
+        validationClasses={validationClasses}
+      />
+    )
+  },
+)
 
 export const SchemaWidgetComponent = ({
   type,
   json,
-  alertClassName = 'alert-info',
+  validationClasses = ['alert-info', 'bg-primary'],
 }: {
   type: string
   json: object
-  alertClassName?: string
+  validationClasses?: Array<string>
 }) => {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -84,11 +87,11 @@ export const SchemaWidgetComponent = ({
   return (
     <>
       {isInPlaceEditingActive() && (
-        <div className={`alert ${alertClassName}`}>
+        <div className={`alert ${validationClasses[0] as string}`}>
           <strong>Json for {type}</strong>
           <div>
             <button
-              className="cta bg-primary --small"
+              className={`cta ${validationClasses[1] as string} --small me-2`}
               onClick={() => setOpen(!open)}
               title={open ? 'Hide JSON' : 'Show JSON'}
               aria-label={open ? 'Hide JSON' : 'Show JSON'}
@@ -96,7 +99,7 @@ export const SchemaWidgetComponent = ({
               {open ? <ChevronUpIcon /> : <ChevronDownIcon />}
             </button>
             <button
-              className="cta bg-primary --small ms-2"
+              className={`cta ${validationClasses[1] as string} --small me-2`}
               onClick={copyJson}
               title="Copy JSON"
               aria-label="Copy JSON"
@@ -105,7 +108,7 @@ export const SchemaWidgetComponent = ({
             </button>
             <a
               href="https://developers.google.com/search/docs/appearance/structured-data"
-              className="cta bg-primary --small ms-2"
+              className={`cta ${validationClasses[1] as string} --small me-2`}
               target="_blank"
               rel="noopener noreferrer nofollow"
               title="Validate your markup"
