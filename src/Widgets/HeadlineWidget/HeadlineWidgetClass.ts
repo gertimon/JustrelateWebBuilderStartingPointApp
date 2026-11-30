@@ -29,6 +29,7 @@ export const HeadlineWidget = provideWidgetClass('HeadlineWidget', {
       },
     ],
     uppercase: 'boolean',
+    anchor: 'string',
   },
   extractTextAttributes: ['headline'],
 })

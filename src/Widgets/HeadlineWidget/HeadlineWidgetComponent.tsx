@@ -6,10 +6,12 @@ import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
   const style = widget.get('style') || 'h2'
   const alignment = widget.get('alignment')
+  const anchor = widget.get('anchor')
 
   const classNames = [`headline-widget--style-${style as string}`]
   if (alignment) classNames.push(`align-${alignment as string}`)
   if (widget.get('uppercase')) classNames.push('uppercase')
+  if (anchor) classNames.push('--has-anchor')
 
   return (
     <WidgetTag
@@ -21,7 +23,7 @@ export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
         attribute="headline"
         className={classNames.join(' ')}
         tag={tag(widget.get('level') as string, style as string)}
-        id={slugify(widget.get('headline') as string)}
+        id={slugify(widget.get('anchor') as string)}
       />
     </WidgetTag>
   )

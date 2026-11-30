@@ -6,6 +6,7 @@ import {
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
 } from 'src/Widgets/defaultWidgetEditingConfig'
+import { slugify } from '@justrelate/slugify'
 
 provideEditingConfig(HeadlineWidget, {
   title: 'Headline',
@@ -57,8 +58,12 @@ provideEditingConfig(HeadlineWidget, {
       ],
     },
     uppercase: { title: 'Uppercase?', description: 'Default: No' },
+    anchor: {
+      title: 'Anchor',
+      description: '',
+    },
   },
-  properties: ['style', 'level', 'alignment', 'uppercase'],
+  properties: ['style', 'level', 'alignment', 'uppercase', 'anchor'],
   propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
     ...defaultWidgetInitialContent({}),
@@ -73,6 +78,17 @@ provideEditingConfig(HeadlineWidget, {
       (headline) => {
         if (!headline) {
           return { message: 'The headline must be set.', severity: 'error' }
+        }
+      },
+    ],
+    [
+      'anchor',
+      (anchor) => {
+        if (typeof anchor !== 'string' || !anchor) return
+
+        return {
+          message: `used anchor is #${slugify(anchor)}`,
+          severity: 'info',
         }
       },
     ],
