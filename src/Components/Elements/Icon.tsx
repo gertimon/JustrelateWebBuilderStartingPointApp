@@ -1,12 +1,16 @@
 export function Icon({
   path,
+  fillRule,
   size = 16,
   className,
 }: {
-  path: string
+  path: string | string[]
+  fillRule?: 'evenodd' | 'nonzero'
   size?: number
   className?: string
 }) {
+  const paths = Array.isArray(path) ? path : [path]
+
   return (
     <svg
       viewBox="0 0 16 16"
@@ -16,7 +20,9 @@ export function Icon({
       aria-hidden="true"
       className={className}
     >
-      <path d={path} />
+      {paths.map((d) => (
+        <path key={d} d={d} fillRule={fillRule} />
+      ))}
     </svg>
   )
 }

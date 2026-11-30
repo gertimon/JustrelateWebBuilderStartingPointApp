@@ -5,7 +5,14 @@ import {
   isInPlaceEditingActive,
   currentPage,
 } from 'scrivito'
-import { ChevronDownIcon, ChevronUpIcon } from 'src/Components/Elements/Icons'
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+} from 'src/Components/Elements/Icons'
+import { copyToClipboard } from 'src/utils/copyToClipboard'
 import { jsonLd } from './Schemas'
 import { SchemaWidget, SchemaWidgetInstance } from './SchemaWidgetClass'
 
@@ -40,6 +47,15 @@ export const SchemaWidgetComponent = ({
   json: object
 }) => {
   const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const copyJson = () => {
+    copyToClipboard(JSON.stringify(json, null, 2)).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
+
   return (
     <>
       {isInPlaceEditingActive() && (
@@ -49,17 +65,28 @@ export const SchemaWidgetComponent = ({
             <button
               className="cta bg-primary --small"
               onClick={() => setOpen(!open)}
+              title={open ? 'Hide JSON' : 'Show JSON'}
               aria-label={open ? 'Hide JSON' : 'Show JSON'}
             >
               {open ? <ChevronUpIcon /> : <ChevronDownIcon />}
+            </button>
+            <button
+              className="cta bg-primary --small ms-2"
+              onClick={copyJson}
+              title="Copy JSON"
+              aria-label="Copy JSON"
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
             </button>
             <a
               href="https://developers.google.com/search/docs/appearance/structured-data"
               className="cta bg-primary --small ms-2"
               target="_blank"
               rel="noopener noreferrer nofollow"
+              title="Validate your markup"
+              aria-label="Validate your markup"
             >
-              Validate your markup
+              <ExternalLinkIcon />
             </a>
           </div>
           {open && <pre>{JSON.stringify(json, null, 2)}</pre>}
