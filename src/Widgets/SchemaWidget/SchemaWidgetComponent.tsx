@@ -33,37 +33,35 @@ export function alertClassFor(schema: SchemaWidgetInstance): Array<string> {
   return ['alert-info', 'bg-primary']
 }
 
-const SchemaLd = connect(
-  ({ schema }: { schema: SchemaWidgetInstance; alertClass: string }) => {
-    const type = schema.get('type')
-    const page = currentPage()
-    const validationClasses = alertClassFor(schema)
+const SchemaLd = connect(({ schema }: { schema: SchemaWidgetInstance }) => {
+  const type = schema.get('type')
+  const page = currentPage()
+  const validationClasses = alertClassFor(schema)
 
-    if (!type) {
-      return isInPlaceEditingActive() ? (
-        <div className="alert alert-warning">No type selected</div>
-      ) : null
-    }
+  if (!type) {
+    return isInPlaceEditingActive() ? (
+      <div className="alert alert-warning">No type selected</div>
+    ) : null
+  }
 
-    const createJsonLd = jsonLd[type]
+  const createJsonLd = jsonLd[type]
 
-    if (!createJsonLd) {
-      return isInPlaceEditingActive() ? (
-        <div className="alert alert-warning">Unknown type: {type}</div>
-      ) : null
-    }
+  if (!createJsonLd) {
+    return isInPlaceEditingActive() ? (
+      <div className="alert alert-warning">Unknown type: {type}</div>
+    ) : null
+  }
 
-    const json = createJsonLd(schema, page)
+  const json = createJsonLd(schema, page)
 
-    return (
-      <SchemaWidgetComponent
-        type={type}
-        json={json}
-        validationClasses={validationClasses}
-      />
-    )
-  },
-)
+  return (
+    <SchemaWidgetComponent
+      type={type}
+      json={json}
+      validationClasses={validationClasses}
+    />
+  )
+})
 
 export const SchemaWidgetComponent = ({
   type,
