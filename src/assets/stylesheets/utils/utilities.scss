@@ -1,3 +1,73 @@
+@use 'utils/variables' as *;
+
+@each $key, $value in $spacers {
+  .m-#{$key} {
+    margin: $value;
+  }
+  .mt-#{$key} {
+    margin-top: $value;
+  }
+  .mb-#{$key} {
+    margin-bottom: $value;
+  }
+  .ms-#{$key} {
+    margin-inline-start: $value;
+  }
+  .me-#{$key} {
+    margin-inline-end: $value;
+  }
+  .mx-#{$key} {
+    margin-inline: $value;
+  }
+  .my-#{$key} {
+    margin-block: $value;
+  }
+
+  .p-#{$key} {
+    padding: $value;
+  }
+  .pt-#{$key} {
+    padding-top: $value;
+  }
+  .pb-#{$key} {
+    padding-bottom: $value;
+  }
+  .ps-#{$key} {
+    padding-inline-start: $value;
+  }
+  .pe-#{$key} {
+    padding-inline-end: $value;
+  }
+  .px-#{$key} {
+    padding-inline: $value;
+  }
+  .py-#{$key} {
+    padding-block: $value;
+  }
+}
+
+.m-auto {
+  margin: auto;
+}
+.mt-auto {
+  margin-top: auto;
+}
+.mb-auto {
+  margin-bottom: auto;
+}
+.ms-auto {
+  margin-inline-start: auto;
+}
+.me-auto {
+  margin-inline-end: auto;
+}
+.mx-auto {
+  margin-inline: auto;
+}
+.my-auto {
+  margin-block: auto;
+}
+
 .align-left {
   text-align: left;
 }

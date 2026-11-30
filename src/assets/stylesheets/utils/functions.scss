@@ -1,0 +1,48 @@
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:math';
+
+@function _linear-channel($channel) {
+  $ratio: math.div($channel, 255);
+
+  @if $ratio <= 0.03928 {
+    @return math.div($ratio, 12.92);
+  }
+
+  @return math.pow(math.div($ratio + 0.055, 1.055), 2.4);
+}
+
+@function _relative-luminance($color) {
+  $r: _linear-channel(color.channel($color, 'red', $space: rgb));
+  $g: _linear-channel(color.channel($color, 'green', $space: rgb));
+  $b: _linear-channel(color.channel($color, 'blue', $space: rgb));
+
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+@function _contrast-ratio($color1, $color2) {
+  $l1: _relative-luminance($color1);
+  $l2: _relative-luminance($color2);
+  $lighter: math.max($l1, $l2);
+  $darker: math.min($l1, $l2);
+
+  @return math.div($lighter + 0.05, $darker + 0.05);
+}
+
+// Picks whichever of $dark-name or $light-name has the higher WCAG
+// contrast ratio against $background, so .bg-{color} stays readable
+// automatically. $dark-name lets body text and headlines keep their own
+// shade (e.g. 'text' vs. 'text-heading') wherever the contrast allows it.
+// Takes $colors as a parameter (instead of reading colors.scss's map
+// directly) so this module doesn't need to @use colors.scss back.
+@function readable-color-name($colors, $background, $dark-name, $light-name) {
+  $dark: map.get($colors, $dark-name);
+  $light: map.get($colors, $light-name);
+
+  @if _contrast-ratio($background, $light) > _contrast-ratio($background, $dark)
+  {
+    @return $light-name;
+  }
+
+  @return $dark-name;
+}

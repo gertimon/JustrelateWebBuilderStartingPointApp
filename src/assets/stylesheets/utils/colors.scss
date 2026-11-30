@@ -1,19 +1,20 @@
-@use 'sass:color';
-@use 'sass:map';
-@use 'sass:math';
+@use 'utils/functions' as *;
 
 $colors: (
-  'white': #ffffff,
-  'light-grey': #f2f3f7,
-  'middle-grey': #e8e8e8,
-  'dark-grey': #2f2f2f,
-
   'text': #454545,
   'text-light': #ffffff,
   'text-heading': #3b3b3b,
   'text-heading-light': #ffffff,
   'link': #274486,
   'link-light': #39a9eb,
+  'border': rgba(0, 0, 0, 0.1),
+);
+
+$background: (
+  'white': #ffffff,
+  'light-grey': #f2f3f7,
+  'middle-grey': #e8e8e8,
+  'dark-grey': #2f2f2f,
 
   'primary': #274486,
   'secondary': #39a9eb,
@@ -22,55 +23,14 @@ $colors: (
   'info': #2f6fed,
   'warning': #caa02b,
   'danger': #c0392b,
-
-  'border': rgba(0, 0, 0, 0.1),
 );
-
-@function _linear-channel($channel) {
-  $ratio: math.div($channel, 255);
-
-  @if $ratio <= 0.03928 {
-    @return math.div($ratio, 12.92);
-  }
-
-  @return math.pow(math.div($ratio + 0.055, 1.055), 2.4);
-}
-
-@function _relative-luminance($color) {
-  $r: _linear-channel(color.channel($color, 'red', $space: rgb));
-  $g: _linear-channel(color.channel($color, 'green', $space: rgb));
-  $b: _linear-channel(color.channel($color, 'blue', $space: rgb));
-
-  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
-}
-
-@function _contrast-ratio($color1, $color2) {
-  $l1: _relative-luminance($color1);
-  $l2: _relative-luminance($color2);
-  $lighter: math.max($l1, $l2);
-  $darker: math.min($l1, $l2);
-
-  @return math.div($lighter + 0.05, $darker + 0.05);
-}
-
-// Picks whichever of $dark-name or 'text-light' has the higher WCAG
-// contrast ratio against $background, so .bg-{color} stays readable
-// automatically. $dark-name lets body text and headlines keep their own
-// shade (e.g. 'text' vs. 'text-heading') wherever the contrast allows it.
-@function _readable-color-name($background, $dark-name, $light-name) {
-  $dark: map.get($colors, $dark-name);
-  $light: map.get($colors, $light-name);
-
-  @if _contrast-ratio($background, $light) > _contrast-ratio($background, $dark)
-  {
-    @return $light-name;
-  }
-
-  @return $dark-name;
-}
 
 :root {
   @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $background {
     --color-#{$name}: #{$value};
   }
 
@@ -85,19 +45,20 @@ $colors: (
   --link-color: var(--color-link);
 }
 
-@each $name, $value in $colors {
+@each $name, $value in $background {
   $best-text: var(
-    --color-#{_readable-color-name($value, 'text', 'text-light')}
+    --color-#{readable-color-name($colors, $value, 'text', 'text-light')}
   );
   $best-heading: var(
-    --color-#{_readable-color-name(
+    --color-#{readable-color-name(
+        $colors,
         $value,
         'text-heading',
         'text-heading-light'
       )}
   );
   $best-link: var(
-    --color-#{_readable-color-name($value, 'link', 'link-light')}
+    --color-#{readable-color-name($colors, $value, 'link', 'link-light')}
   );
 
   .bg-#{$name} {
@@ -106,6 +67,9 @@ $colors: (
     --text-color: #{$best-text};
     --heading-color: #{$best-heading};
     --link-color: #{$best-link};
+    * {
+      color: var(--text-color);
+    }
   }
 
   .text-#{$name} {

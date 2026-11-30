@@ -1,18 +1,36 @@
 .alert {
   padding: 1rem;
-  border: 1px solid var(--alert-border-color);
+  border: 2px solid var(--alert-border-color);
   background: var(--alert-background-color);
   color: var(--alert-text-color);
 
   &-info {
-    --alert-border-color: var(--color-primray);
-    --alert-background-color: var(--color-primary);
-    --alert-text-color: var(--color-text-light);
+    --alert-border-color: var(--color-primary);
+    --alert-background-color: oklch(
+      from var(--color-primary) calc(l + 0.5) c h
+    );
+    --alert-text-color: var(--color-text);
   }
 
   &-warning {
     --alert-border-color: var(--color-warning);
-    --alert-background-color: var(--color-warning);
+    --alert-background-color: oklch(
+      from var(--color-warning) calc(l + 0.5) c h
+    );
+    --alert-text-color: var(--color-text);
+  }
+
+  &-success {
+    --alert-border-color: var(--color-success);
+    --alert-background-color: oklch(
+      from var(--color-success) calc(l + 0.5) c h
+    );
+    --alert-text-color: var(--color-text);
+  }
+
+  &-danger {
+    --alert-border-color: var(--color-danger);
+    --alert-background-color: oklch(from var(--color-danger) calc(l + 0.5) c h);
     --alert-text-color: var(--color-text);
   }
 }
