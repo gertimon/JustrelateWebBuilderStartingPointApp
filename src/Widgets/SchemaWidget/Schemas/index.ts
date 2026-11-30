@@ -1,17 +1,23 @@
 import { Obj } from 'scrivito'
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
-import { bookJson } from './bookJsonLd'
-import { contactPointJson } from './contactPointJsonLd'
-import { creativeWorkJson } from './creativeWorkJsonLd'
-import { eventJson } from './eventJsonLd'
-import { jobPostingJson } from './jobPostingJsonLd'
-import { localBusinessJson } from './localBusinessJsonLd'
-import { organizationJson } from './organizationJsonLd'
-import { personJson } from './personJsonLd'
-import { postalAddressJson } from './postalAddressJsonLd'
-import { productJson } from './productJsonLd'
-import { reviewJson } from './reviewJsonLd'
-import { websiteJson } from './websiteJsonLd'
+import { bookJson, bookProperties } from './bookJsonLd'
+import { contactPointJson, contactPointProperties } from './contactPointJsonLd'
+import { creativeWorkJson, creativeWorkProperties } from './creativeWorkJsonLd'
+import { eventJson, eventProperties } from './eventJsonLd'
+import { jobPostingJson, jobPostingProperties } from './jobPostingJsonLd'
+import {
+  localBusinessJson,
+  localBusinessProperties,
+} from './localBusinessJsonLd'
+import { organizationJson, organizationProperties } from './organizationJsonLd'
+import { personJson, personProperties } from './personJsonLd'
+import {
+  postalAddressJson,
+  postalAddressProperties,
+} from './postalAddressJsonLd'
+import { productJson, productProperties } from './productJsonLd'
+import { reviewJson, reviewProperties } from './reviewJsonLd'
+import { websiteJson, websiteProperties } from './websiteJsonLd'
 
 function removeEmpty(obj: unknown): unknown {
   if (Array.isArray(obj)) {
@@ -31,29 +37,51 @@ function removeEmpty(obj: unknown): unknown {
   return obj
 }
 
+// Each schema.org type lives in its own file as { json, properties }: `json`
+// builds the JSON-LD, `properties` lists the widget attributes an editor
+// needs for it. Adding a new type only requires one such file plus an entry
+// here — the enum values and the editor's property list are derived below.
 const schemas: {
-  [key: string]: (schema: SchemaWidgetInstance, page: Obj | null) => object
+  [key: string]: {
+    json: (schema: SchemaWidgetInstance, page: Obj | null) => object
+    properties: string[]
+  }
 } = {
-  Book: bookJson,
-  ContactPoint: contactPointJson,
-  CreativeWork: creativeWorkJson,
-  Event: eventJson,
-  JobPosting: jobPostingJson,
-  LocalBusiness: localBusinessJson,
-  Organization: organizationJson,
-  Person: personJson,
-  PostalAddress: postalAddressJson,
-  Product: productJson,
-  Review: reviewJson,
-  WebSite: websiteJson,
+  Book: { json: bookJson, properties: bookProperties },
+  ContactPoint: { json: contactPointJson, properties: contactPointProperties },
+  CreativeWork: {
+    json: creativeWorkJson,
+    properties: creativeWorkProperties,
+  },
+  Event: { json: eventJson, properties: eventProperties },
+  JobPosting: { json: jobPostingJson, properties: jobPostingProperties },
+  LocalBusiness: {
+    json: localBusinessJson,
+    properties: localBusinessProperties,
+  },
+  Organization: { json: organizationJson, properties: organizationProperties },
+  Person: { json: personJson, properties: personProperties },
+  PostalAddress: {
+    json: postalAddressJson,
+    properties: postalAddressProperties,
+  },
+  Product: { json: productJson, properties: productProperties },
+  Review: { json: reviewJson, properties: reviewProperties },
+  WebSite: { json: websiteJson, properties: websiteProperties },
 }
+
+export const schemaTypes = Object.keys(schemas)
+
+export const schemaProperties: { [key: string]: string[] } = Object.fromEntries(
+  Object.entries(schemas).map(([type, { properties }]) => [type, properties]),
+)
 
 export const jsonLd: {
   [key: string]: (schema: SchemaWidgetInstance, page: Obj | null) => object
 } = Object.fromEntries(
-  Object.entries(schemas).map(([key, fn]) => [
-    key,
+  Object.entries(schemas).map(([type, { json }]) => [
+    type,
     (schema: SchemaWidgetInstance, page: Obj | null) =>
-      removeEmpty(fn(schema, page)) as object,
+      removeEmpty(json(schema, page)) as object,
   ]),
 )

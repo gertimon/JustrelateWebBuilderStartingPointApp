@@ -1,26 +1,9 @@
 import { provideWidgetClass } from 'scrivito'
+import { schemaTypes } from './Schemas'
 
 export const SchemaWidget = provideWidgetClass('SchemaWidget', {
   attributes: {
-    type: [
-      'enum',
-      {
-        values: [
-          'ContactPoint',
-          'Event',
-          'JobPosting',
-          'LocalBusiness',
-          'Organization',
-          'Person',
-          'PostalAddress',
-          'Product',
-          'Book',
-          'CreativeWork',
-          'Review',
-          'WebSite',
-        ],
-      },
-    ],
+    type: ['enum', { values: schemaTypes }],
 
     name: 'string',
     description: 'string',

@@ -1,5 +1,16 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const bookProperties = [
+  'authorName',
+  'organizationName',
+  'accessMode',
+  'bookFormat',
+  'isbn',
+  'datePublished',
+  'availableLanguage',
+  'url',
+]
+
 export const bookJson = (data: SchemaWidgetInstance, _page: unknown) => {
   return {
     '@context': 'https://schema.org',

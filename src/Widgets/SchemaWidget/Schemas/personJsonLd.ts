@@ -1,5 +1,22 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
-import { postalAddressJson } from './postalAddressJsonLd'
+import {
+  postalAddressJson,
+  postalAddressProperties,
+} from './postalAddressJsonLd'
+
+export const personProperties = [
+  'honorificPrefix',
+  'givenName',
+  'familyName',
+  'email',
+  'telephone',
+  'jobTitle',
+  'organizationName',
+  'organizationUrl',
+  'locationName',
+  'locationDescription',
+  ...postalAddressProperties,
+]
 
 export const personJson = (data: SchemaWidgetInstance) => {
   return {

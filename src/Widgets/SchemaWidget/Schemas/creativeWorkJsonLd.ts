@@ -1,5 +1,13 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const creativeWorkProperties = [
+  'authorName',
+  'organizationName',
+  'report',
+  'techArticle',
+  'url',
+]
+
 export const creativeWorkJson = (
   data: SchemaWidgetInstance,
   _page: unknown,

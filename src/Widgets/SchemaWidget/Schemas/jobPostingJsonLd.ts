@@ -1,5 +1,22 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
-import { postalAddressJson } from './postalAddressJsonLd'
+import {
+  postalAddressJson,
+  postalAddressProperties,
+} from './postalAddressJsonLd'
+
+export const jobPostingProperties = [
+  'jobTitle',
+  'datePosted',
+  'employmentType',
+  'employmentTypeOther',
+  'organizationName',
+  'url',
+  'baseSalary',
+  'validThrough',
+  'locationName',
+  'locationDescription',
+  ...postalAddressProperties,
+]
 
 export const jobPostingJson = (data: SchemaWidgetInstance) => {
   const datePosted = data.get('datePosted')

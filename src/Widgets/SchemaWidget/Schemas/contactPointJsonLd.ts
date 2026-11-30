@@ -1,5 +1,14 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const contactPointProperties = [
+  'areaServed',
+  'availableLanguage',
+  'contactType',
+  'email',
+  'hoursAvailable',
+  'telephone',
+]
+
 export const contactPointJson = (data: SchemaWidgetInstance) => {
   const contactPointJsonLd = {
     '@context': 'https://schema.org',

@@ -1,114 +1,7 @@
 import { provideEditingConfig } from 'scrivito'
 import { SchemaWidget } from './SchemaWidgetClass'
-
-const postalAddressAttributes = [
-  'streetAddress',
-  'addressLocality',
-  'addressRegion',
-  'postOfficeBoxNumber',
-  'postalCode',
-  'addressCountry',
-  'locationUrl',
-]
-
-const eventAttributes = [
-  'date',
-  'endDate',
-  'organizerName',
-  'url',
-  'eventType',
-  'eventSubtype',
-]
-
-const schemaProperties: Record<string, string[]> = {
-  ContactPoint: [
-    'areaServed',
-    'availableLanguage',
-    'contactType',
-    'email',
-    'hoursAvailable',
-    'telephone',
-  ],
-  Event: [...eventAttributes],
-  EventOffline: [
-    ...eventAttributes,
-    'locationName',
-    'locationDescription',
-    ...postalAddressAttributes,
-  ],
-  EventOnline: [...eventAttributes, 'locationUrl'],
-  Organization: [
-    'url',
-    'logo',
-    'email',
-    'telephone',
-    'sameAs',
-    ...postalAddressAttributes,
-  ],
-  LocalBusiness: [
-    'url',
-    'logo',
-    'email',
-    'telephone',
-    'priceRange',
-    'openingHours',
-    'sameAs',
-    ...postalAddressAttributes,
-  ],
-  WebSite: ['url', 'searchUrlTemplate'],
-  JobPosting: [
-    'jobTitle',
-    'datePosted',
-    'employmentType',
-    'employmentTypeOther',
-    'organizationName',
-    'url',
-    'baseSalary',
-    'validThrough',
-    'locationName',
-    'locationDescription',
-    ...postalAddressAttributes,
-  ],
-  Person: [
-    'honorificPrefix',
-    'givenName',
-    'familyName',
-    'email',
-    'telephone',
-    'jobTitle',
-    'organizationName',
-    'organizationUrl',
-    'locationName',
-    'locationDescription',
-    ...postalAddressAttributes,
-  ],
-  PostalAddress: [...postalAddressAttributes],
-  Product: ['brandName', 'sellerName', 'url'],
-  Book: [
-    'authorName',
-    'organizationName',
-    'accessMode',
-    'bookFormat',
-    'isbn',
-    'datePublished',
-    'availableLanguage',
-    'url',
-  ],
-  CreativeWork: [
-    'authorName',
-    'organizationName',
-    'report',
-    'techArticle',
-    'url',
-  ],
-  Review: [
-    'reviewBody',
-    'itemName',
-    'itemDescription',
-    'ratingValue',
-    'authorName',
-  ],
-}
+import { schemaProperties } from './Schemas'
+import { postalAddressProperties } from './Schemas/postalAddressJsonLd'
 
 provideEditingConfig(SchemaWidget, {
   title: 'Schema',
@@ -218,17 +111,24 @@ provideEditingConfig(SchemaWidget, {
   },
   properties: (widget) => {
     const baseAttributes = ['type', 'name', 'description']
-    let type = widget.get('type') || ''
-
-    if (type === 'Event' && widget.get('eventType') === 'VirtualLocation') {
-      type = 'EventOnline'
-    } else if (type === 'Event' && widget.get('eventType') === 'Place') {
-      type = 'EventOffline'
-    }
-
+    const type = widget.get('type') || ''
     const properties = schemaProperties[type]
 
     if (!properties) return ['type']
+
+    if (type === 'Event' && widget.get('eventType') === 'VirtualLocation') {
+      return [...baseAttributes, ...properties, 'locationUrl']
+    }
+
+    if (type === 'Event' && widget.get('eventType') === 'Place') {
+      return [
+        ...baseAttributes,
+        ...properties,
+        'locationName',
+        'locationDescription',
+        ...postalAddressProperties,
+      ]
+    }
 
     if (type === 'JobPosting' && widget.get('employmentType') !== 'OTHER') {
       return [

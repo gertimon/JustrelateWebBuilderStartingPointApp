@@ -1,5 +1,7 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const productProperties = ['brandName', 'sellerName', 'url']
+
 export const productJson = (data: SchemaWidgetInstance, _page: unknown) => {
   const productJsonLd = {
     '@context': 'https://schema.org',

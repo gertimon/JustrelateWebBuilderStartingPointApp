@@ -1,5 +1,15 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const postalAddressProperties = [
+  'streetAddress',
+  'addressLocality',
+  'addressRegion',
+  'postOfficeBoxNumber',
+  'postalCode',
+  'addressCountry',
+  'locationUrl',
+]
+
 const stripTags = (str: string | null | undefined) => {
   if (!str) return null
   return str.replace(/<\/?[^>]+(>|$)/g, '')

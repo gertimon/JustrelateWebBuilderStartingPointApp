@@ -1,6 +1,15 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 import { postalAddressJson } from './postalAddressJsonLd'
 
+export const eventProperties = [
+  'date',
+  'endDate',
+  'organizerName',
+  'url',
+  'eventType',
+  'eventSubtype',
+]
+
 export const eventJson = (data: SchemaWidgetInstance) => {
   const start = data.get('date')
   const end = data.get('endDate')

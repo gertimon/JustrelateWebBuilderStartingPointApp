@@ -1,5 +1,7 @@
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
 
+export const websiteProperties = ['url', 'searchUrlTemplate']
+
 export const websiteJson = (data: SchemaWidgetInstance) => {
   const searchUrlTemplate = data.get('searchUrlTemplate')
 

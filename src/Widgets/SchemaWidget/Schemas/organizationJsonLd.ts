@@ -1,6 +1,18 @@
 import { urlFor } from 'scrivito'
 import { SchemaWidgetInstance } from '../SchemaWidgetClass'
-import { postalAddressJson } from './postalAddressJsonLd'
+import {
+  postalAddressJson,
+  postalAddressProperties,
+} from './postalAddressJsonLd'
+
+export const organizationProperties = [
+  'url',
+  'logo',
+  'email',
+  'telephone',
+  'sameAs',
+  ...postalAddressProperties,
+]
 
 export const organizationJson = (data: SchemaWidgetInstance) => {
   const logo = data.get('logo')
