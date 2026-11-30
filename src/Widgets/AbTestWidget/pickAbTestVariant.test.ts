@@ -25,7 +25,7 @@ describe('pickAbTestVariant', () => {
     const picked = pickAbTestVariant('test-1', variants)
 
     expect(variants).toContain(picked)
-    expect(localStorage.getItem('abtest:test-1')).toBe(picked?.id())
+    expect(localStorage.getItem('abtest:test-1')).toBe(picked?.get('variantName'))
   })
 
   it('keeps returning the previously picked variant for the same test id', () => {
@@ -44,5 +44,24 @@ describe('pickAbTestVariant', () => {
     const picked = pickAbTestVariant('test-1', variants)
 
     expect(variants).toContain(picked)
+  })
+
+  it('keeps picking the matching variant by name across independent variant lists', () => {
+    const widgetAVariants = makeVariants(2)
+    const widgetBVariants = makeVariants(2)
+
+    const pickedInA = pickAbTestVariant('shared-test', widgetAVariants)
+    const pickedInB = pickAbTestVariant('shared-test', widgetBVariants)
+
+    expect(pickedInB?.get('variantName')).toBe(pickedInA?.get('variantName'))
+  })
+
+  it('falls back to the widget id when the variant has no name', () => {
+    const variants = [new AbTestVariantWidget({ variantName: '' })]
+    Page.create({ body: [new AbTestWidget({ content: variants })] })
+
+    const picked = pickAbTestVariant('test-1', variants)
+
+    expect(localStorage.getItem('abtest:test-1')).toBe(picked?.id())
   })
 })

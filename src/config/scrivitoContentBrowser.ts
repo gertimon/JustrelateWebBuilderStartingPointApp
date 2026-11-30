@@ -63,24 +63,9 @@ function defaultFilters() {
           query: Obj.all(),
           selected: true,
         },
-        Image: filterOptionForObjClass('Image'),
-        Campaign: filterOptionForObjClass('Campaign'),
-        Pages: {
-          title: 'Pages',
-          icon: 'sheet',
-          field: '_objClass',
-          value: PAGES,
-          options: PAGES.reduce(
-            (result, value) => {
-              result[value] = filterOptionForObjClass(value)
-              return result
-            },
-            {} as { [key: string]: FilterOption },
-          ),
-        },
-        Download: filterOptionForObjClass('Download'),
-        Video: filterOptionForObjClass('Video'),
-        Font: filterOptionForObjClass('Font'),
+        Pages: groupFilter('Pages', 'sheet', PAGES),
+        Binaries: groupFilter('Binaries', 'image', BINARIES),
+        SpecialTypes: groupFilter('Special types', 'flag', SPECIAL_TYPES),
       },
     },
     _modification: {
@@ -97,6 +82,22 @@ function defaultFilters() {
         },
       },
     },
+  }
+}
+
+function groupFilter(title: string, icon: string, objClasses: string[]) {
+  return {
+    title,
+    icon,
+    field: '_objClass',
+    value: objClasses,
+    options: objClasses.reduce(
+      (result, value) => {
+        result[value] = filterOptionForObjClass(value)
+        return result
+      },
+      {} as { [key: string]: FilterOption },
+    ),
   }
 }
 
@@ -121,24 +122,16 @@ function isFilterPresentationsKey(
 
 // Icons are listed at https://www.scrivito.com/js-sdk/configureContentBrowser#filter-definition
 const FILTER_PRESENTATIONS = {
+  AbTestGroup: { title: 'A/B test groups', icon: 'relation' },
   Campaign: { title: 'Campaigns', icon: 'flag' },
   Download: { title: 'Downloads', icon: 'pdf' },
-  Font: { title: 'Fonts', icon: 'pen' },
   Homepage: { title: 'Homepage', icon: 'inbox' },
   Image: { title: 'Images', icon: 'image' },
   Page: { title: 'Standard pages', icon: 'sheet' },
-  Product: { title: 'Products', icon: 'suitcase' },
-  ProductCategory: { title: 'Product categories', icon: 'relation' },
-  ProductsOverview: { title: 'Products overviews', icon: 'relation' },
   Redirect: { title: 'Redirects', icon: 'link' },
   Video: { title: 'Videos', icon: 'video' },
 }
 
-const PAGES = [
-  'Page',
-  'Homepage',
-  'Product',
-  'ProductCategory',
-  'ProductsOverview',
-  'Redirect',
-]
+const PAGES = ['Page', 'Homepage', 'Redirect']
+const BINARIES = ['Image', 'Video', 'Download']
+const SPECIAL_TYPES = ['Campaign', 'AbTestGroup']

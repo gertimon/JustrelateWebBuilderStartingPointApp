@@ -41,7 +41,7 @@ export const defaultPagePropertiesGroups = [
     key: 'metadata-group',
   },
   {
-    title: 'Social cards',
+    title: 'Open Graph',
     properties: [
       {
         key: 'opengraph-preview',

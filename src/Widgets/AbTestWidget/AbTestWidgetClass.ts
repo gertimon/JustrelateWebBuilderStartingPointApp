@@ -5,6 +5,7 @@ export const AbTestWidget = provideWidgetClass('AbTestWidget', {
   attributes: {
     ...defaultWidgetAttributes,
     testName: 'string',
+    testGroup: ['reference', { only: 'AbTestGroup' }],
     content: ['widgetlist', { only: 'AbTestVariantWidget' }],
   },
 })
