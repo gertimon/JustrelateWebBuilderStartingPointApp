@@ -1,4 +1,5 @@
 import { provideEditingConfig } from 'scrivito'
+import { isValidEmail, isValidPhoneNumber } from 'src/utils/validations'
 import { SchemaWidget } from './SchemaWidgetClass'
 import { schemaProperties } from './Schemas'
 import { postalAddressProperties } from './Schemas/postalAddressJsonLd'
@@ -139,4 +140,20 @@ provideEditingConfig(SchemaWidget, {
 
     return [...baseAttributes, ...properties]
   },
+  validations: [
+    [
+      'email',
+      (email) => {
+        if (!email || isValidEmail(email as string)) return null
+        return { message: 'Not a valid e-mail address.', severity: 'warning' }
+      },
+    ],
+    [
+      'telephone',
+      (telephone) => {
+        if (!telephone || isValidPhoneNumber(telephone as string)) return null
+        return { message: 'Not a valid phone number.', severity: 'warning' }
+      },
+    ],
+  ],
 })
