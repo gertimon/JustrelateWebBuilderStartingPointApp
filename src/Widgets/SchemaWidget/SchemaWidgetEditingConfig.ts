@@ -145,7 +145,7 @@ provideEditingConfig(SchemaWidget, {
       'email',
       (email) => {
         if (!email || isValidEmail(email as string)) return null
-        return { message: 'Not a valid e-mail address.', severity: 'warning' }
+        return { message: 'Not a valid e-mail address.', severity: 'error' }
       },
     ],
     [

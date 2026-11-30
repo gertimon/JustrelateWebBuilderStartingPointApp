@@ -37,6 +37,7 @@ Tests run against Scrivito's in-memory tenant (configured in `src/test/setup.ts`
 - `Scrivito.currentPage()`
 - `Obj.root()` (it resolves the root object via a search query)
 - The Search API (`Obj.versionsOnAllSites()`, `Obj.all()`, `.where(...)`, etc.)
+- `Scrivito.validationResultsFor()` — always returns `[]`, regardless of a widget's actual content or its `validations` config, since it reads from the live editor's validation state rather than running the checks itself.
 
 Stub these with `vi.spyOn`:
 
@@ -44,6 +45,9 @@ Stub these with `vi.spyOn`:
 vi.spyOn(Scrivito, 'urlFor').mockReturnValue('https://example.com/my-page')
 vi.spyOn(Scrivito, 'currentPage').mockReturnValue(page)
 vi.spyOn(Scrivito.Obj, 'root').mockReturnValue(root)
+vi.spyOn(Scrivito, 'validationResultsFor').mockReturnValue([
+  { message: 'Not a valid e-mail address.', severity: 'error' },
+])
 ```
 
 For code that depends on the Search API (e.g. `hreflangAlternates`, parts of `getMetadata`), don't try to make the in-memory tenant simulate it — mock the module instead:

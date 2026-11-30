@@ -4,6 +4,7 @@ import {
   connect,
   isInPlaceEditingActive,
   currentPage,
+  validationResultsFor,
 } from 'scrivito'
 import {
   CheckIcon,
@@ -15,6 +16,22 @@ import {
 import { copyToClipboard } from 'src/utils/copyToClipboard'
 import { jsonLd } from './Schemas'
 import { SchemaWidget, SchemaWidgetInstance } from './SchemaWidgetClass'
+
+const VALIDATED_ATTRIBUTES = ['email', 'telephone']
+
+export function alertClassFor(schema: SchemaWidgetInstance): string {
+  const results = VALIDATED_ATTRIBUTES.flatMap((attribute) =>
+    validationResultsFor(schema, attribute),
+  )
+
+  if (results.some((result) => result.severity === 'error')) {
+    return 'alert-danger'
+  }
+  if (results.some((result) => result.severity === 'warning')) {
+    return 'alert-warning'
+  }
+  return 'alert-info'
+}
 
 const SchemaLd = connect(({ schema }: { schema: SchemaWidgetInstance }) => {
   const type = schema.get('type')
@@ -36,15 +53,23 @@ const SchemaLd = connect(({ schema }: { schema: SchemaWidgetInstance }) => {
 
   const json = createJsonLd(schema, page)
 
-  return <SchemaWidgetComponent type={type} json={json} />
+  return (
+    <SchemaWidgetComponent
+      type={type}
+      json={json}
+      alertClassName={alertClassFor(schema)}
+    />
+  )
 })
 
 export const SchemaWidgetComponent = ({
   type,
   json,
+  alertClassName = 'alert-info',
 }: {
   type: string
   json: object
+  alertClassName?: string
 }) => {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -59,7 +84,7 @@ export const SchemaWidgetComponent = ({
   return (
     <>
       {isInPlaceEditingActive() && (
-        <div className="alert alert-info">
+        <div className={`alert ${alertClassName}`}>
           <strong>Json for {type}</strong>
           <div>
             <button
