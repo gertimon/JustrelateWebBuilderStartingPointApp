@@ -16,8 +16,8 @@ export const SchemaWidget = provideWidgetClass('SchemaWidget', {
     hoursAvailable: 'string',
     telephone: 'string',
 
-    date: 'datetime',
-    endDate: 'datetime',
+    start: 'datetime',
+    end: 'datetime',
     organizerName: 'string',
 
     jobTitle: 'string',

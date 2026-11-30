@@ -85,14 +85,14 @@ describe('SchemaWidgetComponent', () => {
     )
   })
 
-  it('colors the editor panel according to the given alertClassName', () => {
+  it('colors the editor panel according to the given validationClasses', () => {
     vi.spyOn(Scrivito, 'isInPlaceEditingActive').mockReturnValue(true)
 
     render(
       <SchemaWidgetComponent
         type="Person"
         json={{ name: 'Jane' }}
-        alertClassName="alert-danger"
+        validationClasses={['alert-danger', 'bg-danger']}
       />,
     )
 
@@ -115,7 +115,7 @@ describe('alertClassFor', () => {
   it('is alert-info when there are no validation results', () => {
     vi.spyOn(Scrivito, 'validationResultsFor').mockReturnValue([])
 
-    expect(alertClassFor(makeWidget())).toBe('alert-info')
+    expect(alertClassFor(makeWidget())).toEqual(['alert-info', 'bg-primary'])
   })
 
   it('is alert-warning when the worst result is a warning', () => {
@@ -123,7 +123,10 @@ describe('alertClassFor', () => {
       { message: 'Not a valid phone number.', severity: 'warning' },
     ])
 
-    expect(alertClassFor(makeWidget())).toBe('alert-warning')
+    expect(alertClassFor(makeWidget())).toEqual([
+      'alert-warning',
+      'bg-warning',
+    ])
   })
 
   it('is alert-danger when the worst result is an error, even alongside a warning', () => {
@@ -135,6 +138,6 @@ describe('alertClassFor', () => {
         { message: 'Not a valid phone number.', severity: 'warning' },
       ])
 
-    expect(alertClassFor(makeWidget())).toBe('alert-danger')
+    expect(alertClassFor(makeWidget())).toEqual(['alert-danger', 'bg-danger'])
   })
 })

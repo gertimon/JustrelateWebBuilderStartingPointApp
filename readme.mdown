@@ -29,26 +29,27 @@ Binary content types wrap an uploaded file:
 
 ### Widgets
 
-| Widget                              | Purpose                                                                                                                                                                                                                       |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer.                                                                                                            |
-| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                                                                                                                             |
-| Box                                 | A content box with background, shadow, and rounded corners.                                                                                                                                                                   |
-| Headline                            | A heading with configurable style and level (h1–h6), and an optional anchor for deep-linking to it.                                                                                                                           |
-| Text                                | Simple rich text.                                                                                                                                                                                                             |
-| Image                               | Displays an `Image` object, with alignment and object-fit options.                                                                                                                                                            |
-| Slider                              | A slideshow that cycles through a list of images.                                                                                                                                                                             |
-| Call to Action                      | A prominent button linking to a page, file, or URL.                                                                                                                                                                           |
-| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                                                                                                                                 |
-| Space                               | A vertical spacer with a configurable height.                                                                                                                                                                                 |
-| Table                               | A rich-text table with controls to add/remove rows and columns.                                                                                                                                                               |
-| A/B Test                            | Shows one of several nested variants to visitors, persisting the chosen variant per visitor so repeat visits match. Can be linked to an A/B Test Group to keep the same variant consistent across widgets on different pages. |
-| Campaign                            | Shows the nested content whose value matches a URL parameter, based on a referenced Campaign and its valid date range.                                                                                                        |
-| Schema                              | Renders invisible JSON-LD structured data (e.g. Person, Organization, Event, Product, Job Posting) for search engine rich results. See [docs/schema-widget.md](docs/schema-widget.md).                                        |
+| Widget                              | Purpose                                                                                                                                                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer.                                                                                                                                     |
+| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                                                                                                                                                      |
+| Box                                 | A content box with background, shadow, and rounded corners.                                                                                                                                                                                            |
+| Headline                            | A heading with configurable style and level (h1–h6), and an optional anchor for deep-linking to it.                                                                                                                                                    |
+| Text                                | Simple rich text.                                                                                                                                                                                                                                      |
+| Image                               | Displays an `Image` object, with alignment and object-fit options; lazy-loaded by default.                                                                                                                                                             |
+| Slider                              | A slideshow that cycles through a list of images.                                                                                                                                                                                                      |
+| Call to Action                      | A prominent button linking to a page, file, or URL.                                                                                                                                                                                                    |
+| Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                                                                                                                                                          |
+| Space                               | A vertical spacer with a configurable height.                                                                                                                                                                                                          |
+| Table                               | A rich-text table with controls to add/remove rows and columns.                                                                                                                                                                                        |
+| A/B Test                            | Shows one of several nested variants to visitors, persisting the chosen variant per visitor so repeat visits match. Can be linked to an A/B Test Group to keep the same variant consistent across widgets on different pages.                          |
+| Campaign                            | Shows the nested content whose value matches a URL parameter, based on a referenced Campaign and its valid date range.                                                                                                                                 |
+| Schema                              | Renders invisible JSON-LD structured data (e.g. Person, Organization, Event, Product, Job Posting, FAQ Page) for search engine rich results, with required/recommended-field validations per type. See [docs/schema-widget.md](docs/schema-widget.md). |
 
 ### Other features
 
 - **SEO & social metadata** — every page automatically renders a canonical URL, `hreflang` alternates for its other-language versions, and Open Graph/Twitter card metadata. Editors get a live preview of how a page will look when shared on social media.
+- **Semantic landmarks & breadcrumbs** — pages render under `header`/`main`/`article` landmarks, and non-top-level pages automatically show a breadcrumb trail (`src/Components/Layout/Breadcrumb.tsx`) with a matching `BreadcrumbList` JSON-LD script, derived from the page hierarchy — no editor setup required.
 - **Consistent spacing** — every widget has margin/padding attributes, so editors can fine-tune spacing without custom CSS per widget.
 - **Centralized color palette** — colors are defined once, in the `$colors` map in `src/assets/stylesheets/utils/colors.scss`, which generates a `--color-*` CSS variable plus `.bg-*`/`.text-*` utility classes for each, automatically picking a readable text color per background. The subset of colors offered in editing dialogs' color pickers (e.g. for Section/Box backgrounds or Call to Action buttons) is configured separately in `src/constants.ts` (`backgroundColors`/`highlightColors`).
 - **AI image badges** — images flagged as AI-generated or AI-modified automatically show a badge wherever they're rendered via `ImageTag`.
@@ -57,6 +58,7 @@ Binary content types wrap an uploaded file:
 - **Resilience** — an app-wide error boundary, a localized loading placeholder, and a custom 404 page.
 - **Icons** — `Icon`/`Icons` in `src/Components/Elements` render small inline SVGs (currently sourced from [bootstrap-icons](https://icons.getbootstrap.com/)) instead of pulling in an icon font, keeping icon usage to only the few KB actually used.
 - **robots.txt** — `public/robots.txt` ships with a starting set of rules covering search engines, social media link previews, and AI crawlers (GEO) — update the domain/sitemap URL in it per project.
+- **llms.txt (GEO)** — generated at prerender time (`src/prerenderContent/prerenderLlmsTxt.ts`) alongside `sitemap.xml`, listing every indexable page with its title and description so AI assistants/answer engines have a concise, markdown summary of the site to cite from.
 
 ## Project structure
 
@@ -64,7 +66,7 @@ Binary content types wrap an uploaded file:
 - `src/Widgets` — widgets, structured the same way as `Objs`.
 - `src/Components` — shared React components, grouped by purpose:
   - `Elements` — small reusable building blocks (e.g. `Favicon`, `ImageTag`, `Slider`, `Icon`).
-  - `Layout` — site-wide layout (`Navigation`, `Footer`, `PageWrapper`).
+  - `Layout` — site-wide layout (`Navigation`, `Breadcrumb`, `Footer`, `PageWrapper`).
   - `App` — app-wide infrastructure rendered once (metadata, error boundary, loading state, 404 page).
   - `ScrivitoExtensions` — custom editing UI registered with the Scrivito editor.
 - `src/utils` — small, framework-agnostic helper functions.

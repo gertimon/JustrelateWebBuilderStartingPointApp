@@ -17,7 +17,20 @@ import { copyToClipboard } from 'src/utils/copyToClipboard'
 import { jsonLd } from './Schemas'
 import { SchemaWidget, SchemaWidgetInstance } from './SchemaWidgetClass'
 
-const VALIDATED_ATTRIBUTES = ['email', 'telephone']
+const VALIDATED_ATTRIBUTES = [
+  'email',
+  'telephone',
+  'start',
+  'end',
+  'datePosted',
+  'organizationName',
+  'validThrough',
+  'price',
+  'ratingValue',
+  'authorName',
+  'streetAddress',
+  'faqItems',
+]
 
 export function alertClassFor(schema: SchemaWidgetInstance): Array<string> {
   const results = VALIDATED_ATTRIBUTES.flatMap((attribute) =>

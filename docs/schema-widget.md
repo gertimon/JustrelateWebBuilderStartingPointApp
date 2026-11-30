@@ -58,9 +58,20 @@ Reuse an existing attribute instead of adding a near-duplicate wherever the mean
 
 A few types need their property list to depend on another attribute's value rather than just the type — e.g. `Event` shows different location fields depending on `eventType`, and `JobPosting` hides `employmentTypeOther` unless `employmentType` is `OTHER`. That logic lives in the `properties()` function in `SchemaWidgetEditingConfig.ts`, layered on top of the base list from `schemaProperties[type]`. Only add a branch there if your type has this kind of dependency; most types don't need one.
 
-## Format validation
+## 5. Repeating sub-items (rare)
 
-`email` and `telephone` are validated on every type that uses them, via `isValidEmail`/`isValidPhoneNumber` from `src/utils/validations.ts`, wired up once in `SchemaWidgetEditingConfig.ts`'s `validations` array. A new type doesn't need to do anything to get this — it applies automatically as soon as the type uses the `email`/`telephone` attributes. Reuse the same two functions if a new type needs to validate another attribute that's conceptually an e-mail address or phone number.
+A flat attribute doesn't fit a type that needs a variable-length list of structured items, e.g. `FAQPage`'s questions/answers. For that, add a `widgetlist` attribute instead of a scalar one, restricted with `onlyInside` to a small dedicated widget that holds just that item's fields — see `faqItems: ['widgetlist', { only: 'FaqItemWidget' }]` in `SchemaWidgetClass.ts` and `src/Widgets/FaqItemWidget/` (which has a `*WidgetClass.ts` and `*WidgetEditingConfig.ts` but no component, since it's never rendered visibly). In the `json` function, map over `data.get('faqItems')` and call `.get(...)` on each item — see `faqJsonLd.ts`.
+
+## Validation
+
+All validations live in `schemaWidgetValidations.ts` and are passed as-is to `SchemaWidgetEditingConfig.ts`'s `validations` array. Each entry is a `[attributeName, callback]` pair; the callback receives the attribute's current value plus `{ widget }`, so it can also look at other attributes (e.g. the type, or another date) and must return `null` (valid) or `{ message, severity }` with `severity` one of `'error' | 'warning' | 'info'`.
+
+- `email`/`telephone` are validated on every type that uses them, via `isValidEmail`/`isValidPhoneNumber` from `src/utils/validations.ts`. Reuse the same two functions if a new type needs to validate another attribute that's conceptually an e-mail address or phone number.
+- Most other checks are "this attribute is required/recommended for type X", built with the `requiredFor(type, message, severity)` helper in the same file — it returns `null` for every other type, and flags a falsy value for the matching type. Use it for a new type's required or recommended fields, e.g. `['myNewAttribute', requiredFor('MyNewType', 'MyNewType needs myNewAttribute.')]` (defaults to `'error'`; pass `'warning'` or `'info'` as the third argument for a softer recommendation).
+- Checks that compare two attributes (like `Event`'s `end` having to be after `start`) can't use `requiredFor` — write the callback by hand, reading the other attribute off `widget.get(...)`. See the `end` entry for the pattern.
+- `requiredFor` does a plain truthiness check, so it's wrong for an attribute where an empty-but-truthy value is valid-looking (e.g. an empty array `[]` is truthy) — see the `faqItems` entry for a widgetlist-based type, which checks `.length` by hand instead of using `requiredFor`.
+
+After adding a validation, add the attribute name to `VALIDATED_ATTRIBUTES` in `SchemaWidgetComponent.tsx` — that list drives the color (info/warning/danger) of the in-place-editing debug panel via `alertClassFor`, and is separate from the `validations` array itself.
 
 ## Testing it
 

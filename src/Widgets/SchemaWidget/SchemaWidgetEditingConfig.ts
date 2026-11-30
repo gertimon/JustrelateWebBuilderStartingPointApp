@@ -1,8 +1,8 @@
 import { provideEditingConfig } from 'scrivito'
-import { isValidEmail, isValidPhoneNumber } from 'src/utils/validations'
 import { SchemaWidget } from './SchemaWidgetClass'
 import { schemaProperties } from './Schemas'
 import { postalAddressProperties } from './Schemas/postalAddressJsonLd'
+import { schemaWidgetValidations } from './schemaWidgetValidations'
 
 provideEditingConfig(SchemaWidget, {
   title: 'Schema',
@@ -53,6 +53,9 @@ provideEditingConfig(SchemaWidget, {
     },
     email: {
       description: 'Contact e-mail address',
+    },
+    end: {
+      description: 'End date and time of the event (must be after start)',
     },
     familyName: {
       description: 'Last name / surname of the person',
@@ -106,6 +109,9 @@ provideEditingConfig(SchemaWidget, {
       description:
         'URL template for the sitelinks search box, with {search_term_string} as a placeholder, e.g. https://example.com/search?q={search_term_string}',
     },
+    start: {
+      description: 'Start date and time of the event',
+    },
     techArticle: {
       description: 'URL to a related technical or academic article',
     },
@@ -143,20 +149,5 @@ provideEditingConfig(SchemaWidget, {
 
     return [...baseAttributes, ...properties]
   },
-  validations: [
-    [
-      'email',
-      (email) => {
-        if (!email || isValidEmail(email as string)) return null
-        return { message: 'Not a valid e-mail address.', severity: 'error' }
-      },
-    ],
-    [
-      'telephone',
-      (telephone) => {
-        if (!telephone || isValidPhoneNumber(telephone as string)) return null
-        return { message: 'Not a valid phone number.', severity: 'warning' }
-      },
-    ],
-  ],
+  validations: schemaWidgetValidations,
 })
