@@ -45,6 +45,7 @@ provideComponent(
             attribute="image"
             content={widget}
             style={style}
+            loading="lazy"
             usesAi={usesAiForObj(widget.get('image'))}
           />
         </LinkWrapper>

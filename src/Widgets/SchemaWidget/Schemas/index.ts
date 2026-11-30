@@ -4,6 +4,7 @@ import { bookJson, bookProperties } from './bookJsonLd'
 import { contactPointJson, contactPointProperties } from './contactPointJsonLd'
 import { creativeWorkJson, creativeWorkProperties } from './creativeWorkJsonLd'
 import { eventJson, eventProperties } from './eventJsonLd'
+import { faqJson, faqProperties } from './faqJsonLd'
 import { jobPostingJson, jobPostingProperties } from './jobPostingJsonLd'
 import {
   localBusinessJson,
@@ -54,6 +55,7 @@ const schemas: {
     properties: creativeWorkProperties,
   },
   Event: { json: eventJson, properties: eventProperties },
+  FAQPage: { json: faqJson, properties: faqProperties },
   JobPosting: { json: jobPostingJson, properties: jobPostingProperties },
   LocalBusiness: {
     json: localBusinessJson,

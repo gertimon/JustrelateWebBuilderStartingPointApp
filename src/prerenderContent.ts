@@ -4,6 +4,7 @@ import './Widgets'
 import { configureScrivito } from './config/scrivito'
 import { prerenderObjs } from './prerenderContent/prerenderObjs'
 import { prerenderSitemap } from './prerenderContent/prerenderSitemap'
+import { prerenderLlmsTxt } from './prerenderContent/prerenderLlmsTxt'
 import { reportPrerenderError } from './prerenderContent/reportPrerenderError'
 import { cp, readFile, rm } from 'fs/promises'
 
@@ -53,6 +54,7 @@ async function prerenderContent() {
   await cp(SOURCE_DIR, TARGET_DIR, { recursive: true })
 
   await prerenderSitemap(TARGET_DIR, SITEMAP_OBJ_CLASSES_WHITELIST)
+  await prerenderLlmsTxt(TARGET_DIR, SITEMAP_OBJ_CLASSES_WHITELIST)
 
   const objFiles = await prerenderObjs(
     TARGET_DIR,

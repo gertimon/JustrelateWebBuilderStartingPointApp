@@ -1,0 +1,38 @@
+.breadcrumb {
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text);
+
+    &:not(:first-child)::before {
+      content: '/';
+      color: var(--color-border);
+    }
+
+    &[aria-current] {
+      font-weight: bold;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

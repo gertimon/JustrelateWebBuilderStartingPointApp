@@ -82,6 +82,8 @@ export const SchemaWidget = provideWidgetClass('SchemaWidget', {
 
     itemName: 'string',
     itemDescription: 'string',
+
+    faqItems: ['widgetlist', { only: 'FaqItemWidget' }],
   },
 })
 

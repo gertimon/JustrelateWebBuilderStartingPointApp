@@ -39,6 +39,9 @@ provideEditingConfig(SchemaWidget, {
       description:
         'Place for in-person events, VirtualLocation for online events',
     },
+    faqItems: {
+      description: 'The questions and answers shown on this page',
+    },
     hoursAvailable: {
       description: 'Availability in plain text, e.g. Mon–Fri 08:00–17:00',
     },

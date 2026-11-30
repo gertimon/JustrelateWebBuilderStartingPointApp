@@ -2,6 +2,7 @@ import { connect, currentLanguage, CurrentPage } from 'scrivito'
 
 import { CurrentPageMetadata } from 'src/Components/App/CurrentPageMetadata'
 import { ErrorBoundary } from 'src/Components/App/ErrorBoundary'
+import { Breadcrumb } from 'src/Components/Layout/Breadcrumb'
 import { Footer } from 'src/Components/Layout/Footer'
 import { Navigation } from 'src/Components/Layout/Navigation'
 import { NotFoundErrorPage } from 'src/Components/App/NotFoundErrorPage'
@@ -18,7 +19,10 @@ export function App({
       <div ref={appWrapperRef} id="app-wrapper">
         <SkipToContent />
         <PageWrapper>
-          <Navigation />
+          <header>
+            <Navigation />
+          </header>
+          <Breadcrumb />
           <CurrentPage />
           <Footer />
         </PageWrapper>

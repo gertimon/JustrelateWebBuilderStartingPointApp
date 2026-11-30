@@ -2,6 +2,10 @@ import { provideComponent, ContentTag, Obj } from 'scrivito'
 import { Page } from './PageObjClass'
 
 export const PageComponent = ({ page }: { page: Obj }) => (
-  <ContentTag tag="main" id="main" content={page} attribute="body" />
+  <main id="main">
+    <article>
+      <ContentTag tag="div" content={page} attribute="body" />
+    </article>
+  </main>
 )
 provideComponent(Page, PageComponent)
