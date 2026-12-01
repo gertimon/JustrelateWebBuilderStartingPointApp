@@ -1,6 +1,8 @@
 import { provideWidgetClass } from 'scrivito'
 import { defaultWidgetAttributes } from 'src/Widgets/defaultWidgetAttributes'
 
+const columnsPerRowValues = ['keep', '4', '3', '2', '1']
+
 export const ColumnContainerWidget = provideWidgetClass(
   'ColumnContainerWidget',
   {
@@ -8,6 +10,9 @@ export const ColumnContainerWidget = provideWidgetClass(
       ...defaultWidgetAttributes,
       alignment: ['enum', { values: ['start', 'center', 'end', 'stretch'] }],
       columns: ['widgetlist', { only: 'ColumnWidget' }],
+
+      columnsTablet: ['enum', { values: columnsPerRowValues }],
+      columnsMobile: ['enum', { values: columnsPerRowValues }],
     },
     extractTextAttributes: ['columns'],
   },

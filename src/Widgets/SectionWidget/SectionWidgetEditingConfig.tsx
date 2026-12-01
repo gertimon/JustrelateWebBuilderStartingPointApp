@@ -45,7 +45,7 @@ provideEditingConfig(SectionWidget, {
   propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
     ...defaultWidgetInitialContent({
-      marginBottom: '',
+      marginBottom: '0',
       paddingTop: '2rem',
       paddingBottom: '2rem',
     }),

@@ -22,6 +22,9 @@ import {
   defaultWidgetPropertiesGroups,
 } from 'src/Widgets/defaultWidgetEditingConfig'
 
+const columnsPerRowDescription =
+  "Number of equal-width columns per row. 'keep' uses the next larger breakpoint's setting."
+
 provideEditingConfig(ColumnContainerWidget, {
   title: 'Columns',
   description: 'Arranges content side by side in up to 6 columns.',
@@ -34,6 +37,14 @@ provideEditingConfig(ColumnContainerWidget, {
     },
     columns: {
       title: 'Layout (desktop)',
+    },
+    columnsTablet: {
+      title: 'Columns on tablet',
+      description: columnsPerRowDescription,
+    },
+    columnsMobile: {
+      title: 'Columns on mobile',
+      description: columnsPerRowDescription,
     },
   },
   properties: [
@@ -84,7 +95,14 @@ provideEditingConfig(ColumnContainerWidget, {
       },
     ],
   ],
-  propertiesGroups: defaultWidgetPropertiesGroups,
+  propertiesGroups: [
+    {
+      title: 'Responsive',
+      key: 'responsive-group',
+      properties: ['columnsTablet', 'columnsMobile'],
+    },
+    ...defaultWidgetPropertiesGroups,
+  ],
   initialContent: {
     ...defaultWidgetInitialContent({ marginBottom: '' }),
     columns: [
@@ -93,5 +111,7 @@ provideEditingConfig(ColumnContainerWidget, {
       new ColumnWidget({ colSize: 4 }),
     ],
     alignment: 'start',
+    columnsTablet: '2',
+    columnsMobile: '1',
   },
 })
