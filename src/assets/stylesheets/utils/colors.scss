@@ -67,6 +67,7 @@ $background: (
     --text-color: #{$best-text};
     --heading-color: #{$best-heading};
     --link-color: #{$best-link};
+    --color-picker-text-color: #{$best-text};
     * {
       color: var(--text-color);
     }

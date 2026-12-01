@@ -8,15 +8,64 @@ body {
   color: var(--text-color);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
+// The heading-#{$name} classes let the HeadlineWidget's "style" attribute
+// look like a real h1-h6 even when rendered on a different tag (e.g. a div,
+// chosen via the "level" attribute for SEO/a11y reasons) - so both the tag
+// selector and its class counterpart share one declaration block.
+$heading-sizes: (
+  'h1': 2.5rem,
+  'h2': 2rem,
+  'h3': 1.75rem,
+  'h4': 1.5rem,
+  'h5': 1.25rem,
+  'h6': 1rem,
+);
+
+$display-sizes: (
+  'display-1': 5rem,
+  'display-2': 4.5rem,
+  'display-3': 4rem,
+  'display-4': 3.5rem,
+  'display-5': 3rem,
+  'display-6': 2.5rem,
+);
+
+@each $name, $size in $heading-sizes {
+  #{$name},
+  .heading-#{$name} {
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    line-height: 1.2;
+    font-size: $size;
+  }
+}
+
+@each $name, $size in $display-sizes {
+  .heading-#{$name} {
+    font-family: var(--font-heading);
+    color: var(--heading-color);
+    line-height: 1.1;
+    font-weight: 700;
+    font-size: $size;
+  }
+}
+
+.heading-label-headline {
   color: var(--heading-color);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.heading-label-subtitle {
+  color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 p {

@@ -8,7 +8,7 @@ export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
   const alignment = widget.get('alignment')
   const anchor = widget.get('anchor')
 
-  const classNames = [`headline-widget--style-${style as string}`]
+  const classNames = [`heading-${style as string}`]
   if (alignment) classNames.push(`align-${alignment as string}`)
   if (widget.get('uppercase')) classNames.push('uppercase')
   if (anchor) classNames.push('--has-anchor')
@@ -22,14 +22,14 @@ export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
         content={widget}
         attribute="headline"
         className={classNames.join(' ')}
-        tag={tag(widget.get('level') as string, style as string)}
+        tag={headlineTag(widget.get('level') as string, style as string)}
         id={slugify(widget.get('anchor') as string)}
       />
     </WidgetTag>
   )
 }
 
-function tag(level: string | null, style: string): string {
+export function headlineTag(level: string | null, style: string): string {
   if (level) return level
 
   if (style === 'display-1') return 'h1'
