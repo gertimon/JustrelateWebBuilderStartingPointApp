@@ -22,12 +22,12 @@ provideEditingConfig(Homepage, {
     },
   },
   propertiesGroups: () => [
-    ...defaultPagePropertiesGroups,
     {
       title: 'Site settings',
       properties: ['contentTitle'],
       key: 'site-settings-group',
     },
+    ...defaultPagePropertiesGroups,
   ],
   properties: [...defaultPageProperties],
   initialContent: {

@@ -1,5 +1,6 @@
 import { ensureString } from 'src/utils/ensureString'
 import { OpenGraphPreview } from 'src/Components/ScrivitoExtensions/SocialCardPreviews'
+import { SeoGeoChecklist } from 'src/Components/ScrivitoExtensions/SeoGeoChecklist/SeoGeoChecklist'
 
 export const defaultPageEditingConfigAttributes = {
   title: {
@@ -53,6 +54,17 @@ export const defaultPagePropertiesGroups = [
       'ogDescription',
     ],
     key: 'social-cards-group',
+  },
+  {
+    title: 'SEO & GEO checklist',
+    properties: [
+      {
+        key: 'seo-geo-checklist',
+        component: SeoGeoChecklist,
+        title: 'SEO & GEO checklist',
+      },
+    ],
+    key: 'seo-geo-checklist-group',
   },
 ] as const
 

@@ -1,0 +1,59 @@
+.seo-geo-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .seo-geo-checklist-item {
+    align-items: flex-start;
+    color: #555;
+    display: flex;
+    font-size: 13px;
+    gap: 6px;
+    padding: 4px 0;
+  }
+
+  .seo-geo-checklist-icon {
+    align-items: center;
+    border-radius: 50%;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: bold;
+    height: 16px;
+    justify-content: center;
+    margin-top: 1px;
+    width: 16px;
+  }
+
+  .seo-geo-checklist-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .seo-geo-checklist-hint {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  .seo-geo-checklist-item--pass .seo-geo-checklist-icon {
+    background: #2e7d46;
+    color: #fff;
+  }
+
+  .seo-geo-checklist-item--attention .seo-geo-checklist-icon {
+    background: #ffc107;
+    color: #654600;
+  }
+
+  &.scrivito_dark {
+    .seo-geo-checklist-item {
+      color: #ccc;
+    }
+
+    .seo-geo-checklist-hint {
+      color: #999;
+    }
+  }
+}
