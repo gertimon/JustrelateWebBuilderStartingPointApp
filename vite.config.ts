@@ -96,6 +96,7 @@ export default defineConfig(({ mode }) => {
         JSON.stringify(HONEYBADGER_REVISION),
       'import.meta.env.FORCE_LOCAL_STORAGE': JSON.stringify(forceLocalStorage),
       'import.meta.env.PRIVATE_JR_PLATFORM': JSON.stringify(privateJrPlatform),
+      'import.meta.env.CANONICAL_URL': JSON.stringify(env.CANONICAL_URL || ''),
     },
     html: {
       ...(mode === 'development' && { cspNonce: DEV_CSP_NONCE }),

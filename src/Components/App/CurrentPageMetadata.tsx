@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { connect, currentPage, urlFor } from 'scrivito'
+import { instanceBaseUrl } from 'src/multiSite/instanceBaseUrl'
+import { canonicalUrl } from 'src/utils/canonicalUrl'
 import { ensureString } from 'src/utils/ensureString'
 import { getMetadata } from 'src/utils/getMetadata'
 import { hreflangAlternates } from 'src/utils/hreflangAlternates'
@@ -17,7 +19,7 @@ export const CurrentPageMetadata = connect(() => {
   return (
     <>
       <title>{ensureString(page.get('title'))}</title>
-      <link rel="canonical" href={urlFor(page)} />
+      <link rel="canonical" href={withCanonicalOrigin(urlFor(page))} />
       {hreflangAlternates(page).map(({ hreflang, href }) => (
         <link key={href} rel="alternate" hrefLang={hreflang} href={href} />
       ))}
@@ -32,3 +34,13 @@ export const CurrentPageMetadata = connect(() => {
     </>
   )
 })
+
+// Only rebases URLs on the current instance's own origin, so a site with a
+// custom `baseUrl` (see scrivitoSites.ts) keeps pointing at its own domain.
+function withCanonicalOrigin(url: string): string {
+  const canonical = canonicalUrl()
+  if (!canonical) return url
+
+  const base = instanceBaseUrl()
+  return url.startsWith(base) ? canonical + url.slice(base.length) : url
+}

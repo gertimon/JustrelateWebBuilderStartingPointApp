@@ -6,6 +6,7 @@ import { Breadcrumb } from 'src/Components/Layout/Breadcrumb'
 import { Footer } from 'src/Components/Layout/Footer'
 import { Navigation } from 'src/Components/Layout/Navigation'
 import { NotFoundErrorPage } from 'src/Components/App/NotFoundErrorPage'
+import { StagingBanner } from 'src/Components/App/StagingBanner'
 
 import { PageWrapper } from 'src/Components/Layout/PageWrapper'
 
@@ -17,6 +18,7 @@ export function App({
   return (
     <ErrorBoundary>
       <div ref={appWrapperRef} id="app-wrapper">
+        <StagingBanner />
         <SkipToContent />
         <PageWrapper>
           <header>
