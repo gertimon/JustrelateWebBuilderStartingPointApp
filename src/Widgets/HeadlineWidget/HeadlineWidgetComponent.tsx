@@ -4,7 +4,7 @@ import { slugify } from '@justrelate/slugify'
 import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
-  const style = widget.get('style') || 'h2'
+  const style = widget.get('style') || 'h3'
   const alignment = widget.get('alignment')
   const anchor = widget.get('anchor')
 
@@ -31,13 +31,6 @@ export const HeadlineWidgetComponent = ({ widget }: { widget: Widget }) => {
 
 export function headlineTag(level: string | null, style: string): string {
   if (level) return level
-
-  if (style === 'display-1') return 'h1'
-  if (style === 'display-2') return 'h2'
-  if (style === 'display-3') return 'h3'
-  if (style === 'display-4') return 'h4'
-  if (style === 'display-5') return 'h5'
-  if (style === 'display-6') return 'h6'
   if (style === 'label-headline') return 'div'
   if (style === 'label-subtitle') return 'div'
 

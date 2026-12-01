@@ -25,36 +25,6 @@ const stylePickerItems: ClassPickerItem[] = [
   { key: 'h5', cssClass: 'heading-h5', title: 'Heading 5' },
   { key: 'h6', cssClass: 'heading-h6', title: 'Heading 6' },
   {
-    key: 'display-1',
-    cssClass: 'heading-display-1',
-    title: 'Display heading 1',
-  },
-  {
-    key: 'display-2',
-    cssClass: 'heading-display-2',
-    title: 'Display heading 2',
-  },
-  {
-    key: 'display-3',
-    cssClass: 'heading-display-3',
-    title: 'Display heading 3',
-  },
-  {
-    key: 'display-4',
-    cssClass: 'heading-display-4',
-    title: 'Display heading 4',
-  },
-  {
-    key: 'display-5',
-    cssClass: 'heading-display-5',
-    title: 'Display heading 5',
-  },
-  {
-    key: 'display-6',
-    cssClass: 'heading-display-6',
-    title: 'Display heading 6',
-  },
-  {
     key: 'label-headline',
     cssClass: 'heading-label-headline',
     title: 'Label heading',
