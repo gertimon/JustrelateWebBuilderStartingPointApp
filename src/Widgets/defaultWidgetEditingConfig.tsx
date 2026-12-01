@@ -1,3 +1,6 @@
+import { Widget } from 'scrivito'
+import { SpacingEditor } from 'src/Components/ScrivitoExtensions/SpacingEditor/SpacingEditor'
+
 const spacingDescription = 'CSS length value, e.g. 1rem or 20px.'
 
 export const defaultWidgetEditingConfigAttributes = {
@@ -28,14 +31,20 @@ export const defaultWidgetEditingConfigAttributes = {
 }
 
 export const defaultWidgetInitialContent = ({
-  marginBottom = '1rem',
+  marginTop = '',
+  marginBottom = '',
   paddingTop = '',
   paddingBottom = '',
+  paddingLeft = '',
+  paddingRight = '',
 }) =>
   ({
+    marginTop,
     marginBottom,
     paddingTop,
     paddingBottom,
+    paddingLeft,
+    paddingRight,
   }) as const
 
 export const defaultWidgetPropertiesGroups = [
@@ -43,12 +52,23 @@ export const defaultWidgetPropertiesGroups = [
     title: 'Spacing',
     key: 'spacing-group',
     properties: [
-      'marginTop',
-      'marginBottom',
-      'paddingTop',
-      'paddingBottom',
-      'paddingLeft',
-      'paddingRight',
+      [
+        'marginTop',
+        {
+          component: ({ widget }: { widget: Widget }) => (
+            <SpacingEditor widget={widget} />
+          ),
+        },
+      ],
     ],
   },
 ] as const
+
+export const defaultWidgetFallbacks = {
+  marginTop: '',
+  marginBottom: '1rem',
+  paddingTop: '',
+  paddingBottom: '',
+  paddingLeft: '',
+  paddingRight: '',
+}

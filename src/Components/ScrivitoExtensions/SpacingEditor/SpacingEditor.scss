@@ -1,0 +1,113 @@
+.spacing-editor {
+  box-sizing: border-box;
+  font-family: 'Manrope', Helvetica, Arial, sans-serif;
+  position: relative;
+  border: 1px dashed #c9a227;
+  border-radius: 3px;
+  padding: 26px 64px;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .spacing-editor-padding {
+    position: relative;
+    border: 1px dashed #3b8a3b;
+    border-radius: 3px;
+    padding: 26px 64px;
+  }
+
+  .spacing-editor-content {
+    height: 28px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .spacing-editor-label {
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #999;
+  }
+
+  .spacing-editor-input {
+    position: absolute;
+    width: 56px;
+    height: 20px;
+    padding: 0 4px;
+    font-size: 11px;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+    background: #fff;
+    color: #333;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    &:not(:disabled):hover {
+      border-color: var(--jr-blue);
+    }
+
+    &:not(:disabled):focus {
+      outline: none;
+      border-color: var(--jr-blue);
+      box-shadow: 0 0 0 1px var(--jr-blue);
+    }
+
+    &--top {
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &--bottom {
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &--left {
+      left: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &--right {
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  &.scrivito_dark {
+    .spacing-editor-label {
+      color: #aaa;
+    }
+
+    .spacing-editor-input {
+      background: #2a2a2a;
+      color: #eee;
+      border-color: rgba(255, 255, 255, 0.15);
+
+      &:not(:disabled):hover,
+      &:not(:disabled):focus {
+        border-color: var(--jr-blue-light);
+      }
+
+      &:not(:disabled):focus {
+        box-shadow: 0 0 0 1px var(--jr-blue-light);
+      }
+    }
+
+    .spacing-editor-content {
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+}
