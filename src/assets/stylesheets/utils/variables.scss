@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 $grid-columns: 12;
 $grid-gutter: 1.5rem;
 $border-radius: 0.375rem;
@@ -14,9 +16,28 @@ $spacers: (
   5: $spacer * 3,
 );
 
+$breakpoints: (
+  mobile: (
+    width: 0,
+    suffix: 'mo',
+  ),
+  tablet: (
+    width: 768px,
+    suffix: 'ta',
+  ),
+  desktop: (
+    width: 1024px,
+    suffix: 'de',
+  ),
+);
+
 :root {
   --grid-gutter: #{$grid-gutter};
   --border-radius: #{$border-radius};
   --container-max-width: #{$container-max-width};
   --container-padding: #{$container-padding};
+
+  @each $name, $bp in $breakpoints {
+    --breakpoint-#{$name}: #{map.get($bp, width)};
+  }
 }

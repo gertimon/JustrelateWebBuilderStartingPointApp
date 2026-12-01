@@ -54,7 +54,13 @@ const Column = connect(function Column({
   normalizedColSize: number
   isStretch: boolean
 }) {
-  const classNames = ['widget', 'column-widget', `col-${normalizedColSize}`]
+  const classNames = [
+    'widget',
+    'column-widget',
+    `col-de-${normalizedColSize}`,
+    'col-ta-6',
+    'col-12',
+  ]
 
   if (isStretch && columnWidget.get('content').length < 2) {
     classNames.push('column-widget--stretch')

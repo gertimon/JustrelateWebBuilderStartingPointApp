@@ -6,9 +6,3 @@
     flex: 1 1 auto;
   }
 }
-
-@media (max-width: 767px) {
-  .column-container-widget__columns {
-    grid-template-columns: 1fr;
-  }
-}

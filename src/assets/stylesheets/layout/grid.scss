@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'utils/variables' as *;
 
 .row {
@@ -9,6 +10,23 @@
 @for $i from 1 through $grid-columns {
   .col-#{$i} {
     grid-column: span #{$i};
+  }
+}
+
+// Responsive variants of .col-N above (e.g. .col-ta-6, .col-de-3).
+// $breakpoints is ordered mobile -> tablet -> desktop (ascending min-width),
+// so later rules here legitimately override earlier ones at wider widths —
+// the normal mobile-first cascade.
+@each $name, $bp in $breakpoints {
+  $suffix: map.get($bp, suffix);
+  $width: map.get($bp, width);
+
+  @media (min-width: $width) {
+    @for $i from 1 through $grid-columns {
+      .col-#{$suffix}-#{$i} {
+        grid-column: span #{$i};
+      }
+    }
   }
 }
 
