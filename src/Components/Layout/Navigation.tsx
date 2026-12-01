@@ -7,7 +7,11 @@ export const Navigation = connect(function Navigation() {
     <nav className="navigation">
       <div className="container">
         <LinkTag to={root} className="navigation__logo">
-          Logo
+          <img
+            src="/favicon.svg"
+            alt="Logo"
+            className="navigation__logo-image"
+          />
         </LinkTag>
         <ChildListTag parent={root ?? undefined} className="navigation__list" />
       </div>
