@@ -1,5 +1,12 @@
-import { provideEditingConfig } from 'scrivito'
+import {
+  canEdit,
+  isComparisonActive,
+  provideEditingConfig,
+  Widget,
+} from 'scrivito'
 import { CallToActionWidget } from './CallToActionWidgetClass'
+import { ClassPicker } from 'src/Components/ScrivitoExtensions/ClassPicker/ClassPicker'
+import { highlightColorPickerItems } from 'src/constants'
 import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
@@ -19,14 +26,6 @@ provideEditingConfig(CallToActionWidget, {
     color: {
       title: 'Color',
       description: 'Default: Primary color',
-      values: [
-        { value: 'primary', title: 'Primary color' },
-        { value: 'secondary', title: 'Secondary color' },
-        { value: 'success', title: 'Success' },
-        { value: 'info', title: 'Info' },
-        { value: 'warning', title: 'Warning' },
-        { value: 'danger', title: 'Danger' },
-      ],
     },
     alignment: {
       title: 'Alignment',
@@ -42,7 +41,26 @@ provideEditingConfig(CallToActionWidget, {
       description: 'Stretch the button to the maximum available width.',
     },
   },
-  properties: ['destination', 'color', 'size', 'alignment', 'fullWidth'],
+  properties: () => [
+    'destination',
+    [
+      'color',
+      {
+        component: ({ widget }: { widget: Widget }) => (
+          <ClassPicker
+            attributeValue={widget.get('color')}
+            items={highlightColorPickerItems}
+            readOnly={!canEdit(widget.obj()) || isComparisonActive()}
+            options={{ text: 'Lorem', size: 'medium' }}
+            updateAttributeValue={(color: string) => widget.update({ color })}
+          />
+        ),
+      },
+    ],
+    'size',
+    'alignment',
+    'fullWidth',
+  ],
   propertiesGroups: defaultWidgetPropertiesGroups,
   initialContent: {
     ...defaultWidgetInitialContent({ marginBottom: '' }),

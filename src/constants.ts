@@ -44,3 +44,20 @@ export const highlightColors = [
   'warning',
   'danger',
 ] as const
+
+const highlightColorTitles: Record<(typeof highlightColors)[number], string> = {
+  primary: 'Primary color',
+  secondary: 'Secondary color',
+  success: 'Success',
+  info: 'Info',
+  warning: 'Warning',
+  danger: 'Danger',
+}
+
+export const highlightColorPickerItems: ClassPickerItem[] = highlightColors.map(
+  (key) => ({
+    key,
+    cssClass: `bg-${key}`,
+    title: highlightColorTitles[key],
+  }),
+)
