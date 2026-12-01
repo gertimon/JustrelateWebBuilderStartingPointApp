@@ -60,6 +60,14 @@ Binary content types wrap an uploaded file:
 - **robots.txt** — `public/robots.txt` ships with a starting set of rules covering search engines, social media link previews, and AI crawlers (GEO) — update the domain/sitemap URL in it per project.
 - **llms.txt (GEO)** — generated at prerender time (`src/prerenderContent/prerenderLlmsTxt.ts`) alongside `sitemap.xml`, listing every indexable page with its title and description so AI assistants/answer engines have a concise, markdown summary of the site to cite from.
 
+## Privacy considerations
+
+A few features process data on the visitor's device that may be privacy-relevant depending on the project and jurisdiction. This app does not make a legal determination either way — a project's data protection officer (Datenschutzbeauftragter) should review these before go-live and decide whether anything (e.g. a cookie notice) needs to be added:
+
+- **A/B Test widget** — persists the assigned variant per test in the visitor's `localStorage` (`abtest:<testId>`, see `src/Widgets/AbTestWidget/pickAbTestVariant.ts`) so repeat visits see the same variant. The value never leaves the browser, but storing/reading it is still "access to information stored on the visitor's terminal equipment" under laws like the German TTDSG.
+- **Campaign widget** — reads URL query parameters to pick matching content (`src/Widgets/CampaignWidget/pickActiveCampaignContent.ts`). It doesn't persist anything itself, but if a project feeds personal data into that query parameter (e.g. from an email/ad campaign link), that data is processed client-side like any other.
+- **Etracker** (`src/config/configureEtracker.ts`) — loaded with `data-block-cookies="true"`, etracker's cookie-less mode, which is generally usable without a consent banner. However, `registerUserEmail()` additionally sends a logged-in visitor's email address to etracker — that's a transfer of personal data to a third-party processor and is **not** covered by the cookie-less mode, regardless of login status. Bundling this into the site's general terms of service (AGB) is **not** a valid substitute for consent under GDPR Art. 7(2)/(4) — a consent request bundled with other terms, or required to use the service, is not "freely given" or "specific". To keep the integration consent-free, either remove/gate that email transmission behind a separate opt-in, or justify it via a documented legitimate-interest assessment with an opt-out — and in either case, have the transfer covered by a data processing agreement (AVV) with etracker and disclosed in the privacy policy, signed off by the operator's Datenschutzbeauftragter.
+
 ## Project structure
 
 - `src/Objs` — page and binary content types (attributes, components, editing configs).
