@@ -60,10 +60,7 @@ export const AbTestWidgetComponent = ({ widget }: { widget: Widget }) => {
             <button
               type="button"
               onClick={() => {
-                assignAbTestVariant(
-                  testId,
-                  pickOtherVariant(variants, winner),
-                )
+                assignAbTestVariant(testId, pickOtherVariant(variants, winner))
                 forceRerender((count) => count + 1)
               }}
             >

@@ -23,7 +23,7 @@ export const Breadcrumb = connect(function Breadcrumb() {
           />
         ))}
       </ol>
-      <BreadcrumbJsonLd trail={trail} />
+      {trail && <BreadcrumbJsonLd trail={trail} />}
     </nav>
   )
 })
@@ -44,7 +44,11 @@ const BreadcrumbItem = connect(function BreadcrumbItem({
   )
 })
 
-function BreadcrumbJsonLd({ trail }: { trail: Obj[] }) {
+const BreadcrumbJsonLd = connect(function BreadcrumbJsonLd({
+  trail,
+}: {
+  trail: Obj[]
+}) {
   const json = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -64,4 +68,4 @@ function BreadcrumbJsonLd({ trail }: { trail: Obj[] }) {
       dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
     />
   )
-}
+})
