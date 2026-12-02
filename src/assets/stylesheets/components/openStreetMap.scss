@@ -1,0 +1,88 @@
+.openstreetmap-widget {
+  position: relative;
+  &__map {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+  }
+
+  &__map-fallback {
+    background-color: var(--color-light-grey);
+  }
+}
+
+.openstreetmap-widget-ctrl {
+  position: absolute;
+  z-index: 1000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--border-radius);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: var(--color-text-light);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.openstreetmap-widget-legend {
+  position: absolute;
+  z-index: 1000;
+  right: 0.5rem;
+  top: 0.5rem;
+  max-width: calc(100% - 1rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: end;
+
+  &__toggle {
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.4rem 0.75rem;
+    background-color: var(--color-white);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    font-size: 0.875rem;
+    cursor: pointer;
+    width: 2.5rem;
+    text-align: center;
+  }
+
+  &__list {
+    display: none;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.4rem 0 0;
+    padding: 0.6rem 0.75rem;
+    list-style: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    font-size: 0.875rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    &--open {
+      display: flex;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+}
+
+.custom-marker-icon {
+  background: none;
+  border: none;
+}
+
+.marker-popup {
+  h5 {
+    margin-bottom: 0.5rem;
+  }
+}

@@ -7,6 +7,8 @@
   text-align: center;
   text-decoration: none;
   transition: all 0.3s ease-in-out;
+  // important to overwrite if .cta is used on a link
+  color: var(--text-color) !important;
   &.--small {
     padding: 0.5rem 1rem;
   }
