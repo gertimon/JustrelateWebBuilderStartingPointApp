@@ -18,5 +18,6 @@
 @use 'components/imageAiBadge';
 @use 'components/tables';
 @use 'components/lists';
-@use 'components/horizontalLine';
-@use 'components/openStreetMap';
+
+@use 'widgets/horizontalLine';
+@use 'widgets/openStreetMap';
