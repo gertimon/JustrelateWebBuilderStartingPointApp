@@ -56,7 +56,7 @@ The attribute's own `attributes.<name>` config should keep its `title`/`descript
 
 `backgroundColor` colors are defined in two separate places — a new color needs both:
 
-1. **`src/assets/stylesheets/utils/colors.scss`** — add it to the `$background` map, e.g. `'brand-pink': #ff4d8d,`. This alone generates a `--color-brand-pink` CSS variable and a `.bg-brand-pink` class with an automatically picked, readable text color (via `readable-color-name`).
+1. **`src/assets/stylesheets/utils/colors.scss`** — add it to the `$background` map, e.g. `'brand-pink': #ff4d8d,`. This alone generates a `--color-brand-pink` CSS variable and a `.bg-brand-pink` class with an automatically picked, readable text color (via `highest-contrast-color`).
 2. **`src/constants.ts`** — add the same key to the `backgroundColors` array and give it a human-readable label in `backgroundColorTitles`:
 
    ```ts
@@ -78,4 +78,4 @@ That's it — `backgroundColorPickerItems` derives `cssClass: 'bg-brand-pink'` a
 
 ## Contrast for sample text
 
-Swatch sample text defaults to white (`--color-picker-text-color` in `ClassPicker.scss`, for classes with no background, e.g. the headline styles). Any `cssClass` that sets a background should override that variable to a readable foreground color — see how `colors.scss`'s `.bg-#{$name}` rule sets `--color-picker-text-color` to the same `$best-text` value it already computed for regular text contrast (via `readable-color-name`). If you add a new picker whose classes paint a background, set this variable the same way, or the sample text may be unreadable.
+Swatch sample text defaults to white (`--color-picker-text-color` in `ClassPicker.scss`, for classes with no background, e.g. the headline styles). Any `cssClass` that sets a background should override that variable to a readable foreground color — see how `colors.scss`'s `.bg-#{$name}` rule sets `--color-picker-text-color` to the same `$best-text` value it already computed for regular text contrast (via `highest-contrast-color`). If you add a new picker whose classes paint a background, set this variable the same way, or the sample text may be unreadable.

@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'utils/functions' as *;
 
 // these are the colors that are actually used in the app, and are referenced by the CSS custom properties below.
@@ -48,20 +49,24 @@ $background: (
 }
 
 @each $name, $value in $background {
-  $best-text: var(
-    --color-#{readable-color-name($colors, $value, ('text', 'text-light'))}
+  $best-text-name: highest-contrast-color(
+    $colors,
+    $value,
+    ('text', 'text-light')
   );
+  $best-text: var(--color-#{$best-text-name});
   $best-heading: var(
-    --color-#{readable-color-name(
+    --color-#{highest-contrast-color(
         $colors,
         $value,
         ('text-heading', 'text-heading-light')
       )}
   );
   $best-link: var(
-    --color-#{readable-color-name($colors, $value, ('link', 'link-light'))}
+    --color-#{highest-contrast-color($colors, $value, ('link', 'link-light'))}
   );
 
+  // set background color and best text/heading/link colors for each background color
   .bg-#{$name} {
     background-color: var(--color-#{$name});
     color: #{$best-text};
@@ -74,8 +79,42 @@ $background: (
     }
   }
 
+  // set text color for each color in $colors, so .text-{color} classes can be used to override the default text color for a background color
   .text-#{$name} {
     color: var(--color-#{$name});
+  }
+
+  // A light background ($best-text-name is 'text', the dark variant) gets a
+  // darker hover shade; a dark background ($best-text-name is 'text-light')
+  // gets a lighter one. The text/heading/link colors are re-picked for that
+  // shifted shade (via the same HSL-lightness approximation of it), since
+  // the shift can flip which variant has the better contrast.
+  $hover-sign: -1;
+  @if $best-text-name == 'text-light' {
+    $hover-sign: 1;
+  }
+  $hover-value: color.adjust(
+    $value,
+    $lightness: $hover-sign * 10%,
+    $space: hsl
+  );
+
+  $hover-text: var(
+    --color-#{highest-contrast-color(
+        $colors,
+        $hover-value,
+        ('text', 'text-light')
+      )}
+  );
+
+  // hover and focus states for .bg-{color} classes, with the same text/heading/link color logic as above
+  .cta.bg-#{$name}:hover,
+  .cta.bg-#{$name}:focus {
+    background: oklch(
+      from var(--color-#{$name}) calc(l + #{$hover-sign * 0.1}) c h
+    );
+    color: #{$hover-text};
+    --text-color: #{$hover-text};
   }
 }
 

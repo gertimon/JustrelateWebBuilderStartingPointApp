@@ -36,7 +36,7 @@
 // against a background without changing this function.
 // Takes $colors as a parameter (instead of reading colors.scss's map
 // directly) so this module doesn't need to @use colors.scss back.
-@function readable-color-name($colors, $background, $names) {
+@function highest-contrast-color($colors, $background, $names) {
   $best-name: null;
   $best-ratio: -1;
 
