@@ -1,4 +1,4 @@
-import { ReactNode, TransitionEvent, useEffect, useState } from 'react'
+import { ReactNode, TransitionEvent, useEffect, useRef, useState } from 'react'
 
 export function Slider({
   slides,
@@ -24,6 +24,13 @@ export function Slider({
   const [position, setPosition] = useState(loop ? 1 : 0)
   const [withTransition, setWithTransition] = useState(true)
 
+  // Guards against rapid clicking: while a slide-to-clone transition is
+  // still playing, `position` can temporarily sit on a clone (0 or
+  // count + 1) before handleTransitionEnd snaps it back. Letting another
+  // click move it further in the meantime would push it outside the
+  // extendedSlides range (e.g. -1 or count + 2), which has no slide.
+  const animatingRef = useRef(false)
+
   useEffect(() => {
     if (!loop || !autoScrollInterval || autoScrollInterval <= 0) return
     const intervalMs = autoScrollInterval * 1000
@@ -40,6 +47,8 @@ export function Slider({
       if (document.hidden) return
 
       timer = setTimeout(() => {
+        if (animatingRef.current) return
+        animatingRef.current = true
         setWithTransition(true)
         setPosition((prev) => prev + 1)
       }, intervalMs)
@@ -126,6 +135,8 @@ export function Slider({
   )
 
   function goTo(nextPosition: number) {
+    if (animatingRef.current) return
+    animatingRef.current = true
     setWithTransition(true)
     setPosition(nextPosition)
   }
@@ -140,6 +151,7 @@ export function Slider({
       setWithTransition(false)
       setPosition(1)
     }
+    animatingRef.current = false
   }
 }
 

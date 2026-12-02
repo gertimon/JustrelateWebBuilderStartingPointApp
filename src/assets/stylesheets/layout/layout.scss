@@ -5,6 +5,7 @@
   padding-inline: var(--container-padding);
 }
 
-section {
+// use doubled .section-widget to increase specificity so that it overrides the default padding from scrivitos editing css
+section.section-widget.section-widget {
   padding: 3rem 0;
 }

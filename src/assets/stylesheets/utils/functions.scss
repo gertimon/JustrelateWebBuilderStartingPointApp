@@ -29,20 +29,25 @@
   @return math.div($lighter + 0.05, $darker + 0.05);
 }
 
-// Picks whichever of $dark-name or $light-name has the higher WCAG
-// contrast ratio against $background, so .bg-{color} stays readable
-// automatically. $dark-name lets body text and headlines keep their own
-// shade (e.g. 'text' vs. 'text-heading') wherever the contrast allows it.
+// Picks whichever name in $names has the highest WCAG contrast ratio
+// against $background, so .bg-{color} stays readable automatically.
+// Candidates can be any length, so projects built on this starting point
+// can add more shades (e.g. a muted or high-contrast variant) to try
+// against a background without changing this function.
 // Takes $colors as a parameter (instead of reading colors.scss's map
 // directly) so this module doesn't need to @use colors.scss back.
-@function readable-color-name($colors, $background, $dark-name, $light-name) {
-  $dark: map.get($colors, $dark-name);
-  $light: map.get($colors, $light-name);
+@function readable-color-name($colors, $background, $names) {
+  $best-name: null;
+  $best-ratio: -1;
 
-  @if _contrast-ratio($background, $light) > _contrast-ratio($background, $dark)
-  {
-    @return $light-name;
+  @each $name in $names {
+    $ratio: _contrast-ratio($background, map.get($colors, $name));
+
+    @if $ratio > $best-ratio {
+      $best-ratio: $ratio;
+      $best-name: $name;
+    }
   }
 
-  @return $dark-name;
+  @return $best-name;
 }

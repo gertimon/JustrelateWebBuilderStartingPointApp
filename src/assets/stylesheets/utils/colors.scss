@@ -1,5 +1,7 @@
 @use 'utils/functions' as *;
 
+// these are the colors that are actually used in the app, and are referenced by the CSS custom properties below.
+// text-color, heading-color, and link-color are the actual custom properties used in the app, and are set to the best color for each background color.
 $colors: (
   'text': #454545,
   'text-light': #ffffff,
@@ -47,18 +49,17 @@ $background: (
 
 @each $name, $value in $background {
   $best-text: var(
-    --color-#{readable-color-name($colors, $value, 'text', 'text-light')}
+    --color-#{readable-color-name($colors, $value, ('text', 'text-light'))}
   );
   $best-heading: var(
     --color-#{readable-color-name(
         $colors,
         $value,
-        'text-heading',
-        'text-heading-light'
+        ('text-heading', 'text-heading-light')
       )}
   );
   $best-link: var(
-    --color-#{readable-color-name($colors, $value, 'link', 'link-light')}
+    --color-#{readable-color-name($colors, $value, ('link', 'link-light'))}
   );
 
   .bg-#{$name} {

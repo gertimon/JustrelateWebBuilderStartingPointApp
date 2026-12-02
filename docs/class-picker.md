@@ -6,6 +6,7 @@ Used today for:
 
 - `backgroundColor` on `BoxWidget`/`SectionWidget` (`bg-*` classes from `src/assets/stylesheets/utils/colors.scss`)
 - `style` on `HeadlineWidget` (`heading-*` classes from `src/assets/stylesheets/utils/typography.scss`)
+- `color` on `CallToActionWidget` (`bg-*` classes from `src/assets/stylesheets/utils/colors.scss`, via `highlightColorPickerItems` in `src/constants.ts`)
 
 ## API
 

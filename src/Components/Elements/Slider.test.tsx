@@ -62,15 +62,39 @@ describe('Slider', () => {
   it('snaps back to the real slide after animating onto the cloned one', () => {
     render(<Slider slides={['A', 'B', 'C']} />)
     const nextButton = screen.getByRole('button', { name: 'Next slide' })
+    const track = document.querySelector('.slider__track')!
 
     // 3 slides: clicking next 3 times lands on the clone of the first slide.
+    // Each click's transition is left to finish (transitionend fired)
+    // before the next one starts, as it would for clicks spaced apart.
     fireEvent.click(nextButton)
+    fireEvent.transitionEnd(track)
     fireEvent.click(nextButton)
+    fireEvent.transitionEnd(track)
     fireEvent.click(nextButton)
-
-    fireEvent.transitionEnd(document.querySelector('.slider__track')!)
+    fireEvent.transitionEnd(track)
 
     expect(activeDot(0)).toHaveAttribute('aria-current', 'true')
+  })
+
+  it('ignores a click while the previous transition is still animating', () => {
+    render(<Slider slides={['A', 'B', 'C']} />)
+    const nextButton = screen.getByRole('button', { name: 'Next slide' })
+
+    // Clicking again before transitionend fires (e.g. double-clicking fast)
+    // used to push `position` past the clone range, making the slide
+    // disappear. It should instead be ignored until the transition ends.
+    fireEvent.click(nextButton)
+    fireEvent.click(nextButton)
+    fireEvent.click(nextButton)
+    fireEvent.click(nextButton)
+
+    expect(activeDot(1)).toHaveAttribute('aria-current', 'true')
+
+    fireEvent.transitionEnd(document.querySelector('.slider__track')!)
+    fireEvent.click(nextButton)
+
+    expect(activeDot(2)).toHaveAttribute('aria-current', 'true')
   })
 
   it('auto-advances after the configured interval', () => {

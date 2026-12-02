@@ -32,13 +32,14 @@ Binary content types wrap an uploaded file:
 | Widget                              | Purpose                                                                                                                                                                                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Section                             | Top-level layout container with a background color; holds the widgets that make up a page body, header, or footer.                                                                                                                                     |
-| Columns / Column                    | Arranges content side by side in up to 6 columns.                                                                                                                                                                                                      |
+| Columns / Column                    | Arranges content side by side in up to 6 columns, with independent column counts for tablet and mobile breakpoints.                                                                                                                                   |
 | Box                                 | A content box with background, shadow, and rounded corners.                                                                                                                                                                                            |
-| Headline                            | A heading with a configurable visual style (headings h1–h6, larger display sizes, or small labels) and an independent semantic level (h1–h6 or none), plus an optional anchor for deep-linking to it.                                                  |
+| Headline                            | A heading with a configurable visual style (headings h1–h6, or small labels) and an independent semantic level (h1–h6 or none), plus an optional anchor for deep-linking to it.                                                                      |
 | Text                                | Simple rich text.                                                                                                                                                                                                                                      |
 | Image                               | Displays an `Image` object, with alignment and object-fit options; lazy-loaded by default.                                                                                                                                                             |
 | Slider                              | A slideshow that cycles through a list of images.                                                                                                                                                                                                      |
 | Call to Action                      | A prominent button linking to a page, file, or URL.                                                                                                                                                                                                    |
+| Link List                           | A bullet or numbered list of links.                                                                                                                                                                                                                    |
 | Video / Vimeo Video / YouTube Video | Plays a self-hosted video or an embedded Vimeo/YouTube video, with configurable aspect ratio.                                                                                                                                                          |
 | Space                               | A vertical spacer with a configurable height.                                                                                                                                                                                                          |
 | Table                               | A rich-text table with controls to add/remove rows and columns.                                                                                                                                                                                        |
@@ -51,6 +52,7 @@ Binary content types wrap an uploaded file:
 - **SEO & social metadata** — every page automatically renders a canonical URL, `hreflang` alternates for its other-language versions, and Open Graph/Twitter card metadata. Editors get a live preview of how a page will look when shared on social media, plus a non-blocking SEO & GEO checklist (single H1, title/description presence and length, image alt texts, Open Graph image, structured data) right in the page's editing properties — see `src/Components/ScrivitoExtensions/SeoGeoChecklist/`.
 - **Semantic landmarks & breadcrumbs** — pages render under `header`/`main`/`article` landmarks, and non-top-level pages automatically show a breadcrumb trail (`src/Components/Layout/Breadcrumb.tsx`) with a matching `BreadcrumbList` JSON-LD script, derived from the page hierarchy — no editor setup required.
 - **Consistent spacing** — every widget has margin/padding attributes, so editors can fine-tune spacing without custom CSS per widget.
+- **Responsive breakpoints** — `$breakpoints` in `src/assets/stylesheets/utils/variables.scss` (mobile/tablet/desktop) generates the `--breakpoint-*` CSS variables and the `.col-mo-*`/`.col-ta-*`/`.col-de-*` responsive grid classes used by `ColumnContainerWidget`'s "Columns on tablet/mobile" overrides. The `useBreakpoint` hook (`src/utils/useBreakpoint.ts`) reads those same CSS variables at runtime for components that need to react to the current breakpoint in JS.
 - **Centralized color palette** — colors are defined once, in the `$colors` map in `src/assets/stylesheets/utils/colors.scss`, which generates a `--color-*` CSS variable plus `.bg-*`/`.text-*` utility classes for each, automatically picking a readable text color per background. The subset of colors offered in editing dialogs' color pickers (e.g. for Section/Box backgrounds or Call to Action buttons) is configured separately in `src/constants.ts` (`backgroundColors`/`highlightColors`).
 - **AI image badges** — images flagged as AI-generated or AI-modified automatically show a badge wherever they're rendered via `ImageTag`.
 - **Multi-site support** — helpers to resolve the current site from the request URL and to make sure a site is selected before a page renders, so one instance can serve several sites/domains.
@@ -73,7 +75,7 @@ A few features process data on the visitor's device that may be privacy-relevant
 - `src/Objs` — page and binary content types (attributes, components, editing configs).
 - `src/Widgets` — widgets, structured the same way as `Objs`.
 - `src/Components` — shared React components, grouped by purpose:
-  - `Elements` — small reusable building blocks (e.g. `Favicon`, `ImageTag`, `Slider`, `Icon`).
+  - `Elements` — small reusable building blocks (e.g. `ImageTag`, `Slider`, `Icon`).
   - `Layout` — site-wide layout (`Navigation`, `Breadcrumb`, `Footer`, `PageWrapper`).
   - `App` — app-wide infrastructure rendered once (metadata, error boundary, loading state, 404 page).
   - `ScrivitoExtensions` — custom editing UI registered with the Scrivito editor.
@@ -89,6 +91,7 @@ Within `src`, prefer the `src/...` import alias over relative `../../` paths, e.
 1. Clone the repository and run `npm install`.
 2. Copy `.env.example` to `.env` and set `SCRIVITO_INSTANCE_ID` to your CMS instance ID (and any other variables you need — see `.env.example`).
 3. Make sure you have Node.js ≥ 22 installed (`node -v`).
+4. Replace `public/favicon.svg` with your own logo — it's used both as the browser favicon and as the logo image in the site navigation (`src/Components/Layout/Navigation.tsx`).
 
 ### Running locally
 
