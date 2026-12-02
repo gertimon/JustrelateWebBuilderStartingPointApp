@@ -24,7 +24,14 @@ provideEditingConfig(AbTestWidget, {
     content: { title: 'Variants' },
   },
   properties: ['testName', 'testGroup'],
-  propertiesGroups: defaultWidgetPropertiesGroups,
+  propertiesGroups: [
+    {
+      title: 'Variants',
+      properties: ['content'],
+      key: 'abt-test-variants',
+    },
+    ...defaultWidgetPropertiesGroups,
+  ],
   initialContent: {
     ...defaultWidgetInitialContent({}),
     content: [

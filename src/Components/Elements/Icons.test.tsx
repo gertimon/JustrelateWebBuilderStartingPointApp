@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import {
+  ArrowLeftRightIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronUpIcon,
@@ -9,6 +10,7 @@ import {
 } from './Icons'
 
 const icons = {
+  ArrowLeftRightIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronUpIcon,

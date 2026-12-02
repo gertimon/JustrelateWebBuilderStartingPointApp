@@ -1,4 +1,5 @@
 import { Page } from 'src/Objs/Page/PageObjClass'
+import { getWithExpiry } from 'src/utils/localStorageWithExpiry'
 import { AbTestVariantWidget } from 'src/Widgets/AbTestVariantWidget/AbTestVariantWidgetClass'
 import { AbTestWidget } from './AbTestWidgetClass'
 import { pickAbTestVariant } from './pickAbTestVariant'
@@ -25,7 +26,7 @@ describe('pickAbTestVariant', () => {
     const picked = pickAbTestVariant('test-1', variants)
 
     expect(variants).toContain(picked)
-    expect(localStorage.getItem('abtest:test-1')).toBe(picked?.get('variantName'))
+    expect(getWithExpiry('abtest:test-1')).toBe(picked?.get('variantName'))
   })
 
   it('keeps returning the previously picked variant for the same test id', () => {
@@ -62,6 +63,22 @@ describe('pickAbTestVariant', () => {
 
     const picked = pickAbTestVariant('test-1', variants)
 
-    expect(localStorage.getItem('abtest:test-1')).toBe(picked?.id())
+    expect(getWithExpiry('abtest:test-1')).toBe(picked?.id())
+  })
+
+  it('picks a new variant once the previous assignment has expired', () => {
+    vi.useFakeTimers()
+    const variants = makeVariants(2)
+
+    const first = pickAbTestVariant('test-1', variants)
+    vi.advanceTimersByTime(1000 * 60 * 60 * 24 * 90 + 1)
+
+    expect(getWithExpiry('abtest:test-1')).toBeUndefined()
+
+    const second = pickAbTestVariant('test-1', variants)
+    expect(variants).toContain(second)
+    expect(first).toBeDefined()
+
+    vi.useRealTimers()
   })
 })

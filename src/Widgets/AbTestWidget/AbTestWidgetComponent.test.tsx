@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import * as Scrivito from 'scrivito'
 import { AbTestGroup } from 'src/Objs/AbTestGroup/AbTestGroupObjClass'
 import { Page } from 'src/Objs/Page/PageObjClass'
+import { setWithExpiry } from 'src/utils/localStorageWithExpiry'
 import { AbTestVariantWidget } from 'src/Widgets/AbTestVariantWidget/AbTestVariantWidgetClass'
 import 'src/Widgets/AbTestVariantWidget/AbTestVariantWidgetComponent'
 import { HeadlineWidget } from 'src/Widgets/HeadlineWidget/HeadlineWidgetClass'
@@ -80,6 +81,19 @@ describe('AbTestWidgetComponent', () => {
 
     expect(localStorage.getItem(`abtest:${testGroup.id()}`)).not.toBeNull()
     expect(localStorage.getItem('abtest:cta-test')).toBeNull()
+  })
+
+  it('prunes expired entries left over from since-deleted tests on mount', () => {
+    vi.useFakeTimers()
+    setWithExpiry('abtest:deleted-test', 'A', 1000)
+    vi.advanceTimersByTime(1001)
+    vi.spyOn(Scrivito, 'isInPlaceEditingActive').mockReturnValue(false)
+    const widget = makeWidget()
+
+    render(<AbTestWidgetComponent widget={widget} />)
+
+    expect(localStorage.getItem('abtest:deleted-test')).toBeNull()
+    vi.useRealTimers()
   })
 
   it('does not show editor info to regular visitors', () => {

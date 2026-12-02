@@ -29,7 +29,12 @@ provideEditingConfig(OpenStreetMapWidget, {
     {
       title: 'Markers',
       key: 'openstreetmap-markers',
-      properties: ['clusterRadius', 'markers'],
+      properties: ['markers'],
+    },
+    {
+      title: 'Options',
+      key: 'openstreetmap-options',
+      properties: ['clusterRadius'],
     },
     {
       title: 'Legend',
