@@ -36,6 +36,12 @@ useEffect(() => {
 }, [widgetId])
 ```
 
+### A `provideEditingConfig`'s `propertiesGroups`/`properties` config is cached per group/property key, not per widget class
+
+Scrivito's properties panel appears to cache the rendered editor for a given `propertiesGroups` entry by its `key` (and for `properties`, by the attribute name), rather than per widget class. `defaultWidgetPropertiesGroups` (`src/Widgets/defaultWidgetEditingConfig.tsx`) is deliberately a single shared constant for exactly this reason — every widget class passes the literal same `key: 'spacing-group'` into that cache.
+
+Don't turn a shared `propertiesGroups`/`properties` array into a function that bakes widget-specific data into its `component` closure per call site: whichever widget class's config gets cached first "wins" that key, and switching to a different widget class can keep showing the first one's stale data instead of calling `component` again. If an editor needs widget-specific data, read it live inside the component itself, keyed off the actual `widget` passed in (e.g. `widget.objClass()`), the way `SpacingEditor` (`src/Components/ScrivitoExtensions/SpacingEditor/SpacingEditor.tsx`) resolves its placeholders via `widgetSpacingFallbacksFor(widget.objClass())` — that can't go stale since it's recomputed from the actually-selected widget on every render.
+
 ## Imports
 
 Prefer the `src/...` alias over relative `../../` paths, e.g. `import { ensureString } from 'src/utils/ensureString'`. It's configured in `vite.config.ts` (`resolve.alias`), `vitest.config.ts` (same), `tsconfig.json` (`paths`), and `eslint.config.mjs` (via `eslint-import-resolver-typescript`).
