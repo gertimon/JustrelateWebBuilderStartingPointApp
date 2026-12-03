@@ -18,7 +18,7 @@ describe('MapLegend', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('lists only the colors that have legend text, with an English toggle', () => {
+  it('lists only the colors that have legend text, with an English toggle label', () => {
     const widget = makeWidget({
       legendPrimary: 'Headquarters',
       legendDanger: 'Closed',
@@ -26,10 +26,12 @@ describe('MapLegend', () => {
 
     render(<MapLegend widget={widget} />)
 
-    expect(screen.getByText('Legend')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Legend' })).toBeInTheDocument()
     expect(screen.getByText('Headquarters')).toBeInTheDocument()
     expect(screen.getByText('Closed')).toBeInTheDocument()
-    expect(screen.queryByText('Legende')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Legende' }),
+    ).not.toBeInTheDocument()
   })
 
   it('uses the German toggle label for German content', () => {
@@ -38,7 +40,7 @@ describe('MapLegend', () => {
 
     render(<MapLegend widget={widget} />)
 
-    expect(screen.getByText('Legende')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Legende' })).toBeInTheDocument()
   })
 
   it('toggles the list open and closed', () => {

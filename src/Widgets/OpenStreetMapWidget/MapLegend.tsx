@@ -28,6 +28,9 @@ export const MapLegend = connect(function MapLegend({
 
   if (entries.length === 0) return null
 
+  const lang = widget.obj()?.language() || 'en'
+  const legendLabel = lang.startsWith('de') ? 'Legende' : 'Legend'
+
   return (
     <div className="openstreetmap-widget-legend">
       <button
@@ -35,6 +38,8 @@ export const MapLegend = connect(function MapLegend({
         className="openstreetmap-widget-legend__toggle"
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
+        aria-label={legendLabel}
+        title={legendLabel}
       >
         {isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
       </button>
