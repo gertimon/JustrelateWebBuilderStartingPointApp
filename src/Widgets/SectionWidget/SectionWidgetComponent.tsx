@@ -1,5 +1,6 @@
 import { provideComponent, ContentTag, WidgetTag } from 'scrivito'
 import { SectionWidget } from './SectionWidgetClass'
+import { sectionWidgetSpacingFallbacks } from './SectionWidgetEditingConfig'
 import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 
 provideComponent(SectionWidget, ({ widget }) => {
@@ -9,7 +10,7 @@ provideComponent(SectionWidget, ({ widget }) => {
     <WidgetTag
       tag="section"
       className={`widget section-widget bg-${backgroundColor}`}
-      style={widgetSpacingStyle(widget)}
+      style={widgetSpacingStyle(widget, sectionWidgetSpacingFallbacks)}
     >
       <ContentTag
         tag="div"

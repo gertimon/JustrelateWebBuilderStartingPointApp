@@ -10,17 +10,18 @@ function makeWidget(attrs: ConstructorParameters<typeof HeadlineWidget>[0]) {
 }
 
 describe('widgetSpacingStyle', () => {
-  it('returns an empty style object when no spacing attributes are set', () => {
+  it('falls back to the default margin-bottom when no spacing attributes are set', () => {
     const widget = makeWidget({})
 
-    expect(widgetSpacingStyle(widget)).toEqual({})
+    expect(widgetSpacingStyle(widget)).toEqual({ marginBottom: '1rem' })
   })
 
-  it('includes only the spacing attributes that are set', () => {
+  it('includes only the spacing attributes that are set, plus the default margin-bottom', () => {
     const widget = makeWidget({ marginTop: '2rem', paddingLeft: '1rem' })
 
     expect(widgetSpacingStyle(widget)).toEqual({
       marginTop: '2rem',
+      marginBottom: '1rem',
       paddingLeft: '1rem',
     })
   })
@@ -48,6 +49,23 @@ describe('widgetSpacingStyle', () => {
   it('ignores an explicitly empty string value', () => {
     const widget = makeWidget({ marginTop: '' })
 
-    expect(widgetSpacingStyle(widget)).toEqual({})
+    expect(widgetSpacingStyle(widget)).toEqual({ marginBottom: '1rem' })
+  })
+
+  it('falls back to widget-specific fallbacks when no spacing attributes are set', () => {
+    const widget = makeWidget({})
+
+    expect(
+      widgetSpacingStyle(widget, { paddingTop: '3rem', paddingBottom: '3rem' }),
+    ).toEqual({ marginBottom: '1rem', paddingTop: '3rem', paddingBottom: '3rem' })
+  })
+
+  it('prefers a set spacing attribute over a widget-specific fallback', () => {
+    const widget = makeWidget({ paddingTop: '2rem' })
+
+    expect(widgetSpacingStyle(widget, { paddingTop: '3rem' })).toEqual({
+      marginBottom: '1rem',
+      paddingTop: '2rem',
+    })
   })
 })

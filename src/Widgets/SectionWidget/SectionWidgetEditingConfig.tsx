@@ -10,9 +10,17 @@ import { backgroundColorPickerItems } from 'src/constants'
 import Thumbnail from './thumbnail.svg'
 import {
   defaultWidgetEditingConfigAttributes,
+  defaultWidgetFallbacks,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
 } from 'src/Widgets/defaultWidgetEditingConfig'
+
+export const sectionWidgetSpacingFallbacks: Partial<
+  typeof defaultWidgetFallbacks
+> = {
+  paddingTop: '3rem',
+  paddingBottom: '3rem',
+}
 
 provideEditingConfig(SectionWidget, {
   title: 'Section',
@@ -46,8 +54,6 @@ provideEditingConfig(SectionWidget, {
   initialContent: {
     ...defaultWidgetInitialContent({
       marginBottom: '0',
-      paddingTop: '2rem',
-      paddingBottom: '2rem',
     }),
     backgroundColor: 'transparent',
   },
