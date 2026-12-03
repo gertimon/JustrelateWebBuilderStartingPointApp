@@ -1,6 +1,13 @@
-import { canEdit, connect, isComparisonActive, uiContext, Widget } from 'scrivito'
+import {
+  canEdit,
+  connect,
+  isComparisonActive,
+  uiContext,
+  Widget,
+} from 'scrivito'
 import './SpacingEditor.scss'
 import { ensureString } from 'src/utils/ensureString'
+import { widgetSpacingFallbacksFor } from 'src/Widgets/widgetSpacingFallbacks'
 
 type SpacingAttribute =
   | 'marginTop'
@@ -9,17 +16,6 @@ type SpacingAttribute =
   | 'paddingBottom'
   | 'paddingLeft'
   | 'paddingRight'
-
-// Keep in sync with `defaultWidgetFallbacks` in defaultWidgetEditingConfig.tsx
-// (not imported from there to avoid a circular import, since that file renders this component).
-const placeholderFor: Record<SpacingAttribute, string> = {
-  marginTop: '0',
-  marginBottom: '1rem',
-  paddingTop: '0',
-  paddingBottom: '0',
-  paddingLeft: '0',
-  paddingRight: '0',
-}
 
 export const SpacingEditor = connect(function SpacingEditor({
   widget,
@@ -30,6 +26,13 @@ export const SpacingEditor = connect(function SpacingEditor({
   if (!theme) return null
 
   const readOnly = !canEdit(widget.obj()) || isComparisonActive()
+
+  // Resolved live from the widget's own class on every render, rather than threaded
+  // in as a prop from the properties-panel config: Scrivito appears to cache the
+  // rendered editor per properties-group key, which is shared across all widget
+  // classes, so a prop baked into that config at module-load time can go stale when
+  // switching between widgets of different classes.
+  const placeholders = widgetSpacingFallbacksFor(widget.objClass())
 
   // Read every attribute unconditionally here (not inside a child component), so
   // "connect" tracks all of them and rerenders this component as soon as any of them changes.
@@ -51,14 +54,14 @@ export const SpacingEditor = connect(function SpacingEditor({
       <SpacingInput
         position="top"
         value={marginTop}
-        placeholder={placeholderFor.marginTop}
+        placeholder={placeholders.marginTop}
         readOnly={readOnly}
         onChange={(value) => update('marginTop', value)}
       />
       <SpacingInput
         position="bottom"
         value={marginBottom}
-        placeholder={placeholderFor.marginBottom}
+        placeholder={placeholders.marginBottom}
         readOnly={readOnly}
         onChange={(value) => update('marginBottom', value)}
       />
@@ -67,28 +70,28 @@ export const SpacingEditor = connect(function SpacingEditor({
         <SpacingInput
           position="top"
           value={paddingTop}
-          placeholder={placeholderFor.paddingTop}
+          placeholder={placeholders.paddingTop}
           readOnly={readOnly}
           onChange={(value) => update('paddingTop', value)}
         />
         <SpacingInput
           position="bottom"
           value={paddingBottom}
-          placeholder={placeholderFor.paddingBottom}
+          placeholder={placeholders.paddingBottom}
           readOnly={readOnly}
           onChange={(value) => update('paddingBottom', value)}
         />
         <SpacingInput
           position="left"
           value={paddingLeft}
-          placeholder={placeholderFor.paddingLeft}
+          placeholder={placeholders.paddingLeft}
           readOnly={readOnly}
           onChange={(value) => update('paddingLeft', value)}
         />
         <SpacingInput
           position="right"
           value={paddingRight}
-          placeholder={placeholderFor.paddingRight}
+          placeholder={placeholders.paddingRight}
           readOnly={readOnly}
           onChange={(value) => update('paddingRight', value)}
         />

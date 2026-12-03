@@ -10,10 +10,13 @@ import { backgroundColorPickerItems } from 'src/constants'
 import Thumbnail from './thumbnail.svg'
 import {
   defaultWidgetEditingConfigAttributes,
-  defaultWidgetFallbacks,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
 } from 'src/Widgets/defaultWidgetEditingConfig'
+import {
+  defaultWidgetFallbacks,
+  registerWidgetSpacingFallbacks,
+} from 'src/Widgets/widgetSpacingFallbacks'
 
 export const sectionWidgetSpacingFallbacks: Partial<
   typeof defaultWidgetFallbacks
@@ -21,6 +24,8 @@ export const sectionWidgetSpacingFallbacks: Partial<
   paddingTop: '3rem',
   paddingBottom: '3rem',
 }
+
+registerWidgetSpacingFallbacks('SectionWidget', sectionWidgetSpacingFallbacks)
 
 provideEditingConfig(SectionWidget, {
   title: 'Section',
