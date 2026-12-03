@@ -17,7 +17,7 @@ describe('Navigation', () => {
 
     render(<Navigation />)
 
-    expect(screen.getByText('Logo').tagName).toBe('A')
+    expect(screen.getByRole('link', { name: 'Logo' }).tagName).toBe('A')
   })
 
   it('renders a child list for the root page', () => {
