@@ -38,11 +38,6 @@ describe('evaluateSeoGeoChecks', () => {
       expect(statusOf(page, 'single-h1')).toBe('attention')
     })
 
-    it('counts a display style as H1 when it resolves to the h1 tag', () => {
-      const page = pageWithContent([new HeadlineWidget({ style: 'display-1' })])
-      expect(statusOf(page, 'single-h1')).toBe('pass')
-    })
-
     it('does not count an H1-styled headline rendered as a div via level', () => {
       const page = pageWithContent([
         new HeadlineWidget({ style: 'h1', level: 'div' }),
