@@ -1,4 +1,4 @@
-import { connect, currentPage, urlFor } from 'scrivito'
+import { connect, Obj, urlFor } from 'scrivito'
 
 const LANGUAGE_NAMES: Record<string, string> = {
   de: 'Deutsch',
@@ -8,12 +8,12 @@ const LANGUAGE_NAMES: Record<string, string> = {
 }
 
 export const LanguageSwitch = connect(function LanguageSwitch() {
-  const page = currentPage()
-  if (!page) return null
+  const root = Obj.root()
+  if (!root) return null
 
-  const currentLanguage = page.language()
+  const currentLanguage = root.language()
 
-  const versions = page.versionsOnAllSites().flatMap((version) => {
+  const versions = root.versionsOnAllSites().flatMap((version) => {
     const language = version.language()
     return language ? [{ version, language }] : []
   })
