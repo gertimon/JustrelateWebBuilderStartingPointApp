@@ -42,6 +42,16 @@ Scrivito's properties panel appears to cache the rendered editor for a given `pr
 
 Don't turn a shared `propertiesGroups`/`properties` array into a function that bakes widget-specific data into its `component` closure per call site: whichever widget class's config gets cached first "wins" that key, and switching to a different widget class can keep showing the first one's stale data instead of calling `component` again. If an editor needs widget-specific data, read it live inside the component itself, keyed off the actual `widget` passed in (e.g. `widget.objClass()`), the way `SpacingEditor` (`src/Components/ScrivitoExtensions/SpacingEditor/SpacingEditor.tsx`) resolves its placeholders via `widgetSpacingFallbacksFor(widget.objClass())` — that can't go stale since it's recomputed from the actually-selected widget on every render.
 
+## Localization
+
+UI copy (as opposed to editor-authored page content) goes through `useTranslate()` (`src/Localization/useTranslate.ts`), not ad-hoc `switch (currentLanguage())` blocks.
+
+- `const t = useTranslate()` returns a `t(key, extra?)` function. Keys are dot-grouped (`"Group.key"`) and resolved against the nested JSON catalogs in `src/Localization/{de,en,fr,pl}.json` — add app-wide strings there.
+- A component that needs its own strings without editing the shared catalogs can colocate a `<Component>.translations.json` (shaped `{ de: { Group: { key: '...' } }, en: {...} }`) and pass it as `t`'s second argument — see `SearchResultsComponent.tsx` + `SearchResultsComponent.translations.json`.
+- Fallback order for a given key: the `extra` tree for the current language, then the global catalog for the current language, then `extra.en`, then the global `en` catalog, then the raw key itself (logged via `console.warn`, so a missing translation is noticeable but doesn't crash).
+- `useTranslate()` reads Scrivito's `currentLanguage()`, so — same as other Scrivito data access (see "Wrap in `connect()`" above) — call it only from a component that's already wrapped in `connect()`.
+- `src/Components/App/Loading.tsx` still uses the old `switch (currentLanguage())` pattern; migrate it to `useTranslate()` opportunistically when next touching that file, rather than as a standalone change.
+
 ## Imports
 
 Prefer the `src/...` alias over relative `../../` paths, e.g. `import { ensureString } from 'src/utils/ensureString'`. It's configured in `vite.config.ts` (`resolve.alias`), `vitest.config.ts` (same), `tsconfig.json` (`paths`), and `eslint.config.mjs` (via `eslint-import-resolver-typescript`).

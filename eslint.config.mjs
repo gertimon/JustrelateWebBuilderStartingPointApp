@@ -99,6 +99,18 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/Widgets/OpenStreetMapWidget/leafletGlobalSetup.ts'],
+
+    rules: {
+      // leaflet's UMD build has no real ES "default" export; `@types/leaflet`
+      // only declares named exports, so import-x/default flags the default
+      // import as missing even though it works at runtime via
+      // esModuleInterop (see the file's own top-of-file comment for why a
+      // default import specifically, not `import * as L`, is required here).
+      'import-x/default': 0,
+    },
+  },
+  {
     files: ['src/**/*.test.js', 'src/test/*.js'],
 
     languageOptions: {
