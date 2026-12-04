@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
-import { connect, currentLanguage, load, navigateTo } from 'scrivito'
+import { connect, load, navigateTo } from 'scrivito'
 import { CloseIcon, SearchIcon } from 'src/Components/Elements/Icons'
+import { useTranslate } from 'src/Localization/useTranslate'
 import { ALL_CATEGORY } from 'src/Objs/SearchResults/searchCategories'
 import {
   findSearchResultsPage,
@@ -15,6 +16,7 @@ const MIN_QUERY_LENGTH = 2
 const ALL_OBJ_CLASSES = ALL_CATEGORY.objClasses
 
 export const NavigationSearch = connect(function NavigationSearch() {
+  const t = useTranslate()
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState<string[]>([])
@@ -57,6 +59,12 @@ export const NavigationSearch = connect(function NavigationSearch() {
     setSuggestions([])
   }
 
+  const toggleLabel = t(
+    isOpen ? 'NavigationSearch.closeSearch' : 'NavigationSearch.openSearch',
+  )
+  const placeholder = t('NavigationSearch.placeholder')
+  const submitLabel = t('NavigationSearch.submitLabel')
+
   return (
     <div className="navigation-search">
       <button
@@ -64,8 +72,8 @@ export const NavigationSearch = connect(function NavigationSearch() {
         className="navigation-search__toggle"
         onClick={() => (isOpen ? close() : setIsOpen(true))}
         aria-expanded={isOpen}
-        aria-label={localizeToggleLabel(isOpen)}
-        title={localizeToggleLabel(isOpen)}
+        aria-label={toggleLabel}
+        title={toggleLabel}
       >
         {isOpen ? <CloseIcon /> : <SearchIcon />}
       </button>
@@ -83,16 +91,16 @@ export const NavigationSearch = connect(function NavigationSearch() {
               name="q"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={localizePlaceholder()}
-              aria-label={localizePlaceholder()}
+              placeholder={placeholder}
+              aria-label={placeholder}
               className="navigation-search__input"
               autoComplete="off"
             />
             <button
               type="submit"
               className="navigation-search__submit"
-              aria-label={localizeSubmitLabel()}
-              title={localizeSubmitLabel()}
+              aria-label={submitLabel}
+              title={submitLabel}
             >
               <SearchIcon />
             </button>
@@ -118,42 +126,3 @@ export const NavigationSearch = connect(function NavigationSearch() {
     </div>
   )
 })
-
-function localizeToggleLabel(isOpen: boolean): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return isOpen ? 'Suche schließen' : 'Suche öffnen'
-    case 'fr':
-      return isOpen ? 'Fermer la recherche' : 'Ouvrir la recherche'
-    case 'pl':
-      return isOpen ? 'Zamknij wyszukiwanie' : 'Otwórz wyszukiwanie'
-    default:
-      return isOpen ? 'Close search' : 'Open search'
-  }
-}
-
-function localizePlaceholder(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchen …'
-    case 'fr':
-      return 'Rechercher …'
-    case 'pl':
-      return 'Szukaj …'
-    default:
-      return 'Search …'
-  }
-}
-
-function localizeSubmitLabel(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchen'
-    case 'fr':
-      return 'Rechercher'
-    case 'pl':
-      return 'Szukaj'
-    default:
-      return 'Search'
-  }
-}

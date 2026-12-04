@@ -1,0 +1,38 @@
+{
+  "de": {
+    "SearchResult": {
+      "resultsFor": "Suchergebnisse für",
+      "noResults": "Keine Ergebnisse gefunden.",
+      "placeholder": "Suchen …",
+      "submitLabel": "Suchen",
+      "categoriesLabel": "Suchkategorien"
+    }
+  },
+  "en": {
+    "SearchResult": {
+      "resultsFor": "Search results for",
+      "noResults": "No results found.",
+      "placeholder": "Search …",
+      "submitLabel": "Search",
+      "categoriesLabel": "Search categories"
+    }
+  },
+  "fr": {
+    "SearchResult": {
+      "resultsFor": "Résultats de recherche pour",
+      "noResults": "Aucun résultat trouvé.",
+      "placeholder": "Rechercher …",
+      "submitLabel": "Rechercher",
+      "categoriesLabel": "Catégories de recherche"
+    }
+  },
+  "pl": {
+    "SearchResult": {
+      "resultsFor": "Wyniki wyszukiwania dla",
+      "noResults": "Nie znaleziono wyników.",
+      "placeholder": "Szukaj …",
+      "submitLabel": "Szukaj",
+      "categoriesLabel": "Kategorie wyszukiwania"
+    }
+  }
+}

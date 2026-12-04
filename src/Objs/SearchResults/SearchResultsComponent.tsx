@@ -2,13 +2,13 @@ import { MouseEvent, useEffect, useState } from 'react'
 import {
   connect,
   ContentTag,
-  currentLanguage,
   currentPageParams,
   load,
   navigateTo,
   Obj,
   provideComponent,
 } from 'scrivito'
+import { useTranslate } from 'src/Localization/useTranslate'
 import { ensureString } from 'src/utils/ensureString'
 import { SearchResultsImageGrid } from './SearchResultsImageGrid'
 import { SearchResultsListItem } from './SearchResultsListItem'
@@ -20,10 +20,12 @@ import {
 } from './searchCategories'
 import { searchResultsFor } from './searchQuery'
 import { SearchResults } from './SearchResultsObjClass'
+import translations from './SearchResultsComponent.translations.json'
 
 const DEFAULT_CATEGORY = ALL_CATEGORY
 
 export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
+  const t = useTranslate()
   const params = currentPageParams()
   const query = ensureString(params.q).trim()
   const category =
@@ -59,7 +61,7 @@ export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
           />
           {!!query && (
             <p className="search-results__query">
-              {localizeResultsFor()} „{query}“
+              {t('SearchResult.resultsFor', translations)} „{query}“
             </p>
           )}
           {results && (
@@ -81,9 +83,12 @@ const SearchResultsSearchField = connect(function SearchResultsSearchField({
   query: string
   category: SearchCategory
 }) {
+  const t = useTranslate()
   const [value, setValue] = useState(query)
 
   useEffect(() => setValue(query), [query])
+
+  const placeholder = t('SearchResult.placeholder', translations)
 
   return (
     <form
@@ -99,13 +104,13 @@ const SearchResultsSearchField = connect(function SearchResultsSearchField({
         name="q"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder={localizePlaceholder()}
-        aria-label={localizePlaceholder()}
+        placeholder={placeholder}
+        aria-label={placeholder}
         className="search-results__input"
         autoComplete="off"
       />
       <button type="submit" className="search-results__submit">
-        {localizeSubmitLabel()}
+        {t('SearchResult.submitLabel', translations)}
       </button>
     </form>
   )
@@ -120,10 +125,12 @@ const SearchResultsCategoryTabs = connect(function SearchResultsCategoryTabs({
   query: string
   activeCategory: SearchCategory
 }) {
+  const t = useTranslate()
+
   return (
     <nav
       className="search-results__categories"
-      aria-label={localizeCategoriesLabel()}
+      aria-label={t('SearchResult.categoriesLabel', translations)}
     >
       {SEARCH_CATEGORIES.map((searchCategory) => (
         <a
@@ -167,8 +174,14 @@ function SearchResultsList({
   results: Obj[]
   category: SearchCategory
 }) {
+  const t = useTranslate()
+
   if (results.length === 0) {
-    return <p className="search-results__empty">{localizeNoResults()}</p>
+    return (
+      <p className="search-results__empty">
+        {t('SearchResult.noResults', translations)}
+      </p>
+    )
   }
 
   if (category.title === IMAGES_AND_VIDEOS.title) {
@@ -201,69 +214,4 @@ function toSearchParamsString(query: string, categoryTitle: string): string {
     params.set('category', categoryTitle)
   }
   return params.toString()
-}
-
-function localizeResultsFor(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchergebnisse für'
-    case 'fr':
-      return 'Résultats de recherche pour'
-    case 'pl':
-      return 'Wyniki wyszukiwania dla'
-    default:
-      return 'Search results for'
-  }
-}
-
-function localizeNoResults(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Keine Ergebnisse gefunden.'
-    case 'fr':
-      return 'Aucun résultat trouvé.'
-    case 'pl':
-      return 'Nie znaleziono wyników.'
-    default:
-      return 'No results found.'
-  }
-}
-
-function localizePlaceholder(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchen …'
-    case 'fr':
-      return 'Rechercher …'
-    case 'pl':
-      return 'Szukaj …'
-    default:
-      return 'Search …'
-  }
-}
-
-function localizeSubmitLabel(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchen'
-    case 'fr':
-      return 'Rechercher'
-    case 'pl':
-      return 'Szukaj'
-    default:
-      return 'Search'
-  }
-}
-
-function localizeCategoriesLabel(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Suchkategorien'
-    case 'fr':
-      return 'Catégories de recherche'
-    case 'pl':
-      return 'Kategorie wyszukiwania'
-    default:
-      return 'Search categories'
-  }
 }

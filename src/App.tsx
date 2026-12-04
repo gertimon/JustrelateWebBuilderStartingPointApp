@@ -1,4 +1,4 @@
-import { connect, currentLanguage, CurrentPage } from 'scrivito'
+import { connect, CurrentPage } from 'scrivito'
 
 import { CurrentPageMetadata } from 'src/Components/App/CurrentPageMetadata'
 import { ErrorBoundary } from 'src/Components/App/ErrorBoundary'
@@ -7,6 +7,7 @@ import { Footer } from 'src/Components/Layout/Footer'
 import { Navigation } from 'src/Components/Layout/Navigation'
 import { NotFoundErrorPage } from 'src/Components/App/NotFoundErrorPage'
 import { StagingBanner } from 'src/Components/App/StagingBanner'
+import { useTranslate } from 'src/Localization/useTranslate'
 
 import { PageWrapper } from 'src/Components/Layout/PageWrapper'
 
@@ -36,22 +37,11 @@ export function App({
 }
 
 const SkipToContent = connect(function SkipToContent() {
+  const t = useTranslate()
+
   return (
     <a href="#main" className="sr-only-focusable">
-      {localizeSkipToContent()}
+      {t('App.skipToContent')}
     </a>
   )
 })
-
-function localizeSkipToContent(): string {
-  switch (currentLanguage()) {
-    case 'de':
-      return 'Zum Inhalt springen'
-    case 'fr':
-      return 'Aller au contenu'
-    case 'pl':
-      return 'Przejdź do treści'
-    default:
-      return 'Skip to content'
-  }
-}

@@ -1,13 +1,8 @@
 import { connect, Obj, urlFor } from 'scrivito'
-
-const LANGUAGE_NAMES: Record<string, string> = {
-  de: 'Deutsch',
-  en: 'English',
-  fr: 'Français',
-  pl: 'Polski',
-}
+import { useTranslate } from 'src/Localization/useTranslate'
 
 export const LanguageSwitch = connect(function LanguageSwitch() {
+  const t = useTranslate()
   const root = Obj.root()
   if (!root) return null
 
@@ -21,16 +16,16 @@ export const LanguageSwitch = connect(function LanguageSwitch() {
   if (versions.length < 2) return null
 
   return (
-    <ul className="language-switch" aria-label="Language switcher">
+    <ul className="language-switch" aria-label={t('LanguageSwitch.label')}>
       {versions.map(({ version, language }) => (
         <li key={version.id()} className="language-switch__item">
           {language === currentLanguage ? (
             <span className="language-switch__current" aria-current="true">
-              {languageLabel(language)}
+              {t(`LanguageName.${language}`)}
             </span>
           ) : (
             <a href={urlFor(version)} className="language-switch__link">
-              {languageLabel(language)}
+              {t(`LanguageName.${language}`)}
             </a>
           )}
         </li>
@@ -38,7 +33,3 @@ export const LanguageSwitch = connect(function LanguageSwitch() {
     </ul>
   )
 })
-
-function languageLabel(language: string): string {
-  return LANGUAGE_NAMES[language] ?? language.toUpperCase()
-}

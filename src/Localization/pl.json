@@ -1,0 +1,17 @@
+{
+  "App": { "skipToContent": "Przejdź do treści" },
+  "NotFoundErrorPage": { "pageNotFound": "Nie znaleziono strony" },
+  "NavigationSearch": {
+    "openSearch": "Otwórz wyszukiwanie",
+    "closeSearch": "Zamknij wyszukiwanie",
+    "placeholder": "Szukaj …",
+    "submitLabel": "Szukaj"
+  },
+  "LanguageSwitch": { "label": "Przełącznik języka" },
+  "LanguageName": {
+    "en": "Angielski",
+    "de": "Niemiecki",
+    "fr": "Francuski",
+    "pl": "Polski"
+  }
+}
