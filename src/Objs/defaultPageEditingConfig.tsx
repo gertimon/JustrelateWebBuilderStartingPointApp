@@ -56,6 +56,11 @@ export const defaultPagePropertiesGroups = [
     key: 'social-cards-group',
   },
   {
+    title: 'Ai control',
+    key: 'ai-control-group',
+    properties: ['translatedByAi', 'createdByAi', 'modifiedByAi'],
+  },
+  {
     title: 'SEO & GEO checklist',
     properties: [
       {

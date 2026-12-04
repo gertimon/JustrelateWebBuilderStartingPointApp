@@ -3,11 +3,13 @@ import * as Scrivito from 'scrivito'
 import { Homepage } from 'src/Objs/Homepage/HomepageObjClass'
 import { Navigation } from './Navigation'
 
-// Obj.root() relies on Scrivito's Search API, which is unsupported
-// in-memory — stub it directly.
+// Obj.root() and Scrivito.currentPage() rely on Scrivito's Search API,
+// which is unsupported in-memory — stub them directly.
 const makeRoot = () => {
   const root = Homepage.create({ title: 'Home' })
   vi.spyOn(Scrivito.Obj, 'root').mockReturnValue(root)
+  vi.spyOn(Scrivito, 'currentPage').mockReturnValue(root)
+  vi.spyOn(root, 'versionsOnAllSites').mockReturnValue([root])
   return root
 }
 

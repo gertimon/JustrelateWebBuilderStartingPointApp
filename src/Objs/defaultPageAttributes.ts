@@ -11,4 +11,7 @@ export const defaultPageAttributes = {
   ogTitle: 'string',
   // The order of the child pages
   childOrder: 'referencelist',
+  translatedByAi: 'boolean',
+  createdByAi: 'boolean',
+  modifiedByAi: 'boolean',
 } as const

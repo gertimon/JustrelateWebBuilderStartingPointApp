@@ -7,6 +7,7 @@ import {
   CloseIcon,
   CopyIcon,
   ExternalLinkIcon,
+  SearchIcon,
 } from './Icons'
 
 const icons = {
@@ -17,6 +18,7 @@ const icons = {
   CloseIcon,
   CopyIcon,
   ExternalLinkIcon,
+  SearchIcon,
 }
 
 describe('Icons', () => {

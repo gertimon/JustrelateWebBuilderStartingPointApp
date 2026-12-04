@@ -1,4 +1,6 @@
 import { ChildListTag, connect, LinkTag, Obj } from 'scrivito'
+import { LanguageSwitch } from './LanguageSwitch'
+import { NavigationSearch } from './NavigationSearch'
 
 export const Navigation = connect(function Navigation() {
   const root = Obj.root()
@@ -14,6 +16,8 @@ export const Navigation = connect(function Navigation() {
           />
         </LinkTag>
         <ChildListTag parent={root ?? undefined} className="navigation__list" />
+        <LanguageSwitch />
+        <NavigationSearch />
       </div>
     </nav>
   )
