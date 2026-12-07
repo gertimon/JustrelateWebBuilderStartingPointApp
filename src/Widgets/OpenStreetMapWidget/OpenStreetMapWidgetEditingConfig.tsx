@@ -1,10 +1,16 @@
-import { provideEditingConfig } from 'scrivito'
+import { provideEditingConfig, Widget } from 'scrivito'
 import { OpenStreetMapWidget } from './OpenStreetMapWidgetClass'
 import {
   defaultWidgetEditingConfigAttributes,
   defaultWidgetInitialContent,
   defaultWidgetPropertiesGroups,
 } from 'src/Widgets/defaultWidgetEditingConfig'
+import { JsonEditor } from 'src/Components/ScrivitoExtensions/JsonEditor/JsonEditor'
+import { highlightColors, highlightColorTitles } from 'src/constants'
+
+const legendBaseConfig = Object.fromEntries(
+  highlightColors.map((color) => [color, '']),
+)
 
 provideEditingConfig(OpenStreetMapWidget, {
   title: 'OpenStreetMap',
@@ -18,12 +24,6 @@ provideEditingConfig(OpenStreetMapWidget, {
         'Markers within this pixel distance of each other are grouped into' +
         ' a cluster. Set to 0 to disable clustering. Default: 80.',
     },
-    legendPrimary: { title: 'Legend: Primary color' },
-    legendSecondary: { title: 'Legend: Secondary color' },
-    legendSuccess: { title: 'Legend: Success color' },
-    legendInfo: { title: 'Legend: Info color' },
-    legendWarning: { title: 'Legend: Warning color' },
-    legendDanger: { title: 'Legend: Danger color' },
   },
   propertiesGroups: [
     {
@@ -40,12 +40,23 @@ provideEditingConfig(OpenStreetMapWidget, {
       title: 'Legend',
       key: 'openstreetmap-legend',
       properties: [
-        'legendPrimary',
-        'legendSecondary',
-        'legendSuccess',
-        'legendInfo',
-        'legendWarning',
-        'legendDanger',
+        [
+          'legend',
+          {
+            component: ({ widget }: { widget: Widget }) => (
+              <JsonEditor
+                widget={widget}
+                attribute="legend"
+                baseConfig={legendBaseConfig}
+                options={{
+                  keyLabels: highlightColorTitles,
+                  allowAddingFields: false,
+                  allowRemovingFields: false,
+                }}
+              />
+            ),
+          },
+        ],
       ],
     },
     ...defaultWidgetPropertiesGroups,

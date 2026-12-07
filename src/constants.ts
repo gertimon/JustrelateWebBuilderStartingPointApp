@@ -26,7 +26,7 @@ export const backgroundColorPickerItems: ClassPickerItem[] =
     title: backgroundColorTitles[key],
   }))
 
-const highlightColorTitles = {
+export const highlightColorTitles = {
   primary: 'Primary color',
   secondary: 'Secondary color',
   success: 'Success',

@@ -20,8 +20,7 @@ describe('MapLegend', () => {
 
   it('lists only the colors that have legend text, with an English toggle label', () => {
     const widget = makeWidget({
-      legendPrimary: 'Headquarters',
-      legendDanger: 'Closed',
+      legend: JSON.stringify({ primary: 'Headquarters', danger: 'Closed' }),
     })
 
     render(<MapLegend widget={widget} />)
@@ -36,7 +35,7 @@ describe('MapLegend', () => {
 
   it('uses the German toggle label for German content', () => {
     vi.spyOn(Page.prototype, 'language').mockReturnValue('de')
-    const widget = makeWidget({ legendSuccess: 'Geöffnet' })
+    const widget = makeWidget({ legend: JSON.stringify({ success: 'Geöffnet' }) })
 
     render(<MapLegend widget={widget} />)
 
@@ -44,7 +43,7 @@ describe('MapLegend', () => {
   })
 
   it('toggles the list open and closed', () => {
-    const widget = makeWidget({ legendPrimary: 'Headquarters' })
+    const widget = makeWidget({ legend: JSON.stringify({ primary: 'Headquarters' }) })
 
     render(<MapLegend widget={widget} />)
 

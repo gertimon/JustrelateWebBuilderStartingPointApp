@@ -6,22 +6,9 @@ export const OpenStreetMapWidget = provideWidgetClass('OpenStreetMapWidget', {
     ...defaultWidgetAttributes,
     markers: ['widgetlist', { only: 'MarkerWidget' }],
     clusterRadius: 'integer',
-    legendPrimary: 'string',
-    legendSecondary: 'string',
-    legendSuccess: 'string',
-    legendInfo: 'string',
-    legendWarning: 'string',
-    legendDanger: 'string',
+    legend: 'string',
   },
-  extractTextAttributes: [
-    'markers',
-    'legendPrimary',
-    'legendSecondary',
-    'legendSuccess',
-    'legendInfo',
-    'legendWarning',
-    'legendDanger',
-  ],
+  extractTextAttributes: ['markers', 'legend'],
 })
 
 export type OpenStreetMapWidgetInstance = InstanceType<

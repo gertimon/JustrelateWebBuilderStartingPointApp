@@ -2,17 +2,22 @@ import { CSSProperties, useState } from 'react'
 import { connect, Widget } from 'scrivito'
 import { MapMarkerIcon } from './MapMarkerIcon'
 import { ChevronDownIcon, ChevronUpIcon } from 'src/Components/Elements/Icons'
+import { highlightColors } from 'src/constants'
 
 const ICON_SIZE = 24
 
-const LEGEND_ATTRIBUTES = [
-  { attribute: 'legendPrimary', color: 'primary' },
-  { attribute: 'legendSecondary', color: 'secondary' },
-  { attribute: 'legendSuccess', color: 'success' },
-  { attribute: 'legendInfo', color: 'info' },
-  { attribute: 'legendWarning', color: 'warning' },
-  { attribute: 'legendDanger', color: 'danger' },
-] as const
+function parseLegend(raw: unknown): Record<string, string> {
+  if (typeof raw !== 'string' || raw === '') return {}
+
+  try {
+    const parsed = JSON.parse(raw)
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
+      ? parsed
+      : {}
+  } catch {
+    return {}
+  }
+}
 
 export const MapLegend = connect(function MapLegend({
   widget,
@@ -21,10 +26,10 @@ export const MapLegend = connect(function MapLegend({
 }) {
   const [isOpen, setIsOpen] = useState(false)
 
-  const entries = LEGEND_ATTRIBUTES.map(({ attribute, color }) => ({
-    color,
-    label: widget.get(attribute) as string | undefined,
-  })).filter((entry) => entry.label)
+  const legend = parseLegend(widget.get('legend'))
+  const entries = highlightColors
+    .map((color) => ({ color, label: legend[color] as string | undefined }))
+    .filter((entry) => entry.label)
 
   if (entries.length === 0) return null
 
