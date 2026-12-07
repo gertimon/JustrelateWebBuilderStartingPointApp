@@ -41,7 +41,7 @@ describe('SearchResultsComponent', () => {
   it('searches the "All" category by default and lists matching results', async () => {
     mockPageParams({ q: 'widgets' })
     const result = Page.create({ title: 'Widgets overview', body: [] })
-    vi.mocked(searchResultsFor).mockReturnValue([result])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [result], count: 1 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -49,7 +49,7 @@ describe('SearchResultsComponent', () => {
     expect(
       await screen.findByRole('link', { name: 'Widgets overview' }),
     ).toBeInTheDocument()
-    expect(screen.getByText(/Search results for/)).toBeInTheDocument()
+    expect(screen.getByText(/1 search results for/)).toBeInTheDocument()
     expect(searchResultsFor).toHaveBeenCalledWith(
       'widgets',
       ALL_CATEGORY.objClasses,
@@ -58,7 +58,7 @@ describe('SearchResultsComponent', () => {
 
   it('searches the category given in the "category" parameter', async () => {
     mockPageParams({ q: 'widgets', category: 'Downloads' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -73,7 +73,7 @@ describe('SearchResultsComponent', () => {
 
   it('falls back to the "All" category for an unknown "category" parameter', async () => {
     mockPageParams({ q: 'widgets', category: 'Nope' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -87,7 +87,7 @@ describe('SearchResultsComponent', () => {
 
   it('shows a no-results message when nothing matches the query', async () => {
     mockPageParams({ q: 'nothing' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -95,9 +95,19 @@ describe('SearchResultsComponent', () => {
     expect(await screen.findByText('No results found.')).toBeInTheDocument()
   })
 
+  it('shows the total result count in the query message', async () => {
+    mockPageParams({ q: 'widgets' })
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 42 })
+
+    const page = SearchResults.create({ body: [] })
+    render(<SearchResultsComponent page={page} />)
+
+    expect(await screen.findByText(/42 search results for/)).toBeInTheDocument()
+  })
+
   it('links a category tab to the current query with that category selected', async () => {
     mockPageParams({ q: 'widgets' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -116,7 +126,7 @@ describe('SearchResultsComponent', () => {
 
   it('navigates to the current page with the clicked category on tab click', async () => {
     mockPageParams({ q: 'widgets', category: 'Downloads' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
     const navigateTo = vi
       .spyOn(Scrivito, 'navigateTo')
       .mockReturnValue(undefined)
@@ -135,7 +145,7 @@ describe('SearchResultsComponent', () => {
 
   it('does not intercept a modified category tab click', async () => {
     mockPageParams({ q: 'widgets' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
     const navigateTo = vi
       .spyOn(Scrivito, 'navigateTo')
       .mockReturnValue(undefined)
@@ -166,7 +176,7 @@ describe('SearchResultsComponent', () => {
       'https://example.com/logo.png',
     )
     const result = Image.create({})
-    vi.mocked(searchResultsFor).mockReturnValue([result])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [result], count: 1 })
 
     const page = SearchResults.create({ body: [] })
     render(<SearchResultsComponent page={page} />)
@@ -190,7 +200,7 @@ describe('SearchResultsComponent', () => {
       'https://example.com/logo.png',
     )
     const result = Image.create({})
-    vi.mocked(searchResultsFor).mockReturnValue([result])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [result], count: 1 })
 
     const page = SearchResults.create({ body: [] })
     const { container } = render(<SearchResultsComponent page={page} />)
@@ -206,7 +216,7 @@ describe('SearchResultsComponent', () => {
 
   it('navigates with the new query on search field submit, keeping the category', async () => {
     mockPageParams({ q: 'widgets', category: 'Downloads' })
-    vi.mocked(searchResultsFor).mockReturnValue([])
+    vi.mocked(searchResultsFor).mockReturnValue({ results: [], count: 0 })
     const navigateTo = vi
       .spyOn(Scrivito, 'navigateTo')
       .mockReturnValue(undefined)

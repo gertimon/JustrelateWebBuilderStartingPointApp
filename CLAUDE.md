@@ -46,9 +46,10 @@ Don't turn a shared `propertiesGroups`/`properties` array into a function that b
 
 UI copy (as opposed to editor-authored page content) goes through `useTranslate()` (`src/Localization/useTranslate.ts`), not ad-hoc `switch (currentLanguage())` blocks.
 
-- `const t = useTranslate()` returns a `t(key, extra?)` function. Keys are dot-grouped (`"Group.key"`) and resolved against the nested JSON catalogs in `src/Localization/{de,en,fr,pl}.json` — add app-wide strings there.
+- `const t = useTranslate()` returns a `t(key, extra?, params?)` function. Keys are dot-grouped (`"Group.key"`) and resolved against the nested JSON catalogs in `src/Localization/{de,en,fr,pl}.json` — add app-wide strings there.
 - A component that needs its own strings without editing the shared catalogs can colocate a `<Component>.translations.json` (shaped `{ de: { Group: { key: '...' } }, en: {...} }`) and pass it as `t`'s second argument — see `SearchResultsComponent.tsx` + `SearchResultsComponent.translations.json`.
-- Fallback order for a given key: the `extra` tree for the current language, then the global catalog for the current language, then `extra.en`, then the global `en` catalog, then the raw key itself (logged via `console.warn`, so a missing translation is noticeable but doesn't crash).
+- A translated string can contain `{{placeholder}}`s (e.g. `"There are {{count}} results"`); pass the values as `t`'s third argument: `t('Key', undefined, { count: results.length })`. A placeholder without a matching value is left in place, with a `console.warn`.
+- Fallback order for a given key: the `extra` tree for the current language, then the global catalog for the current language, then `extra.en`, then the global `en` catalog, then the raw key itself (logged via `console.warn`, so a missing translation is noticeable but doesn't crash). Interpolation (if `params` is given) happens after that lookup, on whichever string was found.
 - `useTranslate()` reads Scrivito's `currentLanguage()`, so — same as other Scrivito data access (see "Wrap in `connect()`" above) — call it only from a component that's already wrapped in `connect()`.
 - `src/Components/App/Loading.tsx` still uses the old `switch (currentLanguage())` pattern; migrate it to `useTranslate()` opportunistically when next touching that file, rather than as a standalone change.
 

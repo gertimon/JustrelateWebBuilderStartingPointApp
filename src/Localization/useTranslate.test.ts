@@ -40,4 +40,18 @@ describe('useTranslate', () => {
       result.current('Foo.bar', { en: { Foo: { bar: 'overridden' } } }),
     ).toBe('overridden')
   })
+
+  it('interpolates params passed as the third argument', () => {
+    vi.spyOn(Scrivito, 'currentLanguage').mockReturnValue('en')
+
+    const { result } = renderHook(() => useTranslate())
+
+    expect(
+      result.current(
+        'Foo.bar',
+        { en: { Foo: { bar: 'There are {{count}} results' } } },
+        { count: 3 },
+      ),
+    ).toBe('There are 3 results')
+  })
 })

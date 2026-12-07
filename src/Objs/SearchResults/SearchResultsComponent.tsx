@@ -33,15 +33,20 @@ export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
       ({ title }) => title === ensureString(params.category),
     ) ?? DEFAULT_CATEGORY
 
-  const [results, setResults] = useState<Obj[] | null>(null)
+  const [searchResults, setSearchResults] = useState<{
+    results: Obj[]
+    count: number
+  } | null>(null)
 
   useEffect(() => {
     if (!query) {
-      setResults([])
+      setSearchResults({ results: [], count: 0 })
       return
     }
 
-    load(() => searchResultsFor(query, category.objClasses)).then(setResults)
+    load(() => searchResultsFor(query, category.objClasses)).then(
+      setSearchResults,
+    )
   }, [query, category])
 
   return (
@@ -61,11 +66,17 @@ export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
           />
           {!!query && (
             <p className="search-results__query">
-              {t('SearchResult.resultsFor', translations)} „{query}“
+              {t('SearchResult.resultsFor', translations, {
+                count: searchResults?.count ?? 0,
+              })}{' '}
+              „{query}“
             </p>
           )}
-          {results && (
-            <SearchResultsList results={results} category={category} />
+          {searchResults && (
+            <SearchResultsList
+              results={searchResults.results}
+              category={category}
+            />
           )}
         </div>
       </article>

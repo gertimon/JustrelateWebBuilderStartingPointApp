@@ -51,4 +51,54 @@ describe('translate', () => {
       'Missing translation for key "Nonexistent.key" (language: "en")',
     )
   })
+
+  it('interpolates {{placeholder}}s from params', () => {
+    expect(
+      translate('App.skipToContent', 'de', undefined, {
+        count: 12,
+      }),
+    ).toBe('Zum Inhalt springen')
+
+    expect(
+      translate('Results.count', 'en', {
+        en: { Results: { count: 'There are {{count}} results' } },
+      }),
+    ).toBe('There are {{count}} results')
+
+    expect(
+      translate(
+        'Results.count',
+        'en',
+        { en: { Results: { count: 'There are {{count}} results' } } },
+        { count: 12 },
+      ),
+    ).toBe('There are 12 results')
+  })
+
+  it('interpolates multiple distinct placeholders', () => {
+    expect(
+      translate(
+        'Greeting.hello',
+        'en',
+        { en: { Greeting: { hello: '{{greeting}}, {{name}}!' } } },
+        { greeting: 'Hello', name: 'Ada' },
+      ),
+    ).toBe('Hello, Ada!')
+  })
+
+  it('leaves an unmatched placeholder in place and warns', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    expect(
+      translate(
+        'Results.count',
+        'en',
+        { en: { Results: { count: 'There are {{count}} results' } } },
+        {},
+      ),
+    ).toBe('There are {{count}} results')
+    expect(warn).toHaveBeenCalledWith(
+      'Missing interpolation param "count" for "There are {{count}} results"',
+    )
+  })
 })

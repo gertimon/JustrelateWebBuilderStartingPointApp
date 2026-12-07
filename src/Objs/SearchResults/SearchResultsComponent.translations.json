@@ -1,7 +1,7 @@
 {
   "de": {
     "SearchResult": {
-      "resultsFor": "Suchergebnisse für",
+      "resultsFor": "{{count}} Suchergebnisse für",
       "noResults": "Keine Ergebnisse gefunden.",
       "placeholder": "Suchen …",
       "submitLabel": "Suchen",
@@ -10,7 +10,7 @@
   },
   "en": {
     "SearchResult": {
-      "resultsFor": "Search results for",
+      "resultsFor": "{{count}} search results for",
       "noResults": "No results found.",
       "placeholder": "Search …",
       "submitLabel": "Search",
@@ -19,7 +19,7 @@
   },
   "fr": {
     "SearchResult": {
-      "resultsFor": "Résultats de recherche pour",
+      "resultsFor": "{{count}} résultats de recherche pour",
       "noResults": "Aucun résultat trouvé.",
       "placeholder": "Rechercher …",
       "submitLabel": "Rechercher",
@@ -28,7 +28,7 @@
   },
   "pl": {
     "SearchResult": {
-      "resultsFor": "Wyniki wyszukiwania dla",
+      "resultsFor": "{{count}} wyniki wyszukiwania dla",
       "noResults": "Nie znaleziono wyników.",
       "placeholder": "Szukaj …",
       "submitLabel": "Szukaj",

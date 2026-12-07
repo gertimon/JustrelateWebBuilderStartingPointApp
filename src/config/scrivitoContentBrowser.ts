@@ -130,8 +130,9 @@ const FILTER_PRESENTATIONS = {
   Page: { title: 'Standard pages', icon: 'sheet' },
   Redirect: { title: 'Redirects', icon: 'link' },
   Video: { title: 'Videos', icon: 'video' },
+  SearchResults: { title: 'Search results', icon: 'search' },
 }
 
 const PAGES = ['Page', 'Homepage', 'Redirect']
 const BINARIES = ['Image', 'Video', 'Download']
-const SPECIAL_TYPES = ['Campaign', 'AbTestGroup']
+const SPECIAL_TYPES = ['Campaign', 'AbTestGroup', 'SearchResults']

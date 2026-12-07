@@ -5,7 +5,11 @@ import {
   Language,
   LANGUAGES,
 } from 'src/Localization/Language'
-import { translate, TranslationExtra } from 'src/Localization/translate'
+import {
+  translate,
+  TranslationExtra,
+  TranslationParams,
+} from 'src/Localization/translate'
 
 // Keep calling this only from a component that is already (or becomes)
 // wrapped in Scrivito's connect(), matching every existing call site this
@@ -18,8 +22,8 @@ import { translate, TranslationExtra } from 'src/Localization/translate'
 export function useTranslate() {
   const language = asLanguage(currentLanguage())
   return useMemo(
-    () => (key: string, extra?: TranslationExtra) =>
-      translate(key, language, extra),
+    () => (key: string, extra?: TranslationExtra, params?: TranslationParams) =>
+      translate(key, language, extra, params),
     [language],
   )
 }
