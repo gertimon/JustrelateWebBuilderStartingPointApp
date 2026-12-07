@@ -1,33 +1,23 @@
 import type { ClassPickerItem } from 'src/Components/ScrivitoExtensions/ClassPicker/ClassPicker'
 
-export const backgroundColors = [
-  'primary',
-  'secondary',
-  'white',
-  'light-grey',
-  'middle-grey',
-  'dark-grey',
-  'transparent',
-  'success',
-  'info',
-  'warning',
-  'danger',
-] as const
+// keys must match a color/background defined in colors.scss (utils/colors.scss)
+const backgroundColorTitles = {
+  transparent: 'Transparent',
+  primary: 'Primary color',
+  secondary: 'Secondary color',
+  white: 'White',
+  'light-grey': 'Light grey',
+  'middle-grey': 'Grey',
+  'dark-grey': 'Dark grey',
+  success: 'Success',
+  info: 'Info',
+  warning: 'Warning',
+  danger: 'Danger',
+} as const
 
-const backgroundColorTitles: Record<(typeof backgroundColors)[number], string> =
-  {
-    primary: 'Primary color',
-    secondary: 'Secondary color',
-    white: 'White',
-    'light-grey': 'Light grey',
-    'middle-grey': 'Grey',
-    'dark-grey': 'Dark grey',
-    transparent: 'Transparent',
-    success: 'Success',
-    info: 'Info',
-    warning: 'Warning',
-    danger: 'Danger',
-  }
+export const backgroundColors = Object.keys(
+  backgroundColorTitles,
+) as (keyof typeof backgroundColorTitles)[]
 
 export const backgroundColorPickerItems: ClassPickerItem[] =
   backgroundColors.map((key) => ({
@@ -36,23 +26,18 @@ export const backgroundColorPickerItems: ClassPickerItem[] =
     title: backgroundColorTitles[key],
   }))
 
-export const highlightColors = [
-  'primary',
-  'secondary',
-  'success',
-  'info',
-  'warning',
-  'danger',
-] as const
-
-const highlightColorTitles: Record<(typeof highlightColors)[number], string> = {
+const highlightColorTitles = {
   primary: 'Primary color',
   secondary: 'Secondary color',
   success: 'Success',
   info: 'Info',
   warning: 'Warning',
   danger: 'Danger',
-}
+} as const
+
+export const highlightColors = Object.keys(
+  highlightColorTitles,
+) as (keyof typeof highlightColorTitles)[]
 
 export const highlightColorPickerItems: ClassPickerItem[] = highlightColors.map(
   (key) => ({
