@@ -16,7 +16,7 @@ import { Coordinate } from './OpenStreetMapWidgetUtils'
 // Shown when the widget has no marker with valid coordinates yet (e.g. a
 // freshly added widget before an address has been geocoded). Adjust to
 // whatever location makes sense as a default for this site.
-const DEFAULT_MAP_CENTER: L.LatLngExpression = [-37.8721, 175.682] // Hobbiton, New Zealand
+const DEFAULT_MAP_CENTER: L.LatLngExpression = [-37.8579455, 175.680909] // Hobbiton, New Zealand
 
 type Props = {
   coordinates: Coordinate[]

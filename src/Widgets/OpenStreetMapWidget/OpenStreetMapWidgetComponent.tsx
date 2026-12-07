@@ -28,7 +28,7 @@ export const OpenStreetMapWidgetComponent = connect(
     const coordinates = useMarkerCoordinates(markers, markerKeys)
     const [isPortrait, resizeId] = useOrientation()
     const isEditMode = isInPlaceEditingActive()
-    const zoom = 13
+    const zoom = 15
     const clusterRadius = (widget.get('clusterRadius') as number) ?? 80
     const skipNextFitRef = useRef(false)
 

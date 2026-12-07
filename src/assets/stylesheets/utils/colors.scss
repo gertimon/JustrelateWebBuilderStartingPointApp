@@ -14,6 +14,8 @@ $colors: (
   'box-shadow': rgba(0, 0, 0, 0.1) 0px 2px 4px,
 );
 
+// these are the background colors that are actually used in the app, and are referenced by the CSS custom properties below.
+// to add them to a color picker, add them to the backgroundColorTitles object in src/constants.ts
 $background: (
   'white': #ffffff,
   'light-grey': #f2f3f7,
