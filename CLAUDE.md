@@ -46,6 +46,14 @@ Don't turn a shared `propertiesGroups`/`properties` array into a function that b
 
 A custom editor that renders a recursive or list-like structure (array items, nested objects, …) and pairs `<label htmlFor>` with an input `id` must build that `id` from the value's full path in the structure, not from its local key/label. The same key (`name`, `flag`, …) commonly repeats at different places in the tree, and an `id` derived only from the label collides across all of them — clicking one entry's label then focuses/toggles a different entry's input instead, since `id`s must be unique per the HTML spec but nothing enforces that at render time. See `fieldElementId` in `JsonEditor`'s node renderer (`src/Components/ScrivitoExtensions/JsonEditor/JsonNodeEditor.tsx`): it encodes each path segment with `encodeURIComponent` (so values with spaces/special characters stay valid) and joins them with `/` — a character `encodeURIComponent` never produces, so an escaped segment can never be mistaken for the separator — to get a stable, unique id per node. See [docs/json-editor.md](docs/json-editor.md) for the editor this pattern lives in.
 
+## Leaflet (OpenStreetMap widget)
+
+### A layer's min/max zoom is registered asynchronously — listen for `zoomlevelschange`, not just `zoom`
+
+A `TileLayer` (or any Leaflet layer with its own `minZoom`/`maxZoom`) registers those bounds with the map in its own mount effect, not during the map's own first render. A component that reads `map.getMinZoom()`/`map.getMaxZoom()` on its first render (e.g. to compute a percentage) can see `Infinity` for `getMaxZoom()` at that point, before any layer has mounted.
+
+That stale read then goes uncorrected if the component only re-renders on a `'zoom'` event: when there's no marker (so `FitBounds` never calls `setView`/`fitBounds`), the zoom level never actually changes, so `'zoom'` never fires either — nothing ever triggers a re-render to pick up the now-correct bounds. Leaflet fires a dedicated `'zoomlevelschange'` event specifically when a layer's min/max zoom registers or changes (independently of the zoom level itself); also listen for that one. See `ZoomLevelIndicator` (`src/Widgets/OpenStreetMapWidget/ZoomLevelIndicator.tsx`), which listens for both and reads `zoom`/`minZoom`/`maxZoom` live on every render (via a `useReducer` tick instead of mirroring `zoom` in state) rather than risk a React state-equality bailout on a `'zoomlevelschange'` firing with an unchanged zoom value.
+
 ## Localization
 
 UI copy (as opposed to editor-authored page content) goes through `useTranslate()` (`src/Localization/useTranslate.ts`), not ad-hoc `switch (currentLanguage())` blocks.

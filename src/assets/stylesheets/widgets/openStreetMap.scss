@@ -11,17 +11,38 @@
   }
 }
 
-.openstreetmap-widget-ctrl {
+.openstreetmap-widget-overlay {
   position: absolute;
   z-index: 1000;
   bottom: 0.5rem;
   left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  pointer-events: none;
+}
+
+.openstreetmap-widget-ctrl {
   padding: 0.25rem 0.5rem;
   border-radius: var(--border-radius);
   background-color: rgba(0, 0, 0, 0.6);
   color: var(--color-text-light);
   font-size: 0.75rem;
-  pointer-events: none;
+}
+
+.openstreetmap-widget-zoom {
+  width: 4rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.3);
+
+  &__fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    transition: width 0.15s ease-out;
+  }
 }
 
 .openstreetmap-widget-legend {

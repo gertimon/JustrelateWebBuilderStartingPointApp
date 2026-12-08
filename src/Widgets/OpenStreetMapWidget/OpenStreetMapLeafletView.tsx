@@ -10,6 +10,7 @@ import MarkerClusterGroup from 'react-leaflet-cluster'
 import { Widget } from 'scrivito'
 import { HoverMarker } from './HoverMarker'
 import { CtrlWheelZoom } from './CtrlWheelZoom'
+import { ZoomLevelIndicator } from './ZoomLevelIndicator'
 import { FitBounds } from './FitBounds'
 import { Coordinate } from './OpenStreetMapWidgetUtils'
 
@@ -94,7 +95,10 @@ export default function OpenStreetMapLeafletView({
         </MarkerClusterGroup>
       )}
 
-      <CtrlWheelZoom />
+      <div className="openstreetmap-widget-overlay">
+        <ZoomLevelIndicator />
+        <CtrlWheelZoom />
+      </div>
       <FitBounds
         coordinates={coordinates}
         zoom={zoom}

@@ -122,6 +122,28 @@ render(<Slider slides={slides} autoScrollInterval={3} />)
 act(() => vi.advanceTimersByTime(3000))
 ```
 
+## Testing react-leaflet components: use a real `MapContainer`, drive it via `ref`
+
+A component that calls `useMap()`/`useMapEvent()` (e.g. `CtrlWheelZoom`, `FitBounds`, `ZoomLevelIndicator` in `src/Widgets/OpenStreetMapWidget/`) needs a real Leaflet map instance to render at all — there's no lightweight mock for `useMap()`'s context. Render it inside an actual `<MapContainer>` instead, and get the live `L.Map` instance via its `ref` prop so the test can drive it directly:
+
+```tsx
+let map: L.Map | null = null
+render(
+  <MapContainer
+    center={[0, 0]}
+    zoom={5}
+    style={{ height: 100, width: 100 }}
+    ref={(instance) => {
+      map = instance
+    }}
+  >
+    <ZoomLevelIndicator />
+  </MapContainer>,
+)
+```
+
+Calling a method like `map.setZoom(10)` or `map.setMaxZoom(10)` fires Leaflet events synchronously, which update React state outside of a simulated user event — wrap the call in `act()` from `@testing-library/react`, the same as for fake timers above, or the assertion right after it can run before the resulting DOM update is flushed.
+
 ## Type-checking for tests is already configured
 
 `tsconfig.json` includes `"types": ["vitest/globals", "@testing-library/jest-dom/vitest"]`, so Vitest globals and jest-dom matchers (`toHaveAttribute`, `toBeInTheDocument`, …) type-check without any per-file setup.
