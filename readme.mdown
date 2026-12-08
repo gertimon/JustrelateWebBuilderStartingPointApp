@@ -6,6 +6,17 @@ This app is a starting point for new projects built on JustRelate WebBuilder. It
 
 [Scrivito](https://www.scrivito.com/?utm_source=github&utm_medium=natural&utm_campaign=github_portal_app) is the serverless, React-based CMS that powers WebBuilder. It combines WYSIWYG editing for content editors with full flexibility for developers, and since it's 100% serverless there is no CMS backend to patch or maintain.
 
+## Quickstart
+
+1. Download/clone this repo.
+2. Adjust the colors for your project in `src/assets/stylesheets/utils/colors.scss` (the `$colors`/`$background` maps).
+3. Add the colors editors should be able to pick in the CMS to `backgroundColorTitles`/`highlightColorTitles` in `src/constants.ts` (keys must match a color/background from step 2).
+4. Run `cp .env.example .env` and set `SCRIVITO_INSTANCE_ID` to your CMS instance ID.
+5. Run `npm install`.
+6. Run `npm start` and open [localhost:8080](http://localhost:8080/).
+
+See [Setup](#setup) below for the full setup checklist, including the favicon/logo and the required Node.js version.
+
 ## Features
 
 ### Page types
