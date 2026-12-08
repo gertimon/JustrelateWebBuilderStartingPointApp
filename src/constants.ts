@@ -3,8 +3,8 @@ import type { ClassPickerItem } from 'src/Components/ScrivitoExtensions/ClassPic
 // keys must match a color/background defined in colors.scss (utils/colors.scss)
 const backgroundColorTitles = {
   transparent: 'Transparent',
-  primary: 'Primary color',
-  secondary: 'Secondary color',
+  primary: 'Primary',
+  secondary: 'Secondary',
   white: 'White',
   'light-grey': 'Light grey',
   'middle-grey': 'Grey',
@@ -27,8 +27,8 @@ export const backgroundColorPickerItems: ClassPickerItem[] =
   }))
 
 export const highlightColorTitles = {
-  primary: 'Primary color',
-  secondary: 'Secondary color',
+  primary: 'Primary',
+  secondary: 'Secondary',
   success: 'Success',
   info: 'Info',
   warning: 'Warning',
