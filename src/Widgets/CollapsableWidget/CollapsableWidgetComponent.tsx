@@ -1,11 +1,5 @@
 import { useState } from 'react'
-import {
-  provideComponent,
-  ContentTag,
-  WidgetTag,
-  Widget,
-  isInPlaceEditingActive,
-} from 'scrivito'
+import { provideComponent, ContentTag, WidgetTag, Widget } from 'scrivito'
 import { ChevronDownIcon } from 'src/Components/Elements/Icons'
 import { PanelWidgetInstance } from 'src/Widgets/PanelWidget/PanelWidgetClass'
 import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
@@ -13,17 +7,6 @@ import { CollapsableWidget } from './CollapsableWidgetClass'
 
 export const CollapsableWidgetComponent = ({ widget }: { widget: Widget }) => {
   const panels = widget.get('panels') as PanelWidgetInstance[]
-
-  if (isInPlaceEditingActive()) {
-    return (
-      <WidgetTag
-        className="widget collapsable-widget panel-group panel-group--accordion"
-        style={widgetSpacingStyle(widget)}
-      >
-        <ContentTag content={widget} attribute="panels" renderEmptyAttribute />
-      </WidgetTag>
-    )
-  }
 
   if (panels.length === 0) return null
 
@@ -52,7 +35,9 @@ function Collapsable({
     setOpenIds((current) => {
       const isOpen = current.includes(id)
       if (accordion) return isOpen ? [] : [id]
-      return isOpen ? current.filter((openId) => openId !== id) : [...current, id]
+      return isOpen
+        ? current.filter((openId) => openId !== id)
+        : [...current, id]
     })
   }
 

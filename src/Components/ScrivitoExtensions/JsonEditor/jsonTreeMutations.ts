@@ -52,7 +52,7 @@ export function defaultValueForType(type: JsonValueType): JsonValue {
   }
 }
 
-function isPlainObject(
+export function isPlainObject(
   value: JsonValue | undefined,
 ): value is { [key: string]: JsonValue } {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

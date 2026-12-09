@@ -66,6 +66,43 @@ describe('JsonEditor', () => {
     expect(screen.getByDisplayValue('Headquarters')).toBeInTheDocument()
   })
 
+  it('backfills a base config key that is missing from already-stored JSON', () => {
+    const widget = makeWidget({ primary: 'Headquarters' })
+
+    render(
+      <JsonEditor
+        widget={widget}
+        attribute="legend"
+        baseConfig={{ primary: '', secondary: '', tertiary: '' }}
+      />,
+    )
+
+    expect(screen.getByText('tertiary')).toBeInTheDocument()
+    expect(screen.getAllByRole('textbox')).toHaveLength(3)
+  })
+
+  it('keeps a key no longer present in the base config as an ordinary, non-protected field', () => {
+    const widget = makeWidget({ primary: '', secondary: '', stale: 'old value' })
+
+    render(
+      <JsonEditor
+        widget={widget}
+        attribute="legend"
+        baseConfig={baseConfig}
+        options={{ allowRemovingFields: true }}
+      />,
+    )
+
+    expect(screen.getByDisplayValue('old value')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTitle('Remove stale'))
+
+    expect(JSON.parse(widget.get('legend') as string)).toEqual({
+      primary: '',
+      secondary: '',
+    })
+  })
+
   it('persists an edited value as JSON on the attribute', () => {
     const widget = makeWidget({ primary: '', secondary: '' })
 

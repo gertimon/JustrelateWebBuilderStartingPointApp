@@ -1,29 +1,11 @@
 import { useState } from 'react'
-import {
-  provideComponent,
-  ContentTag,
-  WidgetTag,
-  Widget,
-  isInPlaceEditingActive,
-} from 'scrivito'
+import { provideComponent, ContentTag, WidgetTag, Widget } from 'scrivito'
 import { PanelWidgetInstance } from 'src/Widgets/PanelWidget/PanelWidgetClass'
 import { widgetSpacingStyle } from 'src/utils/widgetSpacingStyle'
 import { TabWidget } from './TabWidgetClass'
 
 export const TabWidgetComponent = ({ widget }: { widget: Widget }) => {
   const panels = widget.get('panels') as PanelWidgetInstance[]
-
-  if (isInPlaceEditingActive()) {
-    return (
-      <WidgetTag
-        className="widget tab-widget panel-group panel-group--accordion"
-        style={widgetSpacingStyle(widget)}
-      >
-        <ContentTag content={widget} attribute="panels" renderEmptyAttribute />
-      </WidgetTag>
-    )
-  }
-
   if (panels.length === 0) return null
 
   return <Tabs widget={widget} panels={panels} />

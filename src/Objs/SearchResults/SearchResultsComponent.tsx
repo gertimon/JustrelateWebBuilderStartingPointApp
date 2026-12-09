@@ -68,8 +68,8 @@ export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
             <p className="search-results__query">
               {t('SearchResult.resultsFor', translations, {
                 count: searchResults?.count ?? 0,
+                query,
               })}{' '}
-              „{query}“
             </p>
           )}
           {searchResults && (

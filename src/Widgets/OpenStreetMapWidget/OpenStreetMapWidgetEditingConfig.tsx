@@ -51,7 +51,7 @@ provideEditingConfig(OpenStreetMapWidget, {
                 options={{
                   keyLabels: highlightColorTitles,
                   allowAddingFields: false,
-                  allowRemovingFields: false,
+                  allowRemovingFields: true,
                 }}
               />
             ),

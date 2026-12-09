@@ -66,6 +66,8 @@ Because this `properties` array is defined directly in `OpenStreetMapWidgetEditi
 
 When the stored string is empty, missing, or fails to parse as JSON, the editor falls back to `baseConfig` (and logs a `console.warn` for the parse-failure case) instead of showing an empty/broken editor.
 
+For an already-saved value, `baseConfig` also backfills any top-level key that's missing from it, so adding a new key to `baseConfig` (e.g. a new entry in `highlightColors`) makes it show up for widgets that were saved before that key existed, instead of silently disappearing until the field is next written. The reverse isn't automatic: removing a key from `baseConfig` doesn't delete it from values that already have it — it just stops being protected, so it lingers as an ordinary (and, depending on `allowRemovingFields`, possibly removable) field until something explicitly rewrites the attribute. This is deliberate — an editor shouldn't lose data just because the app's config shape changed.
+
 ## Opening it up for a fully free-form JSON tree
 
 For a use case that actually needs arbitrary nesting (unlike the locked-down `legend` example), set `allowAddingFields`/`allowRemovingFields: true` and give `baseConfig` whatever starting shape makes sense (even `{}`). Editors can then add fields/items of any type (string, number, boolean, object, array, null) at any depth via the "+ Add field"/"+ Add item" controls, and remove any non-protected one.

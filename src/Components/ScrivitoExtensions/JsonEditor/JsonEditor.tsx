@@ -6,6 +6,7 @@ import {
   addArrayItem,
   addObjectField,
   defaultValueForType,
+  isPlainObject,
   removeAtPath,
   setAtPath,
 } from './jsonTreeMutations'
@@ -66,12 +67,20 @@ export const JsonEditor = connect(function JsonEditor({
 function parseJsonValue(raw: unknown, fallback: JsonValue): JsonValue {
   if (typeof raw !== 'string' || raw === '') return fallback
 
+  let parsed: JsonValue
   try {
-    return JSON.parse(raw) as JsonValue
+    parsed = JSON.parse(raw) as JsonValue
   } catch {
     console.warn(
       `JsonEditor: could not parse stored JSON, falling back to the base config. Value: ${raw}`,
     )
     return fallback
   }
+
+  // Backfills top-level keys added to baseConfig after this value was first
+  // saved, without touching keys the stored value already has (including
+  // keys no longer present in baseConfig, which are left as ordinary data).
+  return isPlainObject(parsed) && isPlainObject(fallback)
+    ? { ...fallback, ...parsed }
+    : parsed
 }
