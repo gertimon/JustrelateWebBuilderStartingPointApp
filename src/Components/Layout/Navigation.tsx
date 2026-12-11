@@ -15,7 +15,18 @@ export const Navigation = connect(function Navigation() {
             className="navigation__logo-image"
           />
         </LinkTag>
-        <ChildListTag parent={root ?? undefined} className="navigation__list" />
+        <ChildListTag
+          parent={root ?? undefined}
+          className="navigation__list"
+          renderChild={(child) => {
+            if (child.get('hideInNavigation')) return <></>
+            return (
+              <LinkTag to={child} className="navigation__link">
+                {child.get('title') as string}
+              </LinkTag>
+            )
+          }}
+        />
         <LanguageSwitch />
         <NavigationSearch />
       </div>

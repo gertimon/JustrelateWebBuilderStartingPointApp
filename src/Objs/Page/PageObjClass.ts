@@ -4,10 +4,6 @@ import { provideObjClass } from 'scrivito'
 export const Page = provideObjClass('Page', {
   attributes: {
     ...defaultPageAttributes,
-    data: 'datalocator',
-    excludeFromSearch: 'boolean',
-    hideInNavigation: 'boolean',
-    layoutIgnoreTopLevelLayout: 'boolean',
   },
   extractTextAttributes: ['body'],
 })

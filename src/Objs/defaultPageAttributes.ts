@@ -14,4 +14,7 @@ export const defaultPageAttributes = {
   translatedByAi: 'boolean',
   createdByAi: 'boolean',
   modifiedByAi: 'boolean',
+  // attribute to control the visibility of the page in the navigation
+  hideInNavigation: 'boolean',
+  excludeFromSearch: 'boolean',
 } as const

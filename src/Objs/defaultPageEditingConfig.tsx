@@ -1,4 +1,5 @@
 import { ensureString } from 'src/utils/ensureString'
+import { isTextToLong } from 'src/utils/validations'
 import { OpenGraphPreview } from 'src/Components/ScrivitoExtensions/SocialCardPreviews'
 import { SeoGeoChecklist } from 'src/Components/ScrivitoExtensions/SeoGeoChecklist/SeoGeoChecklist'
 
@@ -36,6 +37,11 @@ export const defaultPageInitialContent = {
 } as const
 
 export const defaultPagePropertiesGroups = [
+  {
+    title: 'Page Settings',
+    properties: ['hideInNavigation', 'excludeFromSearch'],
+    key: 'page-settings-group',
+  },
   {
     title: 'Metadata',
     properties: ['description', 'robotsIndex'],
@@ -78,7 +84,6 @@ export const defaultPageProperties = ['title'] as const
 export const defaultPageValidations = [
   [
     'title',
-
     (title: unknown) => {
       if (ensureString(title).length === 0) {
         return {
@@ -90,27 +95,14 @@ export const defaultPageValidations = [
   ],
   [
     'description',
-
     (description: unknown) => {
-      if (ensureString(description).length > 175) {
-        return {
-          message: 'The page description should not exceed 175 characters.',
-          severity: 'warning',
-        }
-      }
+      return isTextToLong(ensureString(description), 150, 175)
     },
   ],
   [
     'ogDescription',
-
     (ogDescription: unknown) => {
-      if (ensureString(ogDescription).length > 300) {
-        return {
-          message:
-            'The Open Graph description should not exceed 300 characters.',
-          severity: 'warning',
-        }
-      }
+      return isTextToLong(ensureString(ogDescription), 300)
     },
   ],
 ] as const

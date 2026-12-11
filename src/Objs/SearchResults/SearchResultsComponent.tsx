@@ -25,7 +25,7 @@ import translations from './SearchResultsComponent.translations.json'
 const DEFAULT_CATEGORY = ALL_CATEGORY
 
 export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
-  const t = useTranslate()
+  const t = useTranslate(translations)
   const params = currentPageParams()
   const query = ensureString(params.q).trim()
   const category =
@@ -66,7 +66,7 @@ export const SearchResultsComponent = connect(({ page }: { page: Obj }) => {
           />
           {!!query && (
             <p className="search-results__query">
-              {t('SearchResult.resultsFor', translations, {
+              {t('SearchResult.resultsFor', {
                 count: searchResults?.count ?? 0,
                 query,
               })}{' '}
@@ -94,12 +94,12 @@ const SearchResultsSearchField = connect(function SearchResultsSearchField({
   query: string
   category: SearchCategory
 }) {
-  const t = useTranslate()
+  const t = useTranslate(translations)
   const [value, setValue] = useState(query)
 
   useEffect(() => setValue(query), [query])
 
-  const placeholder = t('SearchResult.placeholder', translations)
+  const placeholder = t('SearchResult.placeholder')
 
   return (
     <form
@@ -121,7 +121,7 @@ const SearchResultsSearchField = connect(function SearchResultsSearchField({
         autoComplete="off"
       />
       <button type="submit" className="search-results__submit">
-        {t('SearchResult.submitLabel', translations)}
+        {t('SearchResult.submitLabel')}
       </button>
     </form>
   )
@@ -136,12 +136,12 @@ const SearchResultsCategoryTabs = connect(function SearchResultsCategoryTabs({
   query: string
   activeCategory: SearchCategory
 }) {
-  const t = useTranslate()
+  const t = useTranslate(translations)
 
   return (
     <nav
       className="search-results__categories"
-      aria-label={t('SearchResult.categoriesLabel', translations)}
+      aria-label={t('SearchResult.categoriesLabel')}
     >
       {SEARCH_CATEGORIES.map((searchCategory) => (
         <a
@@ -185,12 +185,12 @@ function SearchResultsList({
   results: Obj[]
   category: SearchCategory
 }) {
-  const t = useTranslate()
+  const t = useTranslate(translations)
 
   if (results.length === 0) {
     return (
       <p className="search-results__empty">
-        {t('SearchResult.noResults', translations)}
+        {t('SearchResult.noResults')}
       </p>
     )
   }

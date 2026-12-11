@@ -19,12 +19,12 @@ import {
 // unconnected against the in-memory test tenant — but that tenant resolves
 // content synchronously and can't reproduce real backend load latency (see
 // docs/testing.md), so this isn't proof it's safe unconnected in production.
-export function useTranslate() {
+export function useTranslate(extra?: TranslationExtra) {
   const language = asLanguage(currentLanguage())
   return useMemo(
-    () => (key: string, extra?: TranslationExtra, params?: TranslationParams) =>
+    () => (key: string, params?: TranslationParams) =>
       translate(key, language, extra, params),
-    [language],
+    [language, extra],
   )
 }
 

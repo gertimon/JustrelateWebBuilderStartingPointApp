@@ -31,27 +31,25 @@ describe('useTranslate', () => {
     expect(result.current('App.skipToContent')).toBe('Skip to content')
   })
 
-  it('passes through an extra override tree', () => {
+  it('passes through an extra override tree given at initialization', () => {
     vi.spyOn(Scrivito, 'currentLanguage').mockReturnValue('en')
 
-    const { result } = renderHook(() => useTranslate())
+    const { result } = renderHook(() =>
+      useTranslate({ en: { Foo: { bar: 'overridden' } } }),
+    )
 
-    expect(
-      result.current('Foo.bar', { en: { Foo: { bar: 'overridden' } } }),
-    ).toBe('overridden')
+    expect(result.current('Foo.bar')).toBe('overridden')
   })
 
-  it('interpolates params passed as the third argument', () => {
+  it('interpolates params passed as the second argument', () => {
     vi.spyOn(Scrivito, 'currentLanguage').mockReturnValue('en')
 
-    const { result } = renderHook(() => useTranslate())
+    const { result } = renderHook(() =>
+      useTranslate({ en: { Foo: { bar: 'There are {{count}} results' } } }),
+    )
 
-    expect(
-      result.current(
-        'Foo.bar',
-        { en: { Foo: { bar: 'There are {{count}} results' } } },
-        { count: 3 },
-      ),
-    ).toBe('There are 3 results')
+    expect(result.current('Foo.bar', { count: 3 })).toBe(
+      'There are 3 results',
+    )
   })
 })
