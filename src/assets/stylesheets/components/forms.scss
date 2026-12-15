@@ -1,0 +1,149 @@
+@use 'sass:map';
+@use 'utils/variables' as *;
+
+.form-group {
+  margin-bottom: map.get($spacers, 3);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: map.get($spacers, 1);
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.form-text {
+  display: block;
+  margin-top: map.get($spacers, 1);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.25);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background: var(--color-light-grey);
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: var(--color-text);
+    opacity: 0.5;
+  }
+}
+
+textarea.form-control {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: map.get($spacers, 2);
+  margin-bottom: map.get($spacers, 2);
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  label {
+    cursor: pointer;
+  }
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+
+  &:focus {
+    box-shadow: 0 0 0 3px oklch(from var(--color-danger) l c h / 0.25);
+  }
+}
+
+.form-control.is-valid {
+  border-color: var(--color-success);
+
+  &:focus {
+    box-shadow: 0 0 0 3px oklch(from var(--color-success) l c h / 0.25);
+  }
+}
+
+.form-feedback {
+  display: none;
+  margin-top: map.get($spacers, 1);
+  font-size: 0.875rem;
+
+  &.--invalid {
+    color: var(--color-danger);
+  }
+
+  &.--valid {
+    color: var(--color-success);
+  }
+}
+
+.is-invalid ~ .form-feedback.--invalid,
+.is-valid ~ .form-feedback.--valid {
+  display: block;
+}
+
+.form-fieldset {
+  margin-bottom: map.get($spacers, 3);
+  padding: map.get($spacers, 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+
+  legend {
+    padding: 0 map.get($spacers, 1);
+    font-weight: 700;
+  }
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $grid-gutter;
+
+  .form-group {
+    flex: 1 1 0;
+    min-width: 200px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: map.get($spacers, 2);
+  margin-top: map.get($spacers, 3);
+}
