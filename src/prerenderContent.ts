@@ -11,6 +11,8 @@ import { cp, readFile, rm } from 'fs/promises'
 configureScrivito({ priority: 'background' })
 
 const PRERENDER_OBJ_CLASSES_BLACKLIST = [
+  'AbTestGroup',
+  'Campaign',
   'Download',
   'Dropdown',
   'Font',

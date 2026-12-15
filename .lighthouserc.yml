@@ -8,10 +8,10 @@ ci:
     includePassedAssertions: true
   collect:
     numberOfRuns: 1
-    startServerCommand: ws
+    startServerCommand: ws -d dist-ssr -p 8099
     startServerReadyPattern: Listening on
     url:
-      - http://localhost:8080/en
+      - http://localhost:8099/en
   upload:
     outputDir: .lighthouseci/results
     target: filesystem

@@ -21,9 +21,11 @@ export const Navigation = connect(function Navigation() {
           renderChild={(child) => {
             if (child.get('hideInNavigation')) return <></>
             return (
-              <LinkTag to={child} className="navigation__link">
-                {child.get('title') as string}
-              </LinkTag>
+              <li>
+                <LinkTag to={child} className="navigation__link">
+                  {child.get('title') as string}
+                </LinkTag>
+              </li>
             )
           }}
         />

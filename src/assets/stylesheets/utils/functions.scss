@@ -29,6 +29,9 @@
   @return math.div($lighter + 0.05, $darker + 0.05);
 }
 
+// WCAG AA minimum contrast ratio for normal-weight body text.
+$aa-contrast-ratio: 4.5;
+
 // Picks whichever name in $names has the highest WCAG contrast ratio
 // against $background, so .bg-{color} stays readable automatically.
 // Candidates can be any length, so projects built on this starting point
@@ -36,7 +39,12 @@
 // against a background without changing this function.
 // Takes $colors as a parameter (instead of reading colors.scss's map
 // directly) so this module doesn't need to @use colors.scss back.
-@function highest-contrast-color($colors, $background, $names) {
+//
+// $fallback-names only kicks in when none of $names reaches AA contrast,
+// so an already-compliant pick (e.g. the branded dark grey on a light
+// background) is never swapped out just because a fallback candidate
+// (e.g. pure black) would score a bit higher still.
+@function highest-contrast-color($colors, $background, $names, $fallback-names: ()) {
   $best-name: null;
   $best-ratio: -1;
 
@@ -46,6 +54,17 @@
     @if $ratio > $best-ratio {
       $best-ratio: $ratio;
       $best-name: $name;
+    }
+  }
+
+  @if $best-ratio < $aa-contrast-ratio {
+    @each $name in $fallback-names {
+      $ratio: _contrast-ratio($background, map.get($colors, $name));
+
+      @if $ratio > $best-ratio {
+        $best-ratio: $ratio;
+        $best-name: $name;
+      }
     }
   }
 

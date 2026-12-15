@@ -12,6 +12,10 @@ $colors: (
   'link-light': #39a9eb,
   'border': rgba(0, 0, 0, 0.1),
   'box-shadow': rgba(0, 0, 0, 0.1) 0px 2px 4px,
+  // Fallback used only when neither color of a pair above reaches WCAG AA
+  // contrast against a background (e.g. the mid-toned 'secondary' one),
+  // via highest-contrast-color()'s $fallback-names.
+  'strong': #000000,
 );
 
 // these are the background colors that are actually used in the app, and are referenced by the CSS custom properties below.
@@ -56,18 +60,25 @@ $background: (
   $best-text-name: highest-contrast-color(
     $colors,
     $value,
-    ('text', 'text-light')
+    ('text', 'text-light'),
+    ('strong',)
   );
   $best-text: var(--color-#{$best-text-name});
   $best-heading: var(
     --color-#{highest-contrast-color(
         $colors,
         $value,
-        ('text-heading', 'text-heading-light')
+        ('text-heading', 'text-heading-light'),
+        ('strong',)
       )}
   );
   $best-link: var(
-    --color-#{highest-contrast-color($colors, $value, ('link', 'link-light'))}
+    --color-#{highest-contrast-color(
+        $colors,
+        $value,
+        ('link', 'link-light'),
+        ('strong',)
+      )}
   );
 
   // set background color and best text/heading/link colors for each background color
@@ -107,7 +118,8 @@ $background: (
     --color-#{highest-contrast-color(
         $colors,
         $hover-value,
-        ('text', 'text-light')
+        ('text', 'text-light'),
+        ('strong',)
       )}
   );
 

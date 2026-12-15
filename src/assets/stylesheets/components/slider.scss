@@ -65,15 +65,29 @@
   }
 
   &__dot {
-    width: 0.625rem;
-    height: 0.625rem;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
     padding: 0;
     border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.6);
+    background: transparent;
     cursor: pointer;
 
-    &--active {
+    // The clickable button is sized for a comfortable touch target, while
+    // this pseudo-element keeps the visible dot at its original small size.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      transform: translate(-50%, -50%);
+    }
+
+    &--active::after {
       background: var(--color-white);
     }
   }
