@@ -51,14 +51,9 @@ A `TileLayer` (or any layer with its own `minZoom`/`maxZoom`) registers those bo
 
 ## Localization: useTranslate(), not switch(currentLanguage())
 
-UI copy (not editor-authored page content) goes through `useTranslate()` (`src/Localization/useTranslate.ts`):
+UI copy (not editor-authored page content) goes through `useTranslate()` (`src/Localization/useTranslate.ts`), never a hand-rolled `switch (currentLanguage())`. **Before adding or changing any translated string, read `docs/localization.md` in full** — it's the single source of truth for the catalog structure, per-component `.translations.json` files, placeholder interpolation, fallback order, and adding a new language; don't rely on memory or a summary of it.
 
-- `const t = useTranslate(extra?)` returns `t(key, params?)`. Keys are dot-grouped (`"Group.key"`), resolved against `src/Localization/{de,en,fr,pl}.json` — add app-wide strings there.
-- A component needing its own strings without editing shared catalogs colocates `<Component>.translations.json` (shaped `{ de: { Group: { key: '...' } }, en: {...} }`) and passes it to `useTranslate` itself — see `SearchResultsComponent.tsx` + `SearchResultsComponent.translations.json`. No shared instance to thread through; each component calls `useTranslate` itself.
-- Placeholders: `t('Key', { count: results.length })` for a string containing `{{count}}`. An unmatched placeholder is left in place with a `console.warn`.
-- Fallback order: `extra` for current language → global catalog for current language → `extra.en` → global `en` → the raw key (logged via `console.warn`).
-- `useTranslate()` reads Scrivito's `currentLanguage()`, so call it only from a component already wrapped in `connect()` — same rule as any other Scrivito data access.
-- `src/Components/App/Loading.tsx` still uses the old `switch (currentLanguage())` pattern; migrate it opportunistically when next touching that file, not as a standalone change.
+One gotcha not in that doc: `src/Components/App/Loading.tsx` still uses the old `switch (currentLanguage())` pattern — migrate it opportunistically when next touching that file, not as a standalone change.
 
 ## Imports
 
